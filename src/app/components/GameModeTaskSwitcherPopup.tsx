@@ -9,7 +9,7 @@ import afterVideo from "../../assets/task_switcher.mp4";
 import afterPoster from "../../assets/task_switcher_poster.webp";
 import { DeviceShot, ROG, LAPTOP } from './DeviceShot';
 import switcherImg from "../../assets/ts_switcher.webp";
-import redditImg from "../../assets/ts_reddit.webp";
+import redditImg from "../../assets/ts_reddit_video.webp";
 import similarImg from "../../assets/ts_similar.webp";
 
 // Header breadcrumb
@@ -314,7 +314,7 @@ function Gaps() {
           </div>
         </div>
         <div className="relative w-full" style={{ maxWidth: maxW, minHeight: 150 }}>
-          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-[12px] sm:text-[14px] text-[#8c8c8c] tracking-[0.42px]">Today's Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
+          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-[12px] sm:text-[14px] text-[#8c8c8c] tracking-[0.42px]">The previous Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
           {GAPS.map((g, i) => (
             <motion.div key={g.title} className="absolute inset-x-0 top-0" style={{ opacity: cards[i] }}>
               <GapCard gap={g} index={i} />
@@ -336,14 +336,18 @@ function Gaps() {
 // Players' voice
 function UserVoice() {
   return (
-    <div className="flex flex-col sm:flex-row gap-[20px] sm:gap-[38px] items-start sm:items-center w-full font-['Work_Sans'] tracking-[0.42px]">
-      <div className="flex flex-col gap-[10px] sm:gap-[12px] sm:flex-1 min-w-0">
+    <div className="flex flex-col sm:flex-row gap-[24px] sm:gap-[38px] items-start sm:items-center w-full font-['Work_Sans'] tracking-[0.42px]">
+      <div className="flex flex-col gap-[10px] sm:gap-[14px] sm:flex-1 min-w-0">
         <p className={LABEL}>In the wild</p>
         <p className="leading-[normal] text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[22px] md:text-[26px]">Players were noticing too.</p>
-        <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen, something that was never meant for a gaming device.</p>
+        <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen.</p>
+        <blockquote className="border-l-2 border-[#e2e2e2] pl-[14px] sm:pl-[18px] mt-[4px] flex flex-col gap-[8px]">
+          <p className="leading-[20px] sm:leading-[24px] text-[#666] text-[14px] sm:text-[16px] md:text-[18px] font-light">"I don't need and have never needed virtual desktop on a gaming handheld."</p>
+          <p className="text-[#8c8c8c] text-[11px] sm:text-[12px]">Reddit post, r/MSIClaw</p>
+        </blockquote>
       </div>
-      <div className="w-full sm:flex-1 min-w-0 flex sm:justify-end">
-        <img src={redditImg} alt="Reddit post from a frustrated handheld user" className={`${IMG} max-w-[320px]`} loading="lazy" />
+      <div className="w-full sm:flex-1 min-w-0">
+        <img src={redditImg} alt="Video from a Reddit post showing a handheld screen tapped and virtual desktops popping up" className={`${IMG} w-full sm:ml-auto`} loading="lazy" />
       </div>
     </div>
   );
@@ -371,11 +375,11 @@ function Iteration() {
   return (
     <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
       <Head label="Iteration" title="From first concept to something that fits Windows." />
-      <div className="flex flex-col sm:flex-row gap-[20px] sm:gap-[38px] w-full">
-        <p className={`${BODY} sm:flex-1`}>I explored concepts for how players move through their open apps with a controller, aiming for something that felt exciting and made switching part of the game.</p>
-        <p className={`${BODY} sm:flex-1`}>From there I worked with the Windows team to balance a gaming feel with Windows desktop UX. I handed them a full design spec, with the reasons behind where each component sits and why, so they could build it.</p>
+      <div className="flex flex-col gap-[16px] sm:gap-[20px] w-full">
+        <p className={`${BODY} w-full`}>I explored concepts for how players move through their open apps with a controller, aiming for something that felt exciting and made switching part of the game.</p>
+        <p className={`${BODY} w-full`}>From there I worked with the Windows team to balance a gaming feel with Windows desktop UX. I handed them a full design spec, with the reasons behind where each component sits and why, so they could build it.</p>
       </div>
-      <p className={LABEL}>Learnings from auditing and iterating</p>
+      <p className={`${LABEL} font-['Work_Sans'] tracking-[0.42px]`}>Learnings from auditing and iterating</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[24px] sm:gap-x-[38px] sm:gap-y-[32px] w-full font-['Work_Sans'] tracking-[0.42px]">
         {learn.map((l) => (
           <div key={l.h} className="flex flex-col gap-[6px]">
