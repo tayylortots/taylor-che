@@ -5,7 +5,90 @@ import Maximize from "../../imports/Maximize2";
 import Minimize from "../../imports/Minimize";
 import heroImage from "../../assets/hero_image.webp";
 import beforeImage from "../../assets/before_task_Switcher.webp";
-import afterGif from "../../assets/task_Switcher_Gif.gif";
+import afterVideo from "../../assets/task_switcher.mp4";
+import afterPoster from "../../assets/task_switcher_poster.webp";
+import rogFrame from "../../assets/rog_frame.webp";
+import laptopFrame from "../../assets/laptop_frame.webp";
+
+// A screenshot or GIF shown "inside" a device. The frame image has a transparent screen,
+// so the content sits underneath it and the bezel and buttons stay on top.
+type Screen = { x: number; y: number; w: number; h: number };
+const ROG = { frame: rogFrame, w: 1280, h: 535, screen: { x: 285, y: 60, w: 710, h: 402 } as Screen };
+const LAPTOP = { frame: laptopFrame, w: 633, h: 350, screen: { x: 100, y: 40, w: 409, h: 253 } as Screen };
+
+function DeviceShot({ device, src, alt, width, height, lazy = true, position = 'center', video = false, poster }: {
+  device: typeof ROG;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  lazy?: boolean;
+  position?: string;
+  video?: boolean;
+  poster?: string;
+}) {
+  const { frame, w, h, screen } = device;
+  const pad = 2; // tuck the content slightly under the bezel so no gap shows at the edges
+  const pct = (v: number, total: number) => `${(v / total) * 100}%`;
+  return (
+    <div
+      className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[16px] sm:p-[28px] md:p-[40px] box-border"
+    >
+      <div className="relative w-full mx-auto max-w-[900px]" style={{ aspectRatio: `${w} / ${h}` }}>
+        {video ? (
+          <video
+            src={src}
+            poster={poster}
+            aria-label={alt}
+            width={width}
+            height={height}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute pointer-events-none"
+            style={{
+              left: pct(screen.x - pad, w),
+              top: pct(screen.y - pad, h),
+              width: pct(screen.w + pad * 2, w),
+              height: pct(screen.h + pad * 2, h),
+              objectFit: 'cover',
+              objectPosition: position,
+            }}
+          />
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={lazy ? 'lazy' : undefined}
+            decoding="async"
+            className="absolute pointer-events-none"
+            style={{
+              left: pct(screen.x - pad, w),
+              top: pct(screen.y - pad, h),
+              width: pct(screen.w + pad * 2, w),
+              height: pct(screen.h + pad * 2, h),
+              objectFit: 'cover',
+              objectPosition: position,
+            }}
+          />
+        )}
+        <img
+          src={frame}
+          alt=""
+          aria-hidden="true"
+          width={w}
+          height={h}
+          decoding="async"
+          className="absolute inset-0 w-full h-full pointer-events-none select-none"
+        />
+      </div>
+    </div>
+  );
+}
 
 // Header breadcrumb
 function Header() {
@@ -27,13 +110,7 @@ function Header() {
 // Hero image
 function HeroImage() {
   return (
-    <div className="bg-[#1a1a2e] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full">
-      <img decoding="async"
-        alt="Xbox Ally Game Mode Task Switcher"
-        className="w-full h-auto object-contain pointer-events-none"
-        src={heroImage}
-      />
-    </div>
+    <DeviceShot device={ROG} src={heroImage} alt="Xbox Ally Game Mode Task Switcher" width={1392} height={786} lazy={false} />
   );
 }
 
@@ -74,9 +151,7 @@ function Problem() {
           Windows Task Switcher was designed for a mouse, not a controller. On handheld devices, this meant the D-pad and buttons were completely non-functional in the switcher, leaving players no choice but to awkwardly tap and swipe on the screen to switch between apps. It's the equivalent of navigating your TV by touching it because half your remote's buttons stopped working!
         </p>
       </div>
-      <div className="bg-[#1a1a2e] overflow-clip relative rounded-[8px] shrink-0 w-full">
-        <img loading="lazy" decoding="async" width="1800" height="1011" alt="Windows Task Switcher before redesign" className="w-full h-auto object-cover pointer-events-none rounded-[8px]" src={beforeImage} />
-      </div>
+      <DeviceShot device={LAPTOP} src={beforeImage} alt="Windows Task Switcher before redesign" width={1800} height={1011} />
     </div>
   );
 }
@@ -91,9 +166,7 @@ function Solution() {
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Two things guided the design: making controller button mappings visible and intuitive, and keeping the experience uncluttered, surfacing a few options at a time rather than dumping a full desktop interface onto a small screen.</p>
       </div>
       <div className="flex flex-col gap-[8px] w-full">
-        <div className="bg-[#1a1a2e] overflow-clip relative rounded-[8px] shrink-0 w-full">
-          <img loading="lazy" decoding="async" width="1004" height="562" alt="Xbox Ally Task Switcher redesign" className="w-full h-auto object-cover pointer-events-none rounded-[8px]" src={afterGif} />
-        </div>
+        <DeviceShot device={ROG} src={afterVideo} poster={afterPoster} video alt="Xbox Ally Task Switcher redesign" width={1004} height={562} />
         <a
           href="https://www.youtube.com/watch?v=uvqOIDtKuGM"
           target="_blank"
