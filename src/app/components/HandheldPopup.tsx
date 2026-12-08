@@ -3,6 +3,7 @@ import { Reveal } from './Reveal';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import svgPaths from "../../imports/svg-8dvhuk7ghz";
 import imgHandheldCompatibilityGif from "figma:asset/a0bd4d9bfd5b68d04c56e87ed54843c28e9d1ecf.gif";
+import { DeviceShot, ROG } from './DeviceShot';
 import { useEffect } from 'react';
 
 function Frame() {
@@ -126,12 +127,8 @@ export function HandheldPopup({ isOpen, onClose, inline = false }: HandheldPopup
         className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
       >
         <Reveal><Frame /></Reveal>
-        <Reveal className="aspect-[1920/1080] relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full">
-          <ImageWithFallback loading="lazy" decoding="async"
-            alt="Handheld Compatibility Program interface"
-            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] sm:rounded-[16px] md:rounded-[20px] size-full"
-            src={imgHandheldCompatibilityGif}
-          />
+        <Reveal>
+          <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
         </Reveal>
         <Reveal className="flex justify-end"><ExternalLink /></Reveal>
       </motion.div>
@@ -185,13 +182,7 @@ export function HandheldPopup({ isOpen, onClose, inline = false }: HandheldPopup
               
               <Frame />
               
-              <div className="aspect-[1920/1080] relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full">
-                <ImageWithFallback loading="lazy" decoding="async"
-                  alt="Handheld Compatibility Program interface"
-                  className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] sm:rounded-[16px] md:rounded-[20px] size-full"
-                  src={imgHandheldCompatibilityGif}
-                />
-              </div>
+              <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
               
               <ExternalLink />
               
