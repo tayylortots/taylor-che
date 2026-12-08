@@ -14,6 +14,7 @@ import rogHandheld from '../../assets/rog_handheld.webp';
 // Each card's glass is a soft gradient built from three colors sampled from its cover.
 type Project = {
   title: string;
+  label: string;
   description: string;
   image: string;
   alt: string;
@@ -29,6 +30,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "Making Task Switcher a full-screen experience",
+    label: 'Shipped',
     description: "First designer to collaborate with Windows to make task switching a handheld-friendly experience.",
     image: rogTaskSwitcher,
     alt: "Xbox Ally task switcher shown on an ROG Xbox Ally",
@@ -39,6 +41,7 @@ const projects: Project[] = [
   },
   {
     title: "Improving UCLA Library's search experience",
+    label: 'Concept',
     description: "Guiding students to advanced search when results fall short.",
     image: uclaMacbook,
     alt: "UCLA Library search shown on a laptop",
@@ -53,6 +56,7 @@ const projects: Project[] = [
   // },
   {
     title: "Bobs Entertainment",
+    label: 'Exhibit piece',
     description: "Satirical installation exploring the legacy of gendered power dynamics in gaming.",
     image: bobsPolaroid,
     alt: "Bobs Entertainment installation photo",
@@ -64,6 +68,7 @@ const projects: Project[] = [
   },
   {
     title: "Handheld Compatibility Program",
+    label: 'Shipped',
     description: "Helping players understand how games perform on handheld systems.",
     image: rogHandheld,
     alt: "Handheld compatibility details shown on an ROG Xbox Ally",
@@ -143,7 +148,7 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
       {/* Text (not a link) */}
       <div className="lg:flex-[5] min-w-0 rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[18px] md:p-[24px] flex flex-col justify-between gap-[20px] font-['Work_Sans']">
         <span className="text-[12px] md:text-[13px] tracking-[0.06em] text-[#6b6b6b]">
-          {String(index + 1).padStart(2, '0')}
+          {project.label}
         </span>
         <div>
           <p className="text-[20px] sm:text-[22px] lg:text-[24px] 2xl:text-[28px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">
