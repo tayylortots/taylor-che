@@ -114,9 +114,9 @@ function CornerNotch() {
           variants={{ hover: reduceMotion ? {} : { rotate: 45 } }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >
-          <svg className="size-[40px] md:size-[52px]" fill="none" viewBox="0 0 60 60">
-            <path d="M17.5 42.5L42.5 17.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
-            <path d="M17.5 17.5H42.5V42.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
+          <svg className="size-[24px] md:size-[28px]" fill="none" viewBox="0 0 60 60">
+            <path d="M17.5 42.5L42.5 17.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+            <path d="M17.5 17.5H42.5V42.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
           </svg>
         </motion.div>
       </div>
