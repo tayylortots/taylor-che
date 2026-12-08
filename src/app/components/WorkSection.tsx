@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useState, useEffect, useRef } from 'react';
 import { HandheldPopup } from './HandheldPopup';
 import { BobsEntertainmentPopup } from './BobsEntertainmentPopup';
@@ -96,37 +96,29 @@ const hoverGlass = ([a, b, c]: Project['colors']) =>
 
 const EASE = 'ease-[cubic-bezier(0.2,0.7,0.2,1)]';
 
-function ArrowIcon() {
-  return (
-    <svg className="size-[20px] md:size-[22px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 // The white tab in the image's bottom-right corner, with curved edges, that holds the arrow.
 // The tab is page-white so it reads as a notch cut out of the image panel.
+// The arrow uses the same hover animation as the links on the Contact page (a springy 45° turn).
 function CornerNotch() {
+  const reduceMotion = useReducedMotion();
   const fillet = 'radial-gradient(circle at 0 2px, transparent calc(var(--r) - 1px), #fff calc(var(--r) - 0.3px))';
   const filletLeft = 'radial-gradient(circle at 2px 0, transparent calc(var(--r) - 1px), #fff calc(var(--r) - 0.3px))';
   return (
     <div aria-hidden="true" className="pointer-events-none">
       <div
-        className="absolute right-[-1px] bottom-[-1px] bg-white overflow-hidden text-[#5a5a5a] group-hover:text-[#2f2f2f] transition-colors duration-300"
+        className="absolute right-[-1px] bottom-[-1px] bg-white"
         style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}
       >
-        {/* Arrow that leaves toward the top-right on hover */}
-        <div
-          className={`absolute inset-0 flex items-center justify-center transition-transform duration-500 ${EASE} group-hover:translate-x-[48px] group-hover:-translate-y-[48px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0`}
+        <motion.div
+          className="absolute inset-0 flex items-center justify-center"
+          variants={{ hover: reduceMotion ? {} : { rotate: 45 } }}
+          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >
-          <ArrowIcon />
-        </div>
-        {/* Arrow that arrives from the bottom-left */}
-        <div
-          className={`absolute inset-0 flex items-center justify-center -translate-x-[48px] translate-y-[48px] transition-transform duration-500 ${EASE} group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:hidden`}
-        >
-          <ArrowIcon />
-        </div>
+          <svg className="size-[40px] md:size-[52px]" fill="none" viewBox="0 0 60 60">
+            <path d="M17.5 42.5L42.5 17.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
+            <path d="M17.5 17.5H42.5V42.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
+          </svg>
+        </motion.div>
       </div>
       <div
         className="absolute right-[-1px]"
@@ -143,18 +135,12 @@ function CornerNotch() {
 function ProjectCard({ project, index, href, onOpen }: { project: Project; index: number; href: string; onOpen: () => void }) {
   const flipped = index % 2 === 1;
   return (
-    <a
-      href={href}
-      onClick={(e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        onOpen();
-      }}
-      className={`group flex flex-col-reverse gap-[8px] lg:gap-[12px] w-full cursor-pointer lg:h-[220px] xl:h-[240px] rounded-[16px] md:rounded-[20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a] ${
+    <div
+      className={`flex flex-col-reverse gap-[8px] lg:gap-[12px] w-full lg:h-[220px] xl:h-[240px] ${
         flipped ? 'lg:flex-row-reverse' : 'lg:flex-row'
       }`}
     >
-      {/* Text */}
+      {/* Text (not a link) */}
       <div className="lg:flex-[5] min-w-0 rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[18px] md:p-[24px] flex flex-col justify-between gap-[20px] font-['Work_Sans']">
         <span className="text-[12px] md:text-[13px] tracking-[0.06em] text-[#6b6b6b]">
           {String(index + 1).padStart(2, '0')}
@@ -169,11 +155,22 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
         </div>
       </div>
 
-      {/* Image */}
-      <div className="relative lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate rounded-[16px] md:rounded-[20px] [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px]">
+      {/* Image: the only clickable part of the card */}
+      <motion.a
+        href={href}
+        aria-label={`View case study: ${project.title}`}
+        initial="initial"
+        whileHover="hover"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          onOpen();
+        }}
+        className="group relative block lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a]"
+      >
         {/* Resting glass: drifts slowly on hover */}
         <div
-          className={`absolute -inset-[12%] transition-transform duration-[1400ms] ease-out group-hover:-translate-x-[3%] group-hover:translate-y-[2%] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none`}
+          className="absolute -inset-[12%] transition-transform duration-[1400ms] ease-out group-hover:-translate-x-[3%] group-hover:translate-y-[2%] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
           style={{ background: restGlass(project.colors) }}
         />
         {/* Color bloom on hover */}
@@ -194,8 +191,8 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
           />
         </div>
         <CornerNotch />
-      </div>
-    </a>
+      </motion.a>
+    </div>
   );
 }
 
