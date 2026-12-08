@@ -5,15 +5,47 @@ import { BobsEntertainmentPopup } from './BobsEntertainmentPopup';
 import { XboxGameArtPopup } from './XboxGameArtPopup';
 import { UclaLibraryPopup } from './UclaLibraryPopup';
 import { GameModeTaskSwitcherPopup } from './GameModeTaskSwitcherPopup';
+import { Reveal } from './Reveal';
+import rogTaskSwitcher from '../../assets/rog_task_switcher.webp';
+import uclaMacbook from '../../assets/ucla_macbook.webp';
+import bobsPolaroid from '../../assets/1cc8a2ee1d5d8f52b0d3f2c8b21e2d8e7cad3e1b.webp';
+import rogHandheld from '../../assets/rog_handheld.webp';
 
-const projects = [
+// Each card's glass is a soft gradient built from three colors sampled from its cover.
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  colors: [string, string, string];
+  // Padding around the preview inside the image panel (smaller = larger preview)
+  imagePad: string;
+  // Extra classes for the preview itself (rounded corners + shadow for flat photos)
+  imageClass?: string;
+};
+
+const projects: Project[] = [
   {
     title: "Making Task Switcher a full-screen experience",
     description: "First designer to collaborate with Windows to make task switching a handheld-friendly experience.",
+    image: rogTaskSwitcher,
+    alt: "Xbox Ally task switcher shown on an ROG Xbox Ally",
+    width: 1280,
+    height: 535,
+    colors: ['#bfe3cf', '#bfe9ef', '#dfe6e3'],
+    imagePad: 'p-[14px] lg:p-[30px]',
   },
   {
     title: "Improving UCLA Library's search experience",
     description: "Guiding students to advanced search when results fall short.",
+    image: uclaMacbook,
+    alt: "UCLA Library search shown on a laptop",
+    width: 664,
+    height: 384,
+    colors: ['#b4d3ee', '#fff0b8', '#d5e4f3'],
+    imagePad: 'p-[14px] lg:p-[10px]',
   },
   // {
   //   title: "Xbox game art updater",
@@ -22,27 +54,148 @@ const projects = [
   {
     title: "Bobs Entertainment",
     description: "Satirical installation exploring the legacy of gendered power dynamics in gaming.",
+    image: bobsPolaroid,
+    alt: "Bobs Entertainment installation photo",
+    width: 1000,
+    height: 1000,
+    colors: ['#f2c3e6', '#f1f6b8', '#e5d6f4'],
+    imagePad: 'p-[18px] lg:p-[22px]',
+    imageClass: 'rounded-[10px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]',
   },
   {
     title: "Handheld Compatibility Program",
     description: "Helping players understand how games perform on handheld systems.",
+    image: rogHandheld,
+    alt: "Handheld compatibility details shown on an ROG Xbox Ally",
+    width: 1280,
+    height: 535,
+    colors: ['#cfe8d3', '#e3f1d2', '#dde9e1'],
+    imagePad: 'p-[14px] lg:p-[30px]',
   },
 ];
 
-function ArrowUpRight() {
+const mix = (hex: string, t: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t));
+  return `rgb(${ch.join(',')})`;
+};
+
+// Resting state: mostly white glass with faint color near the corners
+const restGlass = ([a, b, c]: Project['colors']) =>
+  `linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.1) 55%),
+   radial-gradient(120% 150% at 0% 0%, ${mix(a, 0.45)} 0%, transparent 50%),
+   radial-gradient(110% 140% at 100% 5%, ${mix(b, 0.45)} 0%, transparent 48%),
+   radial-gradient(130% 150% at 65% 115%, ${mix(c, 0.45)} 0%, transparent 50%),
+   #f8f8f8`;
+
+// Hover state: the same colors, fuller, fading in over the resting glass
+const hoverGlass = ([a, b, c]: Project['colors']) =>
+  `radial-gradient(120% 150% at 0% 0%, ${a} 0%, transparent 65%),
+   radial-gradient(110% 140% at 100% 5%, ${b} 0%, transparent 62%),
+   radial-gradient(130% 150% at 65% 115%, ${c} 0%, transparent 65%)`;
+
+const EASE = 'ease-[cubic-bezier(0.2,0.7,0.2,1)]';
+
+function ArrowIcon() {
   return (
-    <motion.div 
-      className="relative shrink-0 size-[40px] sm:size-[50px] md:size-[60px]"
-      variants={{
-        hover: { rotate: 45 }
+    <svg className="size-[20px] md:size-[22px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// The white tab in the image's bottom-right corner, with curved edges, that holds the arrow.
+// The tab is page-white so it reads as a notch cut out of the image panel.
+function CornerNotch() {
+  const fillet = 'radial-gradient(circle at 0 2px, transparent calc(var(--r) - 1px), #fff calc(var(--r) - 0.3px))';
+  const filletLeft = 'radial-gradient(circle at 2px 0, transparent calc(var(--r) - 1px), #fff calc(var(--r) - 0.3px))';
+  return (
+    <div aria-hidden="true" className="pointer-events-none">
+      <div
+        className="absolute right-[-1px] bottom-[-1px] bg-white overflow-hidden text-[#5a5a5a] group-hover:text-[#2f2f2f] transition-colors duration-300"
+        style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}
+      >
+        {/* Arrow that leaves toward the top-right on hover */}
+        <div
+          className={`absolute inset-0 flex items-center justify-center transition-transform duration-500 ${EASE} group-hover:translate-x-[48px] group-hover:-translate-y-[48px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0`}
+        >
+          <ArrowIcon />
+        </div>
+        {/* Arrow that arrives from the bottom-left */}
+        <div
+          className={`absolute inset-0 flex items-center justify-center -translate-x-[48px] translate-y-[48px] transition-transform duration-500 ${EASE} group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:hidden`}
+        >
+          <ArrowIcon />
+        </div>
+      </div>
+      <div
+        className="absolute right-[-1px]"
+        style={{ bottom: 'var(--t)', width: 'calc(var(--r) + 1px)', height: 'calc(var(--r) + 2px)', background: fillet }}
+      />
+      <div
+        className="absolute bottom-[-1px]"
+        style={{ right: 'var(--t)', width: 'calc(var(--r) + 2px)', height: 'calc(var(--r) + 1px)', background: filletLeft }}
+      />
+    </div>
+  );
+}
+
+function ProjectCard({ project, index, href, onOpen }: { project: Project; index: number; href: string; onOpen: () => void }) {
+  const flipped = index % 2 === 1;
+  return (
+    <a
+      href={href}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        onOpen();
       }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className={`group flex flex-col-reverse gap-[8px] lg:gap-[12px] w-full cursor-pointer lg:h-[220px] xl:h-[240px] rounded-[16px] md:rounded-[20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a] ${
+        flipped ? 'lg:flex-row-reverse' : 'lg:flex-row'
+      }`}
     >
-      <svg className="absolute block size-full" fill="none" viewBox="0 0 60 60">
-        <path d="M17.5 42.5L42.5 17.5" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
-        <path d="M17.5 17.5H42.5V42.5" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
-      </svg>
-    </motion.div>
+      {/* Text */}
+      <div className="lg:flex-[5] min-w-0 rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[18px] md:p-[24px] flex flex-col justify-between gap-[20px] font-['Work_Sans']">
+        <span className="text-[12px] md:text-[13px] tracking-[0.06em] text-[#6b6b6b]">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <div>
+          <p className="text-[20px] sm:text-[22px] lg:text-[24px] 2xl:text-[28px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">
+            {project.title}
+          </p>
+          <p className="mt-[8px] md:mt-[12px] text-[15px] md:text-[16px] 2xl:text-[18px] leading-[1.4] text-[#5a5a5a]">
+            {project.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Image */}
+      <div className="relative lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate rounded-[16px] md:rounded-[20px] [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px]">
+        {/* Resting glass: drifts slowly on hover */}
+        <div
+          className={`absolute -inset-[12%] transition-transform duration-[1400ms] ease-out group-hover:-translate-x-[3%] group-hover:translate-y-[2%] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none`}
+          style={{ background: restGlass(project.colors) }}
+        />
+        {/* Color bloom on hover */}
+        <div
+          className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 motion-reduce:transition-none"
+          style={{ background: hoverGlass(project.colors) }}
+        />
+        {/* Preview grows a little on hover */}
+        <div className={`absolute inset-0 flex items-center justify-center box-border ${project.imagePad}`}>
+          <img
+            src={project.image}
+            alt={project.alt}
+            width={project.width}
+            height={project.height}
+            loading="lazy"
+            decoding="async"
+            className={`block max-w-full max-h-full w-auto h-auto transition-transform duration-700 ${EASE} group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:transform-none ${project.imageClass ?? ''}`}
+          />
+        </div>
+        <CornerNotch />
+      </div>
+    </a>
   );
 }
 
@@ -149,41 +302,21 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         </p>
       </motion.div>
 
-      {/* Projects List */}
-      <div className="flex flex-col w-full">
-        {projects.map((project, index) => (
-          <div key={index} className="w-full">
-            <motion.div 
-              whileHover="hover"
-              initial="initial"
-              className="group flex items-center justify-between w-full mb-[20px] sm:mb-[25px] md:mb-[33px] cursor-pointer gap-4"
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0 }
-              }}
-              animate={isVisible ? 'visible' : 'hidden'}
-              transition={{ duration: 0.6, ease: 'easeOut', delay: 0.3 + index * 0.1 }}
-              onClick={() => openCase(project.title)}
-            >
-              <div className="flex flex-col font-['Work_Sans'] items-start leading-[normal] text-[#767676] flex-1 min-w-0 group-hover:opacity-70 transition-opacity">
-                <p className="text-[20px] sm:text-[28px] md:text-[36px] w-full mb-[6px] sm:mb-[10px] md:mb-[12px] text-[#767676] sm:text-[#8c8c8c]">{project.title}</p>
-                <p className="text-[14px] sm:text-[16px] md:text-[20px] leading-[1.35] w-full">{project.description}</p>
-              </div>
-              <ArrowUpRight />
-            </motion.div>
-            
-            {/* Divider Line - hide after last item */}
-            {index < projects.length - 1 && (
-              <motion.div
-                className="h-px bg-[#afafaf] w-full mb-[20px] sm:mb-[25px] md:mb-[33px]"
-                initial={{ scaleX: 0 }}
-                animate={isVisible ? { scaleX: 1 } : { scaleX: 0 }}
-                transition={{ duration: 0.5, ease: 'easeOut', delay: 0.4 + index * 0.1 }}
-                style={{ transformOrigin: 'left' }}
+      {/* Projects: each card fades in as it scrolls into view */}
+      <div className="flex flex-col gap-[12px] w-full">
+        {projects.map((project, index) => {
+          const slug = CASE_SLUGS[project.title];
+          return (
+            <Reveal key={project.title}>
+              <ProjectCard
+                project={project}
+                index={index}
+                href={slug ? `/work/${slug}` : '#'}
+                onOpen={() => openCase(project.title)}
               />
-            )}
-          </div>
-        ))}
+            </Reveal>
+          );
+        })}
       </div>
 
         </>
