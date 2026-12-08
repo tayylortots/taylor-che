@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 function Frame() {
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px]">Exhibit piece</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Exhibit piece</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 734 1">
@@ -17,7 +17,7 @@ function Frame() {
           </svg>
         </div>
       </div>
-      <p className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px]">Bobs Entertainment</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Bobs Entertainment</p>
     </div>
   );
 }
@@ -45,7 +45,7 @@ function ExternalLink() {
 function Frame4() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] sm:gap-[40px] md:gap-[48px] items-start justify-center relative shrink-0">
-      <div className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[13px] sm:text-[14px] md:text-[16px] whitespace-nowrap">
+      <div className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[13px] sm:text-[14px] md:text-[16px] whitespace-nowrap">
         <p className="mb-0">Bobs Entertainment.</p>
         <p className="mb-0">Web, projection, graphic, video.</p>
         <p>2024.</p>

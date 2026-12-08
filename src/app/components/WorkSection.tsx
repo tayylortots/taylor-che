@@ -121,7 +121,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         <div className="w-full max-w-[900px] mx-auto">
           <button
             onClick={closeCase}
-            className="group flex items-center gap-[8px] mb-[24px] sm:mb-[32px] font-['Istok_Web'] text-[#989898] text-[14px] sm:text-[16px] md:text-[18px] hover:opacity-70 transition-opacity cursor-pointer"
+            className="group flex items-center gap-[8px] mb-[24px] sm:mb-[32px] font-['Work_Sans'] text-[#767676] text-[14px] sm:text-[16px] md:text-[18px] hover:opacity-70 transition-opacity cursor-pointer"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-[2px]">
               <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -144,7 +144,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <p className="font-['Istok_Web'] leading-[normal] not-italic text-[#989898] text-[60px] sm:text-[90px] md:text-[128px] w-full">
+        <p className="font-['Work_Sans'] leading-[normal] not-italic text-[#8c8c8c] text-[60px] sm:text-[90px] md:text-[128px] w-full">
           Index
         </p>
       </motion.div>
@@ -165,9 +165,9 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
               transition={{ duration: 0.6, ease: 'easeOut', delay: 0.3 + index * 0.1 }}
               onClick={() => openCase(project.title)}
             >
-              <div className="flex flex-col font-['Istok_Web'] items-start leading-[normal] text-[#989898] flex-1 min-w-0 group-hover:opacity-70 transition-opacity">
-                <p className="text-[20px] sm:text-[28px] md:text-[36px] w-full mb-1 sm:mb-2">{project.title}</p>
-                <p className="text-[14px] sm:text-[16px] md:text-[20px] w-full">{project.description}</p>
+              <div className="flex flex-col font-['Work_Sans'] items-start leading-[normal] text-[#767676] flex-1 min-w-0 group-hover:opacity-70 transition-opacity">
+                <p className="text-[20px] sm:text-[28px] md:text-[36px] w-full mb-[6px] sm:mb-[10px] md:mb-[12px] text-[#767676] sm:text-[#8c8c8c]">{project.title}</p>
+                <p className="text-[14px] sm:text-[16px] md:text-[20px] leading-[1.35] w-full">{project.description}</p>
               </div>
               <ArrowUpRight />
             </motion.div>

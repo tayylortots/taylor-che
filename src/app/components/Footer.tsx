@@ -91,7 +91,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0 }}
       >
         <h1 className="text-[56px] sm:text-[90px] md:text-[128px] leading-tight font-black font-['Noto_Sans_SC'] text-transparent bg-clip-text bg-gradient-to-b from-[#d9d9d9] to-[#737373]">
-          谢谢 <span className="font-['Istok_Web'] italic font-extralight text-[44px] sm:text-[90px] md:text-[128px] whitespace-nowrap">(thank you).</span>
+          谢谢 <span className="font-['Work_Sans'] italic font-extralight text-[44px] sm:text-[90px] md:text-[128px] whitespace-nowrap">(thank you).</span>
         </h1>
       </motion.div>
 
@@ -103,13 +103,13 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0 }}
       >
         <h1 className="text-[56px] sm:text-[90px] md:text-[128px] leading-tight font-black font-['Noto_Sans_SC'] text-transparent bg-clip-text bg-gradient-to-b from-[#fefed6] to-[rgba(243,238,190,0)]">
-          谢谢 <span className="font-['Istok_Web'] italic font-extralight text-[44px] sm:text-[90px] md:text-[128px] whitespace-nowrap">(thank you).</span>
+          谢谢 <span className="font-['Work_Sans'] italic font-extralight text-[44px] sm:text-[90px] md:text-[128px] whitespace-nowrap">(thank you).</span>
         </h1>
       </motion.div>
 
       {/* Footer Meta — bottom left */}
       <motion.div
-        className="absolute bottom-[120px] sm:bottom-8 md:bottom-12 left-1/2 sm:left-8 md:left-12 -translate-x-1/2 sm:translate-x-0 font-['Istok_Web'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal w-[200px] sm:w-[180px] md:w-[200px] text-center sm:text-left z-20 pointer-events-auto"
+        className="absolute bottom-[120px] sm:bottom-8 md:bottom-12 left-1/2 sm:left-8 md:left-12 -translate-x-1/2 sm:translate-x-0 font-['Work_Sans'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal w-[200px] sm:w-[180px] md:w-[200px] text-center sm:text-left z-20 pointer-events-auto"
         initial={{ opacity: 0, x: -20 }}
         animate={isRevealed ? { opacity: 1, x: 0, color: isRevealed ? '#fefed6' : '#cecece' } : { opacity: 0, x: -20 }}
         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.4 }}
@@ -145,7 +145,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
           />
         </svg>
         <motion.span
-          className="font-['Istok_Web'] text-[14px] sm:text-[16px] md:text-[20px]"
+          className="font-['Work_Sans'] text-[14px] sm:text-[16px] md:text-[20px]"
           animate={{ color: isRevealed ? '#fefed5' : '#cecece' }}
           transition={{ duration: 1.2 }}
         >
@@ -155,7 +155,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Thanks for visiting — bottom right */}
       <motion.div
-        className="absolute bottom-6 sm:bottom-8 md:bottom-12 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 sm:right-8 md:right-12 font-['Istok_Web'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal text-center sm:text-right z-20 pointer-events-auto"
+        className="absolute bottom-6 sm:bottom-8 md:bottom-12 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 sm:right-8 md:right-12 font-['Work_Sans'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal text-center sm:text-right z-20 pointer-events-auto"
         initial={{ opacity: 0, x: 20 }}
         animate={isRevealed ? { opacity: 1, x: 0, color: isRevealed ? '#fefed6' : '#cecece' } : { opacity: 0, x: 20 }}
         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.6 }}

@@ -73,7 +73,7 @@ export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, hre
           boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 4px 6px rgba(255, 255, 255, 0.5)",
         }}
       >
-        <span className="text-[#757575] font-['Istok_Web'] text-lg whitespace-nowrap pointer-events-none">
+        <span className="text-[#757575] font-['Work_Sans'] text-lg whitespace-nowrap pointer-events-none">
           {text}
         </span>
         {hasArrow && (

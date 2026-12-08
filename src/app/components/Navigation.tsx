@@ -48,7 +48,7 @@ function NavItem({ label, isActive, onClick }: { label: string; isActive: boolea
         }
       `}
     >
-      <span className="font-['Istok_Web'] leading-[normal] not-italic text-[#afafaf] text-[24px]">
+      <span className="font-['Work_Sans'] leading-[normal] not-italic text-[#8c8c8c] text-[24px]">
         {label}
       </span>
     </button>

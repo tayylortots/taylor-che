@@ -34,7 +34,7 @@ export function ContactSection({ isVisible }: { isVisible: boolean }) {
         animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <p className="font-['Istok_Web'] leading-[normal] not-italic text-[#989898] text-[60px] sm:text-[90px] md:text-[128px] w-full">
+        <p className="font-['Work_Sans'] leading-[normal] not-italic text-[#8c8c8c] text-[60px] sm:text-[90px] md:text-[128px] w-full">
           Links
         </p>
       </motion.div>
@@ -55,8 +55,8 @@ export function ContactSection({ isVisible }: { isVisible: boolean }) {
                 animate={isVisible ? 'visible' : 'hidden'}
                 transition={{ duration: 0.6, ease: 'easeOut', delay: 0.3 + index * 0.1 }}
               >
-                <div className="flex flex-col font-['Istok_Web'] items-start leading-[normal] text-[#989898] flex-1 min-w-0 group-hover:opacity-70 transition-opacity">
-                  <p className="text-[24px] sm:text-[30px] md:text-[36px] w-full">{link.title}</p>
+                <div className="flex flex-col font-['Work_Sans'] items-start leading-[normal] text-[#767676] flex-1 min-w-0 group-hover:opacity-70 transition-opacity">
+                  <p className="text-[24px] sm:text-[30px] md:text-[36px] w-full text-[#8c8c8c]">{link.title}</p>
                 </div>
                 <ArrowUpRight />
               </motion.div>

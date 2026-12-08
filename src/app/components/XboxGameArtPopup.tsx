@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 function Frame() {
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px]">Figma Plugin</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Figma Plugin</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 712 1">
@@ -14,7 +14,7 @@ function Frame() {
           </svg>
         </div>
       </div>
-      <p className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px]">Xbox game art updater</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Xbox game art updater</p>
     </div>
   );
 }
@@ -108,7 +108,7 @@ export function XboxGameArtPopup({ isOpen, onClose, inline = false }: XboxGameAr
           <Reveal className="relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full md:w-[574px] h-[280px] sm:h-[400px] md:h-[560px]">
             <img loading="lazy" decoding="async" alt="Xbox Game Art Updater plugin interface" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] sm:rounded-[16px] md:rounded-[20px] size-full" src={imgGameArtUpdater1} />
           </Reveal>
-          <Reveal className="flex-1 font-['Istok_Web'] leading-[normal] not-italic text-[#989898] text-[14px] sm:text-[15px] md:text-[16px]">
+          <Reveal className="flex-1 font-['Work_Sans'] leading-[normal] not-italic text-[#767676] text-[14px] sm:text-[15px] md:text-[16px]">
             Accelerating personal workflow to update game cards within Figma.
           </Reveal>
         </div>
@@ -154,7 +154,7 @@ export function XboxGameArtPopup({ isOpen, onClose, inline = false }: XboxGameAr
                 </div>
                 
                 {/* Text */}
-                <div className="flex-1 font-['Istok_Web'] leading-[normal] not-italic text-[#989898] text-[14px] sm:text-[15px] md:text-[16px]">
+                <div className="flex-1 font-['Work_Sans'] leading-[normal] not-italic text-[#767676] text-[14px] sm:text-[15px] md:text-[16px]">
                   Accelerating personal workflow to update game cards within Figma.
                 </div>
               </div>

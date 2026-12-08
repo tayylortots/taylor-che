@@ -15,7 +15,7 @@ import imgFinalImage1 from "figma:asset/3f5678935f4f24f1a8e441f23e32591fd57ee466
 function Frame5() {
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 675 1">
@@ -23,7 +23,7 @@ function Frame5() {
           </svg>
         </div>
       </div>
-      <p className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px]">UCLA Library search experience</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">UCLA Library search experience</p>
     </div>
   );
 }
@@ -42,18 +42,18 @@ function Frame2() {
 
 function Frame7() {
   return (
-    <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
       <p className="leading-[normal] relative shrink-0 text-[#666]">Overview</p>
-      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#989898] w-full">As designers for the UCLA Library, we spent the year identifying pain points in Primo, the search engine that supports over 40,000 students, to improve the library search experience.</p>
+      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#767676] w-full">As designers for the UCLA Library, we spent the year identifying pain points in Primo, the search engine that supports over 40,000 students, to improve the library search experience.</p>
     </div>
   );
 }
 
 function Frame8() {
   return (
-    <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
       <p className="leading-[normal] relative shrink-0 text-[#666]">Outcome</p>
-      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#989898] w-full">Over six months, I identified major areas for improvement and presented issues and recommendations for enhancing Primo to a UC board of 10+ representatives, receiving strong positive feedback.</p>
+      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#767676] w-full">Over six months, I identified major areas for improvement and presented issues and recommendations for enhancing Primo to a UC board of 10+ representatives, receiving strong positive feedback.</p>
     </div>
   );
 }
@@ -71,7 +71,7 @@ function Frame13() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start relative shrink-0 w-[80px] sm:w-[90px] md:w-[106px]">
       <p className="relative shrink-0 text-[#666]">Role</p>
-      <p className="relative shrink-0 text-[#989898]">Design lead</p>
+      <p className="relative shrink-0 text-[#767676]">Design lead</p>
     </div>
   );
 }
@@ -80,14 +80,14 @@ function Frame14() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start relative shrink-0 w-[80px] sm:w-[90px] md:w-[106px]">
       <p className="relative shrink-0 text-[#666]">Year</p>
-      <p className="relative shrink-0 text-[#989898]">2023</p>
+      <p className="relative shrink-0 text-[#767676]">2023</p>
     </div>
   );
 }
 
 function Frame10() {
   return (
-    <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
       <Frame13 />
       <Frame14 />
     </div>
@@ -107,16 +107,16 @@ function Frame23() {
   return (
     <div className="content-stretch flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] items-start relative w-full sm:flex-[1_0_0]">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The problem</p>
-      <p className="leading-[normal] relative shrink-0 text-[#989898] text-[18px] sm:text-[24px] md:text-[32px] w-full">Search results lack relevance, context, and error support</p>
+      <p className="leading-[normal] relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">Search results lack relevance, context, and error support</p>
     </div>
   );
 }
 
 function Frame15() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row font-['Istok_Web'] gap-[20px] sm:gap-[28px] md:gap-[38px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-[20px] sm:gap-[28px] md:gap-[38px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <Frame23 />
-      <p className="w-full sm:flex-[1_0_0] leading-[0] relative text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] whitespace-pre-wrap">
+      <p className="w-full sm:flex-[1_0_0] leading-[0] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] whitespace-pre-wrap">
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px]">{`Users often encountered irrelevant search results and lacked enough context to quickly assess resource relevance. `}</span>
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#666]">The system did not support error prevention, accessibility prioritization, or efficient search refinement,</span>
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px]">{` forcing users to take extra steps to find the right materials.`}</span>
@@ -150,16 +150,16 @@ function Frame22() {
   return (
     <div className="content-stretch flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] items-start relative w-full sm:flex-[1_0_0]">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">User research</p>
-      <p className="leading-[normal] relative shrink-0 text-[#989898] text-[18px] sm:text-[24px] md:text-[32px] w-full">In fact, here are what users say about the current experience...</p>
+      <p className="leading-[normal] relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">In fact, here are what users say about the current experience...</p>
     </div>
   );
 }
 
 function Frame17() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row font-['Istok_Web'] gap-[20px] sm:gap-[28px] md:gap-[38px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-[20px] sm:gap-[28px] md:gap-[38px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <Frame22 />
-      <p className="w-full sm:flex-[1_0_0] leading-[0] relative text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] whitespace-pre-wrap">
+      <p className="w-full sm:flex-[1_0_0] leading-[0] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] whitespace-pre-wrap">
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px]">{`I interviewed `}</span>
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#666]">5 undergrad and 5 grad students</span>
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px]">
@@ -179,11 +179,11 @@ function QuoteBox({ quote, attribution }: { quote: string; attribution: string }
         <div aria-hidden="true" className="absolute border border-[#808080] border-solid inset-0 pointer-events-none rounded-[20px] sm:rounded-[30px] md:rounded-[40px]" />
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex items-center justify-center p-[16px] sm:p-[20px] md:p-[28px] relative w-full">
-            <p className="flex-[1_0_0] font-['Istok_Web'] leading-[normal] min-h-px min-w-px not-italic relative text-[#989898] text-[12px] sm:text-[14px] md:text-[18px] whitespace-pre-wrap">{quote}</p>
+            <p className="flex-[1_0_0] font-['Work_Sans'] leading-[normal] min-h-px min-w-px not-italic relative text-[#767676] text-[12px] sm:text-[14px] md:text-[18px] whitespace-pre-wrap">{quote}</p>
           </div>
         </div>
       </div>
-      <p className="font-['Istok_Web'] leading-[normal] not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[18px] text-right w-full whitespace-pre-wrap">{attribution}</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[18px] text-right w-full whitespace-pre-wrap">{attribution}</p>
     </div>
   );
 }
@@ -219,9 +219,9 @@ function Frame44() {
 function Frame18() {
   return (
     <div className="bg-[#f9f8f8] min-h-[160px] sm:min-h-[220px] md:min-h-[280px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[24px] sm:p-[40px] md:p-[54px]">
-      <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">Balancing the needs of two audiences</p>
-        <p className="leading-[0] relative text-[#989898] text-[18px] sm:text-[24px] md:text-[32px] w-full">
+        <p className="leading-[0] relative text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">
           <span className="leading-[normal] text-[#666]">Students</span>
           <span className="leading-[normal]">{` wanted a simple search experience, as if performing a Google Search, but`}</span>
           <span className="leading-[normal] text-[#666]">{` librarians`}</span>
@@ -234,10 +234,10 @@ function Frame18() {
 
 function Frame47() {
   return (
-    <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">Ideating</p>
-      <p className="leading-[normal] min-w-full relative shrink-0 text-[#989898] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Initial proposed ideas</p>
-      <p className="leading-[0] min-w-full relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">
+      <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Initial proposed ideas</p>
+      <p className="leading-[0] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px]">{`From looking at `}</span>
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#666]">11 different library sites</span>
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px]">{` and user testing their search engines, I noted 3 reoccurring features that we lacked and might improve our own engine.`}</span>
@@ -252,9 +252,9 @@ function IdeaRow({ image, number, title }: { image: string; number: string; titl
       <div className="bg-[#3b3b3b] h-[180px] sm:h-[260px] md:h-[336px] overflow-clip relative rounded-[6px] sm:rounded-[7px] md:rounded-[8px] shrink-0 w-full sm:w-[240px] md:w-[357px] flex items-center justify-center">
         <img loading="lazy" decoding="async" alt={`Idea ${number}`} className="max-w-[85%] max-h-[60%] object-contain pointer-events-none" src={image} />
       </div>
-      <div className="content-stretch flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start justify-center leading-[18px] sm:leading-[20px] md:leading-[22px] min-h-px min-w-px relative text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] sm:flex-[1_0_0]">
-        <p className="font-['Istok_Web'] font-normal relative shrink-0 text-[#666]">{number}</p>
-        <p className="font-['Istok_Web'] font-normal relative shrink-0">{title}</p>
+      <div className="content-stretch flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start justify-center leading-[18px] sm:leading-[20px] md:leading-[22px] min-h-px min-w-px relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] sm:flex-[1_0_0]">
+        <p className="font-['Work_Sans'] font-normal relative shrink-0 text-[#666]">{number}</p>
+        <p className="font-['Work_Sans'] font-normal relative shrink-0">{title}</p>
       </div>
     </div>
   );
@@ -294,9 +294,9 @@ function Frame19() {
 function Frame27() {
   return (
     <div className="bg-[#f9f8f8] min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[24px] sm:p-[36px] md:p-[49px]">
-      <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">A surprise constraint</p>
-        <p className="leading-[0] relative text-[#989898] text-[18px] sm:text-[24px] md:text-[32px] w-full">
+        <p className="leading-[0] relative text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">
           <span className="leading-[normal]">{`Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that `}</span>
           <span className="leading-[normal] text-[#666]">Primo's backend limitations would prevent the implementation of a "suggestions" feature</span>
           <span className="leading-[normal]">, requiring us to explore alternative solutions.</span>
@@ -308,16 +308,16 @@ function Frame27() {
 
 function Frame36() {
   return (
-    <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The solution</p>
-      <p className="leading-[normal] min-w-full relative shrink-0 text-[#989898] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Prioritizing impact within a smaller design scope</p>
-      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Returning to the drawing board, we focused on two shippable features that would still provide students with guidance when navigating Primo's search.</p>
+      <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Prioritizing impact within a smaller design scope</p>
+      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Returning to the drawing board, we focused on two shippable features that would still provide students with guidance when navigating Primo's search.</p>
     </div>
   );
 }
 
 function Frame38() {
-  const captionText = "font-['Istok_Web'] leading-[12px] sm:leading-[14px] md:leading-[16px] lg:leading-[18px] not-italic text-[#989898] text-[8px] sm:text-[10px] md:text-[12px] lg:text-[14px] tracking-[0.42px]";
+  const captionText = "font-['Work_Sans'] leading-[12px] sm:leading-[14px] md:leading-[16px] lg:leading-[18px] not-italic text-[#767676] text-[8px] sm:text-[10px] md:text-[12px] lg:text-[14px] tracking-[0.42px]";
   return (
     <div className="bg-[#f9f8f8] overflow-clip relative rounded-[6px] sm:rounded-[7px] md:rounded-[8px] w-full p-[16px] sm:p-[20px] md:p-[24px]">
       <div className="flex flex-col lg:flex-row gap-[16px] sm:gap-[20px] lg:gap-0">
@@ -362,10 +362,10 @@ function Frame28() {
 
 function Frame40() {
   return (
-    <div className="content-stretch flex flex-col font-['Istok_Web'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The impact</p>
-      <p className="leading-[normal] min-w-full relative shrink-0 text-[#989898] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Highly positive reception from the UC Library board and from usability tests</p>
-      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">The proposals were well received by the UC Library board and validated through 8 usability tests. UC Libraries are using our recommendations to work with Primo on back-end improvements. Success will be measured through repeated use, higher Advanced Search engagement, and increased user confidence in finding resources. A full redesign of the design system will be covered in another case study.</p>
+      <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Highly positive reception from the UC Library board and from usability tests</p>
+      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">The proposals were well received by the UC Library board and validated through 8 usability tests. UC Libraries are using our recommendations to work with Primo on back-end improvements. Success will be measured through repeated use, higher Advanced Search engagement, and increased user confidence in finding resources. A full redesign of the design system will be covered in another case study.</p>
     </div>
   );
 }
@@ -502,7 +502,7 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
       >
 <Reveal><Frame5 /></Reveal>
                 
-                <p className="font-['Istok_Web'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Encouraging students to refine their search when results fall short.</p>
+                <p className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Encouraging students to refine their search when results fall short.</p>
                 
                 <Reveal><Frame2 /></Reveal>
                 
@@ -581,7 +581,7 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
                 
                 <Frame5 />
                 
-                <p className="font-['Istok_Web'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#989898] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Encouraging students to refine their search when results fall short.</p>
+                <p className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Encouraging students to refine their search when results fall short.</p>
                 
                 <Frame2 />
                 

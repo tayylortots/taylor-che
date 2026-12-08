@@ -218,7 +218,7 @@ export default function App() {
                       >
                         <button
                           onClick={handleInitialClick}
-                          className="font-['Istok_Web'] text-[#c0c0c0] text-[16px] tracking-wide select-none cursor-pointer px-4 py-2"
+                          className="font-['Work_Sans'] text-[#767676] text-[16px] tracking-wide select-none cursor-pointer px-4 py-2"
                         >
                           <span className="hidden sm:inline">click me.</span>
                           <span className="sm:hidden">tap me.</span>
@@ -235,7 +235,7 @@ export default function App() {
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 1.8, delay: 0.1, ease: 'easeOut' }}
-                          className="font-['Istok_Web'] font-bold text-[#afafaf] text-[36px] sm:text-[48px] md:text-[68px] leading-none uppercase -mb-4 sm:-mb-6"
+                          className="font-['Work_Sans'] font-bold text-[#afafaf] text-[36px] sm:text-[48px] md:text-[68px] leading-none uppercase -mb-4 sm:-mb-6"
                         >
                           TAYLOR
                         </motion.p>
@@ -296,7 +296,7 @@ export default function App() {
                           transition={{ duration: 1.8, delay: 0.5, ease: 'easeOut' }}
                           className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 md:mt-12 pointer-events-auto relative z-20"
                         >
-                          <span className="font-['Istok_Web'] text-[#afafaf] text-[18px] sm:text-[20px] md:text-[24px]">is a...</span>
+                          <span className="font-['Work_Sans'] text-[#767676] md:text-[#8c8c8c] text-[18px] sm:text-[20px] md:text-[24px]">is a...</span>
                           <button
                             data-generate-button
                             onClick={handleGenerate}
@@ -327,7 +327,7 @@ export default function App() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.8, delay: 0.9, ease: 'easeOut' }}
                       >
-                        <span className="font-['Istok_Web'] text-[#afafaf] text-[14px] tracking-wide">scroll down</span>
+                        <span className="font-['Work_Sans'] text-[#767676] text-[14px] tracking-wide">scroll down</span>
                         <motion.svg
                           width="20" height="20" viewBox="0 0 20 20" fill="none"
                           animate={{ y: [0, 5, 0] }}
