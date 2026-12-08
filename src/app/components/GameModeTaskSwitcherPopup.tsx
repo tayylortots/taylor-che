@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
 import { Reveal } from './Reveal';
 import { useState, useRef, useEffect } from 'react';
 import Maximize from "../../imports/Maximize2";
@@ -8,6 +8,9 @@ import beforeImage from "../../assets/before_task_Switcher.webp";
 import afterVideo from "../../assets/task_switcher.mp4";
 import afterPoster from "../../assets/task_switcher_poster.webp";
 import { DeviceShot, ROG, LAPTOP } from './DeviceShot';
+import switcherImg from "../../assets/ts_switcher.webp";
+import redditImg from "../../assets/ts_reddit.webp";
+import similarImg from "../../assets/ts_similar.webp";
 
 // Header breadcrumb
 function Header() {
@@ -40,7 +43,7 @@ function OverviewOutcome() {
       <div className="content-stretch flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] items-start justify-center relative w-full sm:flex-[1_0_0]">
         <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
           <p className="leading-[normal] relative shrink-0 text-[#666]">Overview</p>
-          <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#767676] w-full">As the first designer to bridge the Xbox and Windows teams, I drove product vision for how players switch apps on Windows handheld devices over 4 months. Grounded in user research, I designed an optimized Task Switcher experience for handheld, work that closely informed what was ultimately shipped by the Windows team. A huge shoutout to Christian Valencia, senior designer who took ownership and brought it across the finish line.</p>
+          <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#767676] w-full">As the first designer to bridge the Xbox and Windows teams, I drove product vision for how players switch apps on Windows handheld devices over 4 months. I audited the existing Task Switcher hands-on with a controller, then designed and iterated a controller-first experience and handed the full design spec to the Windows team. It closely informed what was ultimately shipped. A huge shoutout to Christian Valencia, senior designer who took ownership and brought it across the finish line.</p>
         </div>
       </div>
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
@@ -71,6 +74,316 @@ function Problem() {
         </p>
       </div>
       <DeviceShot device={LAPTOP} src={beforeImage} alt="Windows Task Switcher before redesign" width={1800} height={1011} />
+    </div>
+  );
+}
+
+
+const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]";
+const BIG = "leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
+const IMG = "block w-full h-auto rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
+
+function Head({ label, title }: { label: string; title: string }) {
+  return (
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+      <p className={LABEL}>{label}</p>
+      <p className={BIG}>{title}</p>
+    </div>
+  );
+}
+
+// Overview + summary as one group
+function OverviewGroup() {
+  return (
+    <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
+      <OverviewOutcome />
+      <Summary />
+    </div>
+  );
+}
+
+// Three-line summary
+function Summary() {
+  const items = [
+    { h: "The problem", t: "Windows' Task Switcher was built for a mouse. On handhelds, the D-pad and buttons did nothing in it." },
+    { h: "What I did", t: "Audited it hands-on with a controller, benchmarked other devices, then designed and iterated a controller-first experience." },
+    { h: "The result", t: "It shipped in the Xbox Full Screen Experience. Reviewers called it \"a literal godsend.\"" },
+  ];
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+      {items.map((i) => (
+        <div key={i.h} className="flex flex-col gap-[8px]">
+          <p className={LABEL}>{i.h}</p>
+          <p className={BODY}>{i.t}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// My role
+function MyRole() {
+  const mine = [
+    "Audited the Windows Task Switcher on handheld hardware, with a controller",
+    "Documented three gaps and gathered real user complaints",
+    "Benchmarked Apple, Nintendo Switch and Steam Deck",
+    "Designed and iterated the controller-first concept",
+    "Handed off the full design spec for development, with the reasoning behind where each component sits and why",
+  ];
+  const theirs = [
+    "Windows team built the production experience, with Christian Valencia as design owner",
+    "Shaped the design to fit Windows' design language",
+    "Final visuals, edge cases and launch decisions",
+  ];
+  const List = ({ title, items }: { title: string; items: string[] }) => (
+    <div className="flex flex-col gap-[12px] font-['Work_Sans'] tracking-[0.42px] flex-1 min-w-0">
+      <p className={LABEL}>{title}</p>
+      <ul className="flex flex-col gap-[8px] list-disc pl-[18px]">
+        {items.map((t) => <li key={t} className={BODY}>{t}</li>)}
+      </ul>
+    </div>
+  );
+  return (
+    <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
+      <Head label="My role" title="I owned the audit and the design direction. The Windows team built and shipped it." />
+      <div className="bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[24px] sm:p-[36px] md:p-[49px] flex flex-col sm:flex-row gap-[24px] sm:gap-[38px]">
+        <List title="What I did" items={mine} />
+        <List title="What the Windows team did" items={theirs} />
+      </div>
+    </div>
+  );
+}
+
+// Audit
+function Audit() {
+  const steps = [
+    { b: "Audit", s: "Hands-on, controller in hand" },
+    { b: "Benchmark", s: "Other handheld and console UIs" },
+    { b: "Iterate", s: "Concepts and prototypes" },
+    { b: "Hand off", s: "Full design spec to Windows" },
+  ];
+  return (
+    <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
+      <Head label="The audit" title="I used the Task Switcher on a handheld, with a controller, and mapped where it broke." />
+      <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-[#ebebeb] font-['Work_Sans'] tracking-[0.42px]">
+        {steps.map((st) => (
+          <div key={st.b} className="pt-[16px] pr-[16px] flex flex-col gap-[4px]">
+            <p className={LABEL}>{st.b}</p>
+            <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] leading-[16px]">{st.s}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Gaps: the screenshot zooms into each problem area as the page scrolls
+const GAPS = [
+  {
+    title: "Small UI & no controller support",
+    body: "Users couldn't navigate the UI with the device's built-in controls.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="size-full" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8h12a3 3 0 0 1 3 3.2l-.6 4.6a2.2 2.2 0 0 1-3.9 1.1L15 15H9l-1.5 1.9a2.2 2.2 0 0 1-3.9-1.1L3 11.200A3 3 0 0 1 6 8z"/><path d="M8 10.500v2M7 11.500h2"/><circle cx="16" cy="11" r=".6"/></svg>
+    ),
+  },
+  {
+    title: "No way to close apps",
+    body: "The Windows tabs don't have a way to close the apps with the current UI and built-in controls.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="size-full" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    ),
+  },
+  {
+    title: "Not gaming-context oriented",
+    body: "Windows is multipurpose and doesn't guide users to gaming experiences on handhelds. Gaming handhelds run the same version of Windows seen on PCs and desktops.",
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-full" fill="currentColor"><path d="M4 4h7.2v7.2H4zM12.800 4H20v7.2h-7.200zM4 12.800h7.200V20H4zM12.800 12.800H20V20h-7.200z"/></svg>
+    ),
+  },
+];
+
+function GapCard({ gap, index }: { gap: typeof GAPS[number]; index: number }) {
+  return (
+    <div className="bg-[#14161c] text-white rounded-[14px] sm:rounded-[18px] p-[16px] sm:p-[22px] flex flex-col gap-[10px] sm:gap-[14px] w-full font-['Work_Sans'] tracking-[0.2px]">
+      <div className="flex items-center gap-[12px] sm:gap-[14px]">
+        <div className="size-[34px] sm:size-[44px] shrink-0 rounded-[10px] bg-white/10 border border-white/15 p-[8px] sm:p-[10px] text-white">{gap.icon}</div>
+        <div className="flex flex-col">
+          <p className="text-[10px] sm:text-[11px] text-white/55 uppercase tracking-[0.8px]">Gap {index + 1} of {GAPS.length}</p>
+          <p className="text-[15px] sm:text-[19px] md:text-[21px] leading-[1.2]">{gap.title}</p>
+        </div>
+      </div>
+      <p className="text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] text-white/70">{gap.body}</p>
+    </div>
+  );
+}
+
+function Gaps() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const p = useMotionValue(0);
+  const [vh, setVh] = useState(800);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduce) return;
+    let sp: HTMLElement | Window = window;
+    let n: HTMLElement | null = el.parentElement;
+    while (n) {
+      const o = getComputedStyle(n).overflowY;
+      if (o === 'auto' || o === 'scroll') { sp = n; break; }
+      n = n.parentElement;
+    }
+    const update = () => {
+      const isWin = sp === window;
+      const h = isWin ? window.innerHeight : (sp as HTMLElement).clientHeight;
+      const top = isWin ? 0 : (sp as HTMLElement).getBoundingClientRect().top;
+      setVh((prev) => (Math.abs(prev - h) > 1 ? h : prev));
+      const r = el.getBoundingClientRect();
+      const total = r.height - h;
+      p.set(total > 0 ? Math.min(1, Math.max(0, (top - r.top) / total)) : 0);
+    };
+    update();
+    sp.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { sp.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, [reduce, p]);
+
+  // Camera path (image fractions): overview, tabs, close control, taskbar and desktops
+  const K = [0, 0.1, 0.22, 0.36, 0.46, 0.6, 0.7, 1];
+  const opt = { ease: easeInOut };
+  const sc = useTransform(p, K, [1, 1, 1.35, 1.35, 2.4, 2.4, 2, 2], opt);
+  const tx = useTransform(p, K, [0, 0, -17.5, -17.5, -82, -82, -50, -50], opt);
+  const ty = useTransform(p, K, [0, 0, -8, -8, 0, 0, -100, -100], opt);
+  const transform = useMotionTemplate`translate(${tx}%, ${ty}%) scale(${sc})`;
+  const hint = useTransform(p, [0, 0.08, 0.14], [1, 1, 0]);
+  const c0 = useTransform(p, [0.14, 0.22, 0.38, 0.44], [0, 1, 1, 0]);
+  const c1 = useTransform(p, [0.4, 0.48, 0.62, 0.68], [0, 1, 1, 0]);
+  const c2 = useTransform(p, [0.64, 0.72, 1, 1], [0, 1, 1, 1]);
+  const ring = useTransform(p, [0.42, 0.5, 0.62, 0.68], [0, 1, 1, 0]);
+  const cards = [c0, c1, c2];
+  const fill = [
+    useTransform(p, [0.14, 0.22], [0, 1]),
+    useTransform(p, [0.4, 0.48], [0, 1]),
+    useTransform(p, [0.64, 0.72], [0, 1]),
+  ];
+
+  const maxW = Math.max(300, Math.min(900, vh * 0.5 * (ROG.w / ROG.h) + 64));
+
+  if (reduce) {
+    return (
+      <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
+        <Head label="What I found" title="Three gaps that made it feel like a desktop on a small screen." />
+        <DeviceShot device={ROG} src={switcherImg} alt="The existing Windows Task Switcher: open tasks on top, virtual desktops and taskbar below" width={1305} height={731} />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px]">
+          {GAPS.map((g, i) => <GapCard key={g.title} gap={g} index={i} />)}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={ref} className="relative w-full" style={{ height: vh * 4.4 }}>
+      <div className="sticky top-0 flex flex-col items-center justify-center gap-[16px] sm:gap-[24px] w-full" style={{ height: vh }}>
+        <div className="w-full flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] font-['Work_Sans'] tracking-[0.42px]">
+          <p className={LABEL}>What I found</p>
+          <p className="leading-[normal] text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[22px] md:text-[28px]">Three gaps that made it feel like a desktop on a small screen.</p>
+        </div>
+        <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[12px] sm:p-[24px] md:p-[32px] box-border" style={{ maxWidth: maxW }}>
+          <div className="relative w-full" style={{ aspectRatio: `${ROG.w} / ${ROG.h}` }}>
+            {/* Screen window: the zoom happens inside the ROG Ally's screen */}
+            <div
+              className="absolute overflow-hidden"
+              style={{
+                left: `${((ROG.screen.x - 2) / ROG.w) * 100}%`,
+                top: `${((ROG.screen.y - 2) / ROG.h) * 100}%`,
+                width: `${((ROG.screen.w + 4) / ROG.w) * 100}%`,
+                height: `${((ROG.screen.h + 4) / ROG.h) * 100}%`,
+              }}
+            >
+              <motion.div className="absolute inset-0" style={{ transform, transformOrigin: '0 0', willChange: 'transform' }}>
+                <img src={switcherImg} alt="The existing Windows Task Switcher: open tasks on top, virtual desktops and taskbar below" className="block w-full h-full object-cover" draggable={false} />
+                <motion.div
+                  aria-hidden
+                  className="absolute rounded-full border-[#ff4d4d]"
+                  style={{ left: '48.6%', top: '10.9%', width: '2.4%', aspectRatio: '1', translate: '-50% -50%', borderWidth: 2, opacity: ring }}
+                />
+              </motion.div>
+            </div>
+            <img src={ROG.frame} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none select-none" draggable={false} />
+          </div>
+        </div>
+        <div className="relative w-full" style={{ maxWidth: maxW, minHeight: 150 }}>
+          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-[12px] sm:text-[14px] text-[#8c8c8c] tracking-[0.42px]">Today's Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
+          {GAPS.map((g, i) => (
+            <motion.div key={g.title} className="absolute inset-x-0 top-0" style={{ opacity: cards[i] }}>
+              <GapCard gap={g} index={i} />
+            </motion.div>
+          ))}
+        </div>
+        <div className="flex gap-[6px] w-full" style={{ maxWidth: maxW }} aria-hidden>
+          {fill.map((f, i) => (
+            <div key={i} className="h-[3px] flex-1 rounded-full bg-[#e6e6e6] overflow-hidden">
+              <motion.div className="h-full bg-[#8c8c8c] origin-left" style={{ scaleX: f }} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Players' voice
+function UserVoice() {
+  return (
+    <div className="flex flex-col sm:flex-row gap-[20px] sm:gap-[38px] items-start sm:items-center w-full font-['Work_Sans'] tracking-[0.42px]">
+      <div className="flex flex-col gap-[10px] sm:gap-[12px] sm:flex-1 min-w-0">
+        <p className={LABEL}>In the wild</p>
+        <p className="leading-[normal] text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[22px] md:text-[26px]">Players were noticing too.</p>
+        <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen, something that was never meant for a gaming device.</p>
+      </div>
+      <div className="w-full sm:flex-1 min-w-0 flex sm:justify-end">
+        <img src={redditImg} alt="Reddit post from a frustrated handheld user" className={`${IMG} max-w-[320px]`} loading="lazy" />
+      </div>
+    </div>
+  );
+}
+
+// Benchmark
+function Benchmark() {
+  return (
+    <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
+      <Head label="Benchmark" title="I looked at how other devices handle switching." />
+      <img src={similarImg} alt="Apple, Nintendo Switch and Steam Deck interfaces" className={IMG} loading="lazy" />
+      <p className={`${BODY} w-full`}>I studied how players move through these spaces: how controller button guides tell them where to go, which interactions they expect when opening and closing apps, and which details they're used to seeing, like small app icons, titles and large preview images.</p>
+    </div>
+  );
+}
+
+// Iteration + learnings
+function Iteration() {
+  const learn = [
+    { h: "Teach new actions through familiar buttons", t: "Use button guides and contextual cues to show players what they can do." },
+    { h: "Clarify task switching", t: "Make it clear what task switching does and how it differs from desktop concepts." },
+    { h: "Bring games into focus", t: "Give app thumbnails more of the screen for a more immersive, handheld-first experience." },
+    { h: "Make navigation controller-first", t: "Support controller navigation throughout, with a clear focus state for the active selection." },
+  ];
+  return (
+    <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
+      <Head label="Iteration" title="From first concept to something that fits Windows." />
+      <div className="flex flex-col sm:flex-row gap-[20px] sm:gap-[38px] w-full">
+        <p className={`${BODY} sm:flex-1`}>I explored concepts for how players move through their open apps with a controller, aiming for something that felt exciting and made switching part of the game.</p>
+        <p className={`${BODY} sm:flex-1`}>From there I worked with the Windows team to balance a gaming feel with Windows desktop UX. I handed them a full design spec, with the reasons behind where each component sits and why, so they could build it.</p>
+      </div>
+      <p className={LABEL}>Learnings from auditing and iterating</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[24px] sm:gap-x-[38px] sm:gap-y-[32px] w-full font-['Work_Sans'] tracking-[0.42px]">
+        {learn.map((l) => (
+          <div key={l.h} className="flex flex-col gap-[6px]">
+            <p className="leading-[normal] text-[#666] text-[14px] sm:text-[16px]">{l.h}</p>
+            <p className={BODY}>{l.t}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -182,7 +495,7 @@ function Impact() {
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The impact</p>
         <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Reception from online</p>
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">The redesigned Task Switcher shipped as a flagship feature of the Xbox Full Screen Experience, receiving widespread praise from reviewers. Outlets called it "a literal godsend" for handheld gaming, and the feature has since expanded beyond the ROG Xbox Ally to all Windows 11 PCs and handhelds, reaching millions of players. The long-press task switcher interaction also influenced how Xbox controllers work on Windows 11 broadly, rolling out to all controller users system-wide.</p>
+        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">The redesigned Task Switcher shipped as a flagship feature of the Xbox Full Screen Experience, receiving widespread praise from reviewers. Outlets called it "a literal godsend" for handheld gaming, and the feature has since expanded beyond the ROG Xbox Ally to all Windows 11 PCs and handhelds, reaching 800,000+ players. The long-press task switcher interaction also influenced how Xbox controllers work on Windows 11 broadly, rolling out to all controller users system-wide.</p>
       </div>
       {/* Press links */}
       <div className="w-full border-t border-[#ebebeb]">
@@ -265,9 +578,15 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
 
                 <Reveal><HeroImage /></Reveal>
 
-                <div className="content-stretch flex flex-col gap-[48px] sm:gap-[70px] md:gap-[100px] items-start relative shrink-0 w-full">
-                  <Reveal><OverviewOutcome /></Reveal>
+                <div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
+                  <Reveal><OverviewGroup /></Reveal>
+                  <Reveal><MyRole /></Reveal>
                   <Reveal><Problem /></Reveal>
+                  <Reveal><Audit /></Reveal>
+                  <Gaps />
+                  <Reveal><UserVoice /></Reveal>
+                  <Reveal><Benchmark /></Reveal>
+                  <Reveal><Iteration /></Reveal>
                   <Reveal><Solution /></Reveal>
                   <Reveal><Considerations /></Reveal>
                   <Reveal><Impact /></Reveal>
@@ -324,9 +643,15 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
 
                 <HeroImage />
 
-                <div className="content-stretch flex flex-col gap-[48px] sm:gap-[70px] md:gap-[100px] items-start relative shrink-0 w-full">
-                  <OverviewOutcome />
+                <div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
+                  <OverviewGroup />
+                  <MyRole />
                   <Problem />
+                  <Audit />
+                  <Gaps />
+                  <UserVoice />
+                  <Benchmark />
+                  <Iteration />
                   <Solution />
                   <Considerations />
                   <Impact />
