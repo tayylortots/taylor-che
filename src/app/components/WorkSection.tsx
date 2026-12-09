@@ -29,6 +29,9 @@ type Project = {
   imageClass?: string;
 };
 
+// The first two projects get the large cards; the rest are shown as a compact row.
+const FEATURED = 2;
+
 const projects: Project[] = [
   {
     title: "Redesigning Xbox Settings across every device",
@@ -214,6 +217,52 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
   );
 }
 
+// Compact card for the smaller projects: same glass image panel (and hover), with the text beneath it.
+// The whole card is the link, and the arrow notch is cut into the card's bottom-right corner.
+function SmallCard({ project, href, onOpen }: { project: Project; href: string; onOpen: () => void }) {
+  return (
+    <motion.a
+      href={href}
+      aria-label={`View case study: ${project.title}`}
+      initial="initial"
+      whileHover="hover"
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        onOpen();
+      }}
+      className="group relative flex flex-col gap-[10px] md:gap-[12px] overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[8px] md:p-[10px] font-['Work_Sans'] min-w-0 [--t:44px] [--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a]"
+    >
+      <div className="relative aspect-[16/10] overflow-hidden isolate rounded-[10px] md:rounded-[14px]">
+        <div
+          className="absolute -inset-[12%] transition-transform duration-[1400ms] ease-out group-hover:-translate-x-[3%] group-hover:translate-y-[2%] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+          style={{ background: restGlass(project.colors) }}
+        />
+        <div
+          className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 motion-reduce:transition-none"
+          style={{ background: hoverGlass(project.colors) }}
+        />
+        <div className="absolute inset-0 flex items-center justify-center box-border p-[14px] md:p-[16px]">
+          <img
+            src={project.image}
+            alt={project.alt}
+            width={project.width}
+            height={project.height}
+            loading="lazy"
+            decoding="async"
+            className={`block max-w-full max-h-full w-auto h-auto transition-transform duration-700 ${EASE} group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:transform-none ${project.imageClass ?? ''}`}
+          />
+        </div>
+      </div>
+      <div className="px-[6px] pt-[2px] pb-[8px] md:px-[8px] md:pb-[10px] pr-[52px] md:pr-[64px] min-h-[68px] md:min-h-[84px] flex flex-col gap-[4px]">
+        <span className="text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.label}</span>
+        <p className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">{project.title}</p>
+      </div>
+      <CornerNotch />
+    </motion.a>
+  );
+}
+
 const CASE_SLUGS: Record<string, string> = {
   "Redesigning Xbox Settings across every device": "settings-redesign",
   "Making Task Switcher a full-screen experience": "task-switcher",
@@ -321,7 +370,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
 
       {/* Projects: each card fades in as it scrolls into view */}
       <div className="flex flex-col gap-[12px] w-full">
-        {projects.map((project, index) => {
+        {projects.slice(0, FEATURED).map((project, index) => {
           const slug = CASE_SLUGS[project.title];
           return (
             <Reveal key={project.title}>
@@ -334,6 +383,22 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
             </Reveal>
           );
         })}
+        {/* Smaller projects sit together in one row */}
+        <Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] w-full">
+            {projects.slice(FEATURED).map((project) => {
+              const slug = CASE_SLUGS[project.title];
+              return (
+                <SmallCard
+                  key={project.title}
+                  project={project}
+                  href={slug ? `/work/${slug}` : '#'}
+                  onOpen={() => openCase(project.title)}
+                />
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
 
         </>
