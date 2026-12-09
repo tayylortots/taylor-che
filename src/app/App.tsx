@@ -9,10 +9,32 @@ import { Footer } from './components/Footer';
 import { Navigation } from './components/Navigation';
 import characterOverlay from 'figma:asset/6cdd6409ae10b18f67dab84eac20a197e8d5b501.png';
 
+// The hero keeps its state across a refresh (sessionStorage: it starts fresh in a new tab or visit).
+const HERO_KEY = 'hero-state-v1';
+type HeroStage = 'initial' | 'revealed' | 'generating';
+function loadHero(): { stage: HeroStage; bubbles: any[] } {
+  try {
+    const raw = sessionStorage.getItem(HERO_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && ['initial', 'revealed', 'generating'].includes(d.stage)) {
+        return { stage: d.stage, bubbles: Array.isArray(d.bubbles) ? d.bubbles : [] };
+      }
+    }
+  } catch {}
+  return { stage: 'initial', bubbles: [] };
+}
+
 export default function App() {
-  const [stage, setStage] = useState<'initial' | 'revealed' | 'generating'>('initial');
+  const [stage, setStage] = useState<HeroStage>(() => loadHero().stage);
   const [isHoveringChar, setIsHoveringChar] = useState(false);
-  const [visibleBubbles, setVisibleBubbles] = useState<any[]>([]);
+  const [visibleBubbles, setVisibleBubbles] = useState<any[]>(() => loadHero().bubbles);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(HERO_KEY, JSON.stringify({ stage, bubbles: visibleBubbles }));
+    } catch {}
+  }, [stage, visibleBubbles]);
   const [activeTab, setActiveTab] = useState<'work' | 'contact'>(
     () => (window.location.pathname.startsWith('/contact') ? 'contact' : 'work')
   );
