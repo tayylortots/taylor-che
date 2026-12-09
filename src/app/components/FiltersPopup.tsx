@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
-import { Layers, SlidersHorizontal, FileText, LayoutGrid, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass, Gauge } from 'lucide-react';
+import { Layers, SlidersHorizontal, LayoutGrid, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass, Gauge } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import heroVideo from '../../assets/filters_hero.mp4';
 import heroPoster from '../../assets/filters_hero_poster.webp';
@@ -14,6 +14,7 @@ import deviceMobileImg from '../../assets/filters_device_mobile.webp';
 import phoneFrame from '../../assets/phone_frame.webp';
 import { ROG, LAPTOP } from './DeviceShot';
 import headerShippedImg from '../../assets/filters_header_shipped.webp';
+import panelImg from '../../assets/filters_panel.webp';
 import quickImg from '../../assets/filters_quick.webp';
 import beforeWebImg from '../../assets/filters_before_web.webp';
 import beforeConsoleLibraryImg from '../../assets/filters_before_console_library.webp';
@@ -32,6 +33,7 @@ const IMG: Record<string, string | undefined> = {
   beforeConsoleStore: beforeConsoleStoreImg,
   designHeader: headerNewImg, // redesigned header, new PC app
   designQuick: quickImg, // grouped quick filters, new PC app
+  designPanel: panelImg, // open redesigned filter panel, new PC app
   shippedHeader: headerShippedImg, // redesigned header, existing PC app
 };
 
@@ -127,16 +129,16 @@ function Overview() {
   ];
   return (
     <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
-      <div className="content-stretch flex flex-col sm:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
-        <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full sm:flex-[1_0_0]">
+      <div className="content-stretch flex flex-col lg:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
+        <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full lg:flex-[1_0_0]">
           <p className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>
             I led the initial UX exploration for a unified filtering experience, including the interaction model for the redesigned filter panel. The framework was subsequently refined with design-system and engineering partners and carried forward into the new PC app experience. Along the way, the existing PC app shipped the redesigned header and quick filters.
           </p>
         </div>
-        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
-          {[["Role", "Lead Product Designer (Design DRI), Xbox"], ["Where", "Xbox PC app and across Xbox experiences"], ["Year", "2025"]].map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 font-['Work_Sans'] gap-x-[24px] md:gap-x-[32px] gap-y-[24px] sm:gap-y-[28px] md:gap-y-[32px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
+          {[["Role", "Lead Product Designer (Design DRI), Xbox"], ["Team", "4+ engineers, 1 PM, 1 designer (Sanika)"], ["Where", "Xbox PC app and across Xbox experiences"], ["Year", "2025"]].map(([k, v]) => (
+            <div key={k} className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full sm:w-[150px] md:w-[170px]">
               <p className="text-[#666]">{k}</p>
               <p className="text-[#767676]">{v}</p>
             </div>
@@ -187,88 +189,84 @@ function Problem() {
       <p className={`${BODY} w-full`}>
         The screens below are the existing apps, before the redesign.
       </p>
-      <BeforeGroup
-        title="PC app"
-        cols="sm:grid-cols-3"
-        items={[
-          ["beforeLibrary", "Library", "Tabs, sort and filters stack up, pushing the games down."],
-          ["beforeGamePass", "Game Pass", "Opening the filters pushes the gallery down again."],
-          ["beforeStore", "Store", "The filter button sits in a different place."],
-        ]}
-      />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[24px] sm:gap-[14px] w-full">
+      <div className="flex flex-col gap-[28px] sm:gap-[36px] md:gap-[44px] w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[16px] sm:p-[28px] md:p-[40px] box-border">
         <BeforeGroup
-          title="Console"
-          cols="sm:grid-cols-2"
-          ratio="16 / 9"
-          className="sm:col-span-2"
+          title="PC app"
+          cols="sm:grid-cols-3"
           items={[
-            ["beforeConsoleLibrary", "Library", "Filters open in a panel with pill-style options."],
-            ["beforeConsoleStore", "Store", "Filter and sort share a panel with checkbox lists."],
+            ["beforeLibrary", "Library", "Tabs, sort and filters stack up, pushing the games down."],
+            ["beforeGamePass", "Game Pass", "Opening the filters pushes the gallery down again."],
+            ["beforeStore", "Store", "The filter button sits in a different place."],
           ]}
         />
-        <BeforeGroup
-          title="Web"
-          cols="sm:grid-cols-1"
-          ratio="16 / 9"
-          items={[
-            ["beforeWeb", "Browse all games", "Sort and filters live in a sidebar of collapsible sections."],
-          ]}
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[24px] sm:gap-[14px] w-full">
+          <BeforeGroup
+            title="Console"
+            cols="sm:grid-cols-2"
+            ratio="16 / 9"
+            className="sm:col-span-2"
+            items={[
+              ["beforeConsoleLibrary", "Library", "Filters open in a panel with pill-style options."],
+              ["beforeConsoleStore", "Store", "Filter and sort share a panel with checkbox lists."],
+            ]}
+          />
+          <BeforeGroup
+            title="Web"
+            cols="sm:grid-cols-1"
+            ratio="16 / 9"
+            items={[
+              ["beforeWeb", "Browse all games", "Sort and filters live in a sidebar of collapsible sections."],
+            ]}
+          />
+        </div>
       </div>
     </Section>
   );
 }
 
 function Approach() {
-  const cards: { icon: LucideIcon; h: string; t: string }[] = [
-    { icon: Layers, h: "Unified interactions", t: "The same filtering and sorting patterns across different browsing contexts." },
-    { icon: SlidersHorizontal, h: "Scalable UX", t: "Responsive layouts, quick filters and a redesigned filter panel for different devices and inputs." },
-    { icon: FileText, h: "Implementation", t: "Detailed interaction specs, with engineering on feasibility and edge cases." },
-  ];
-  const panelPoints: { icon: LucideIcon; h: string; t: string }[] = [
-    { icon: PanelLeft, h: "Categories on the left", t: "Easier to navigate, and it feels more intuitive." },
-    { icon: CircleX, h: "Clear right away", t: "Players can clear filters immediately." },
-    { icon: Shrink, h: "Takes up less space", t: "The panel leaves more of the screen for games." },
+  const steps: { n: number; h: string; t: string; img: string; ratio: string; label: string; alt: string; points?: { icon: LucideIcon; t: string }[] }[] = [
+    { n: 1, h: "The header", t: "Filtering and sorting sit together in a compact header, so the gallery isn't pushed down.", img: "designHeader", ratio: "1600 / 696", label: "redesigned header", alt: "The redesigned Library header in the new PC app" },
+    { n: 2, h: "Quick filters", t: "The filters people use most sit in the same row as the filter button, one tap away.", img: "designQuick", ratio: "1600 / 788", label: "grouped quick filters", alt: "Grouped quick filters in the new PC app" },
+    {
+      n: 3, h: "The redesigned filter panel", t: "For everything else, the panel goes deeper when someone needs it.", img: "designPanel", ratio: "1088 / 530", label: "redesigned filter panel", alt: "The redesigned filter panel in the new PC app",
+      points: [
+        { icon: PanelLeft, t: "Categories on the left" },
+        { icon: CircleX, t: "Clear right away" },
+        { icon: Shrink, t: "Takes up less space" },
+      ],
+    },
   ];
   return (
     <Section>
       <Head label="The design" title="A system, not a filter row." />
       <p className={`${BODY} w-full`}>
-        I wasn't redesigning filters page by page. I was designing one consistent way to find and organize games, flexible enough to fit what players need in each context.
+        One consistent way to find and organize games, going only as deep as the player needs. These screens show the shipped result in the new PC app, refined with partners.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[10px] sm:gap-[14px] w-full">
-        {cards.map((c) => (
-          <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[16px]`}>
-            <Icon icon={c.icon} tone="white" />
-            <div className="flex flex-col gap-[6px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[17px] md:text-[18px] tracking-[0.3px]">{c.h}</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.4] tracking-[0.3px]">{c.t}</p>
+      <div className="relative flex flex-col gap-[28px] sm:gap-[36px] w-full sm:pl-[52px]">
+        <span aria-hidden className="hidden sm:block absolute left-[13px] top-[14px] bottom-[14px] w-px bg-[#dcdcdc]" />
+        {steps.map((st) => (
+          <div key={st.n} className="relative grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-[14px] md:gap-[28px] md:items-center">
+            <span aria-hidden className="hidden sm:flex absolute -left-[52px] top-0 md:top-1/2 md:-translate-y-1/2 size-[28px] items-center justify-center rounded-full bg-white border border-[#dcdcdc] text-[#767676] font-['Work_Sans'] text-[12px]">{st.n}</span>
+            <div className="flex flex-col gap-[8px] sm:gap-[10px]">
+              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[18px] md:text-[20px] tracking-[0.3px]">{st.h}</p>
+              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{st.t}</p>
+              {st.points && (
+                <div className="flex flex-col gap-[8px] pt-[6px]">
+                  <p className="font-['Work_Sans'] text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.8px]">The important changes we made</p>
+                  <ul className="flex flex-col gap-[8px]">
+                    {st.points.map((pt) => (
+                      <li key={pt.t} className="flex items-center gap-[10px]">
+                        <Icon icon={pt.icon} tone="white" />
+                        <span className="font-['Work_Sans'] text-[#666] text-[13px] sm:text-[14px] tracking-[0.3px]">{pt.t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-col gap-[8px] w-full">
-        <Shot id="designHeader" ratio="1600 / 696" label="Library, redesigned header" alt="The redesigned Library header in the new PC app" />
-        <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[13px] tracking-[0.3px]">The redesigned header, in the new PC app</p>
-      </div>
-      <div className="flex flex-col gap-[8px] w-full">
-        <Shot id="designQuick" ratio="1600 / 788" label="grouped quick filters" alt="Grouped quick filters in the new PC app" />
-        <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[13px] tracking-[0.3px]">Grouped quick filters, one tap from the header</p>
-      </div>
-      <p className={`${BODY} w-full`}>
-        These screens show the shipped result in the new PC app. The foundation I set up carried through, and the final details were refined with partners.
-      </p>
-      <p className={`${BODY} w-full`}>
-        The redesigned filter panel, shown at the top of this page, goes deeper when someone needs it:
-      </p>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[10px] sm:gap-[14px] w-full">
-        {panelPoints.map((c) => (
-          <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[16px]`}>
-            <Icon icon={c.icon} tone="white" />
-            <div className="flex flex-col gap-[6px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[17px] md:text-[18px] tracking-[0.3px]">{c.h}</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.4] tracking-[0.3px]">{c.t}</p>
+            <div className={`${PANEL} p-[10px] sm:p-[14px] md:p-[18px]`}>
+              <Shot id={st.img} label={st.label} ratio={st.ratio} alt={st.alt} round={R_SMALL} />
             </div>
           </div>
         ))}
