@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import svgPaths from "../../imports/svg-8dvhuk7ghz";
@@ -290,13 +290,57 @@ function Impact() {
   );
 }
 
+
+// Same corner notch as the index cards: a page-white tab cut into the panel's corner with the springy arrow.
+function CornerNotch() {
+  const reduceMotion = useReducedMotion();
+  const fillet = 'radial-gradient(circle at 0 2px, transparent calc(var(--r) - 1px), #fff calc(var(--r) - 0.3px))';
+  const filletLeft = 'radial-gradient(circle at 2px 0, transparent calc(var(--r) - 1px), #fff calc(var(--r) - 0.3px))';
+  return (
+    <div aria-hidden="true" className="pointer-events-none">
+      <div className="absolute right-[-1px] bottom-[-1px] bg-white" style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}>
+        <motion.div
+          className="absolute inset-0 flex items-center justify-center"
+          variants={{ hover: reduceMotion ? {} : { rotate: 45 } }}
+          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+        >
+          <svg className="size-[24px] md:size-[28px]" fill="none" viewBox="0 0 60 60">
+            <path d="M17.5 42.5L42.5 17.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+            <path d="M17.5 17.5H42.5V42.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+          </svg>
+        </motion.div>
+      </div>
+      <div className="absolute right-[-1px]" style={{ bottom: 'var(--t)', width: 'calc(var(--r) + 1px)', height: 'calc(var(--r) + 2px)', background: fillet }} />
+      <div className="absolute bottom-[-1px]" style={{ right: 'var(--t)', width: 'calc(var(--r) + 2px)', height: 'calc(var(--r) + 1px)', background: filletLeft }} />
+    </div>
+  );
+}
+
+// The hero image doubles as the link to the live page.
+function HeroLink() {
+  return (
+    <motion.a
+      href="https://www.xbox.com/en-US/handhelds/handheld-compatibility"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View the Handheld Compatibility page on xbox.com (opens in a new tab)"
+      initial="initial"
+      whileHover="hover"
+      className="relative block w-full overflow-hidden isolate rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[16px] sm:p-[28px] md:p-[40px] box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a]"
+    >
+      <div className="w-full mx-auto max-w-[760px]">
+        <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
+      </div>
+      <CornerNotch />
+    </motion.a>
+  );
+}
+
 function CaseContent() {
   return (
     <>
       <Reveal><Frame /></Reveal>
-      <Reveal>
-        <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
-      </Reveal>
+      <Reveal><HeroLink /></Reveal>
       <Reveal><OverviewGroup /></Reveal>
       <Reveal><Problem /></Reveal>
       <Reveal><Challenge /></Reveal>
@@ -304,7 +348,6 @@ function CaseContent() {
       <Reveal><RatingStates /></Reveal>
       <Reveal><Collaboration /></Reveal>
       <Reveal><Impact /></Reveal>
-      <Reveal className="flex justify-end"><ExternalLink /></Reveal>
     </>
   );
 }
