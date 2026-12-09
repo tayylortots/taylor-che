@@ -4,7 +4,40 @@ import { ImageWithFallback } from './figma/ImageWithFallback';
 import svgPaths from "../../imports/svg-8dvhuk7ghz";
 import imgHandheldCompatibilityGif from "figma:asset/a0bd4d9bfd5b68d04c56e87ed54843c28e9d1ecf.gif";
 import { DeviceShot, ROG } from './DeviceShot';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import optPage from "../../assets/hc_optimized_page.webp";
+import optModal from "../../assets/hc_optimized_modal.webp";
+import mostlyPage from "../../assets/hc_mostly_page.webp";
+import unsPage from "../../assets/hc_unsupported_page.webp";
+import unsModal from "../../assets/hc_unsupported_modal.webp";
+import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Library, Users } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
+const BIG = "leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
+const PANEL = "bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
+
+function Head({ label, title }: { label: string; title: string }) {
+  return (
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+      <p className={LABEL}>{label}</p>
+      <p className={BIG}>{title}</p>
+    </div>
+  );
+}
+
+function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
+  return (
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] ${tone === 'white' ? 'bg-white' : 'bg-[#f1f1f1]'} text-[#8c8c8c]`}>
+      <I className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
+    </span>
+  );
+}
+
+function Section({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">{children}</div>;
+}
 
 function Frame() {
   return (
@@ -39,6 +72,240 @@ function ExternalLink() {
         </g>
       </svg>
     </a>
+  );
+}
+
+
+// ---- Case study content ----
+function OverviewGroup() {
+  const items: { icon: LucideIcon; h: string; t: string }[] = [
+    { icon: Gauge, h: "The problem", t: "Players had to guess whether a game would work on handheld." },
+    { icon: Compass, h: "What I did", t: "Designed the ratings, icons, modal and details panel in the Xbox app." },
+    { icon: BadgeCheck, h: "The result", t: "Reaches 800,000+ players across 1,000+ games." },
+  ];
+  return (
+    <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
+      <div className="content-stretch flex flex-col sm:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
+        <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full sm:flex-[1_0_0]">
+          <p className={LABEL}>Overview</p>
+          <p className={`${BODY} w-full`}>I designed how handheld compatibility shows up in the Xbox app: the ratings and icons, a quick modal, and a details panel. Players can tell whether a game will work before they play it.</p>
+        </div>
+        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
+          <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
+            <p className="text-[#666]">Role</p>
+            <p className="text-[#767676]">Product Designer, Xbox</p>
+          </div>
+          <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
+            <p className="text-[#666]">Where</p>
+            <p className="text-[#767676]">Xbox app, on handhelds</p>
+          </div>
+          <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
+            <p className="text-[#666]">Year</p>
+            <p className="text-[#767676]">2025</p>
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+        {items.map((i) => (
+          <div key={i.h} className="flex sm:flex-col gap-[12px] sm:gap-[14px] items-start">
+            <Icon icon={i.icon} />
+            <div className="flex flex-col gap-[4px]">
+              <p className={LABEL}>{i.h}</p>
+              <p className={BODY}>{i.t}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Problem() {
+  return (
+    <Section>
+      <Head label="The problem" title="Removing the guesswork from handheld gaming." />
+      <p className={`${BODY} w-full`}>Players were spending time working out whether a game would run well on their handheld, instead of playing it. The program created a way to evaluate compatibility. The design question was how to share that technical information so it feels simple, trustworthy and actionable.</p>
+    </Section>
+  );
+}
+
+function Challenge() {
+  const cases: { icon: LucideIcon; t: string }[] = [
+    { icon: Gamepad2, t: "Built for handheld controls, but weaker on some hardware." },
+    { icon: Settings2, t: "Technically playable, but needs extra setup." },
+  ];
+  const questions = ["What matters most?", "Which signal wins when they conflict?", "When does a player need more context?"];
+  return (
+    <Section>
+      <Head label="The challenge" title="Compatibility isn't a yes or no." />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
+        {cases.map((c) => (
+          <div key={c.t} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex items-center gap-[14px]`}>
+            <Icon icon={c.icon} tone="white" />
+            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[15px] md:text-[16px] leading-[1.35] tracking-[0.3px]">{c.t}</p>
+          </div>
+        ))}
+      </div>
+      <p className={`${BODY} w-full`}>On a small handheld screen, I couldn't show everything. I had to decide:</p>
+      <div className="flex flex-wrap gap-[8px] w-full">
+        {questions.map((q) => (
+          <span key={q} className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] tracking-[0.3px] border border-[#e4e4e4] rounded-full px-[14px] py-[7px]">{q}</span>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Design() {
+  const parts: { icon: LucideIcon; h: string; t: string }[] = [
+    { icon: ShieldCheck, h: "Ratings and icons", t: "A clear read while players browse, evaluate and choose games." },
+    { icon: MessageSquare, h: "The modal", t: "A quick summary right at the moment of decision." },
+    { icon: PanelRight, h: "The details panel", t: "Extra context, only when a player wants it." },
+  ];
+  return (
+    <Section>
+      <Head label="What I designed" title="Technical detail, kept simple." />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[10px] sm:gap-[14px] w-full">
+        {parts.map((p) => (
+          <div key={p.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[14px] sm:gap-[26px]`}>
+            <Icon icon={p.icon} tone="white" />
+            <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.3px]">
+              <p className="text-[#666] text-[15px] sm:text-[16px] md:text-[18px] leading-[1.2]">{p.h}</p>
+              <p className="text-[#767676] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.35]">{p.t}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+
+// The three rating states, each shown on the handheld, with the page and the details modal
+type StateKey = 'optimized' | 'mostly' | 'unsupported';
+const STATES: { key: StateKey; label: string; dot: string; note: string; page: string; modal?: string }[] = [
+  { key: 'optimized', label: 'Handheld optimized', dot: '#2e9e5b', note: 'Passes every handheld check, with no setup needed.', page: optPage, modal: optModal },
+  { key: 'mostly', label: 'Mostly compatible', dot: '#3b82c4', note: 'Works, with a few usability issues players should know about.', page: mostlyPage },
+  { key: 'unsupported', label: 'Unsupported', dot: '#8a8a8a', note: 'Some or all of the game does not function on handheld.', page: unsPage, modal: unsModal },
+];
+
+function RatingStates() {
+  const [key, setKey] = useState<StateKey>('optimized');
+  const [view, setView] = useState<'page' | 'modal'>('page');
+  const cur = STATES.find((x) => x.key === key)!;
+  const activeView = view === 'modal' && cur.modal ? 'modal' : 'page';
+  const { frame, w, h, screen } = ROG;
+  const pad = 2;
+  const pct = (v: number, t: number) => `${(v / t) * 100}%`;
+  const pill = (active: boolean) => `font-['Work_Sans'] text-[12px] sm:text-[14px] tracking-[0.3px] rounded-full px-[12px] sm:px-[16px] py-[7px] sm:py-[8px] border transition-colors cursor-pointer flex items-center gap-[8px] ${active ? 'bg-[#666] border-[#666] text-white' : 'bg-transparent border-[#e0e0e0] text-[#767676] hover:border-[#bdbdbd]'}`;
+  return (
+    <Section>
+      <Head label="The ratings" title="Three ratings, one consistent pattern." />
+      <div className="flex flex-wrap gap-[8px]" role="tablist" aria-label="Compatibility rating">
+        {STATES.map((st) => (
+          <button key={st.key} role="tab" aria-selected={key === st.key} onClick={() => { setKey(st.key); setView('page'); }} className={pill(key === st.key)}>
+            <span aria-hidden className="size-[8px] rounded-full" style={{ background: st.dot }} />
+            {st.label}
+          </button>
+        ))}
+      </div>
+      <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[16px] sm:p-[28px] md:p-[40px] box-border">
+        <div className="relative w-full mx-auto max-w-[760px]" style={{ aspectRatio: `${w} / ${h}` }}>
+          <div
+            className="absolute bg-black overflow-hidden"
+            style={{ left: pct(screen.x - pad, w), top: pct(screen.y - pad, h), width: pct(screen.w + pad * 2, w), height: pct(screen.h + pad * 2, h) }}
+          >
+            {STATES.flatMap((st) => [{ id: `${st.key}-page`, src: st.page, on: key === st.key && activeView === 'page' }, ...(st.modal ? [{ id: `${st.key}-modal`, src: st.modal, on: key === st.key && activeView === 'modal' }] : [])]).map((im) => (
+              <img key={im.id} src={im.src} alt="" aria-hidden={!im.on} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 motion-reduce:transition-none ${im.on ? 'opacity-100' : 'opacity-0'}`} />
+            ))}
+          </div>
+          <img src={frame} alt="" width={w} height={h} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full pointer-events-none" />
+        </div>
+      </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[12px] w-full">
+        <p className={BODY}>{cur.note}</p>
+        {cur.modal && (
+          <div className="flex gap-[4px] p-[3px] rounded-full bg-[#f1f1f1] self-start sm:self-auto shrink-0">
+            {(['page', 'modal'] as const).map((v) => (
+              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-[12px] sm:text-[13px] tracking-[0.3px] rounded-full px-[14px] py-[6px] cursor-pointer transition-colors ${activeView === v ? 'bg-white text-[#666] shadow-sm' : 'text-[#8c8c8c]'}`}>
+                {v === 'page' ? 'On the page' : 'Details'}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </Section>
+  );
+}
+
+
+function Collaboration() {
+  const partners = [
+    { icon: Compass, who: "Engineering", t: "Built the indicators and player-facing experiences, and integrated certification data." },
+    { icon: Users, who: "User research", t: "Validated how players understand the labels, messaging and decisions through usability research." },
+    { icon: Gauge, who: "Product management", t: "Defined requirements, priorities, scope and rollout across teams." },
+    { icon: MessageSquare, who: "Marketing", t: "Supported the messaging, terminology and how the program's value is communicated." },
+  ];
+  return (
+    <Section>
+      <Head label="How I worked" title="Making complicated information easy to read." />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
+        {partners.map((x) => (
+          <div key={x.who} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex items-start gap-[14px]`}>
+            <Icon icon={x.icon} tone="white" />
+            <div className="flex flex-col gap-[4px]">
+              <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[15px] md:text-[16px] tracking-[0.3px]">{x.who}</p>
+              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.4] tracking-[0.3px]">{x.t}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className={`${BODY} w-full`}>
+        User research helped us test until the technical details felt easy to understand, like telling apart how well a game performs (frame rates) from whether the device can run it comfortably with a controller.
+      </p>
+    </Section>
+  );
+}
+
+function Impact() {
+  const stats: { icon: LucideIcon; n: string; t: string }[] = [
+    { icon: Library, n: "1,000+", t: "games covered" },
+    { icon: Users, n: "800,000+", t: "players reached" },
+  ];
+  return (
+    <Section>
+      <Head label="The result" title="Compatibility information players can trust." />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
+        {stats.map((s) => (
+          <div key={s.n} className={`${PANEL} p-[18px] sm:p-[22px] md:p-[26px] flex items-center gap-[16px]`}>
+            <Icon icon={s.icon} tone="white" />
+            <div className="font-['Work_Sans'] tracking-[0.3px]">
+              <p className="text-[#666] text-[22px] sm:text-[26px] md:text-[30px] leading-[1.1]">{s.n}</p>
+              <p className="text-[#767676] text-[13px] sm:text-[14px] mt-[4px]">{s.t}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function CaseContent() {
+  return (
+    <>
+      <Reveal><Frame /></Reveal>
+      <Reveal>
+        <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
+      </Reveal>
+      <Reveal><OverviewGroup /></Reveal>
+      <Reveal><Problem /></Reveal>
+      <Reveal><Challenge /></Reveal>
+      <Reveal><Design /></Reveal>
+      <Reveal><RatingStates /></Reveal>
+      <Reveal><Collaboration /></Reveal>
+      <Reveal><Impact /></Reveal>
+      <Reveal className="flex justify-end"><ExternalLink /></Reveal>
+    </>
   );
 }
 
@@ -124,13 +391,9 @@ export function HandheldPopup({ isOpen, onClose, inline = false }: HandheldPopup
     if (!isOpen) return null;
     return (
       <motion.div
-        className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
+        className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-stretch w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
       >
-        <Reveal><Frame /></Reveal>
-        <Reveal>
-          <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
-        </Reveal>
-        <Reveal className="flex justify-end"><ExternalLink /></Reveal>
+        <CaseContent />
       </motion.div>
     );
   }
