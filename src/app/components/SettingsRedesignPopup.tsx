@@ -4,7 +4,7 @@ import { Shuffle, Compass, Rocket, Map as MapIcon, Scale, Users, Repeat, User, B
 import type { LucideIcon } from 'lucide-react';
 import laptopImg from "../../assets/settings_laptop.webp";
 import gridImg from "../../assets/settings_grid.webp";
-import { ROG } from "./DeviceShot";
+import { ROG, LAPTOP } from "./DeviceShot";
 import handheldVideo from "../../assets/settings_handheld.mp4";
 import handheldPoster from "../../assets/settings_handheld_poster.webp";
 import pcVideo from "../../assets/settings_pc.mp4";
@@ -327,17 +327,20 @@ function HandheldVideo({ src, poster, alt }: { src: string; poster: string; alt:
   );
 }
 
-// Video inside a desktop monitor, drawn in CSS (bezel, chin and stand)
-function DesktopVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+// Video inside the laptop frame (frame image has a transparent screen; video sits underneath)
+function LaptopVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+  const { frame, w, h, screen } = LAPTOP;
+  const pad = 2;
+  const pct = (v: number, t: number) => `${(v / t) * 100}%`;
   return (
-    <div className="mx-auto w-full max-w-[760px] flex flex-col items-center">
-      <div className="w-full rounded-[10px] sm:rounded-[14px] bg-[#1b1b1d] p-[6px] sm:p-[10px] pb-[8px] sm:pb-[14px] shadow-[0_0_0_1px_#3a3a3d_inset,0_20px_40px_-24px_rgba(0,0,0,0.5)]">
-        <div className="relative w-full overflow-hidden rounded-[4px] sm:rounded-[6px] bg-black" style={{ aspectRatio: '1280 / 815' }}>
-          <video src={src} poster={poster} aria-label={alt} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
-        </div>
+    <div className="relative mx-auto w-full max-w-[760px]" style={{ aspectRatio: `${w} / ${h}` }}>
+      <div
+        className="absolute bg-black overflow-hidden"
+        style={{ left: pct(screen.x - pad, w), top: pct(screen.y - pad, h), width: pct(screen.w + pad * 2, w), height: pct(screen.h + pad * 2, h) }}
+      >
+        <video src={src} poster={poster} aria-label={alt} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
       </div>
-      <div aria-hidden className="w-[14%] h-[22px] sm:h-[34px] bg-gradient-to-b from-[#cfcfd1] to-[#e4e4e6]" style={{ clipPath: 'polygon(14% 0, 86% 0, 100% 100%, 0 100%)' }} />
-      <div aria-hidden className="w-[30%] h-[5px] sm:h-[7px] rounded-full bg-[#d4d4d6]" />
+      <img src={frame} alt="" width={w} height={h} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full pointer-events-none" />
     </div>
   );
 }
@@ -353,7 +356,7 @@ function Scenarios() {
       icon: Smartphone, who: "Mobile", text: "I'm a low-vision mobile user looking to turn on high-contrast mode.",
       media: <PhoneVideo src={mobileVideo} poster={mobilePoster} alt="Turning on high-contrast mode in Xbox mobile Settings" />,
     },
-    { icon: Monitor, who: "PC", text: "I'm a PC user looking to configure my Cloud Gaming settings.", span: "sm:col-span-3", media: <DesktopVideo src={pcVideo} poster={pcPoster} alt="Configuring Cloud Gaming settings in the Xbox PC app" /> },
+    { icon: Monitor, who: "PC", text: "I'm a PC user looking to configure my Cloud Gaming settings.", span: "sm:col-span-3", media: <LaptopVideo src={pcVideo} poster={pcPoster} alt="Configuring Cloud Gaming settings in the Xbox PC app" /> },
   ];
   return (
     <Section>
