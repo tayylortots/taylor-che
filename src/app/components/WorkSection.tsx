@@ -7,7 +7,7 @@ import { UclaLibraryPopup } from './UclaLibraryPopup';
 import { GameModeTaskSwitcherPopup } from './GameModeTaskSwitcherPopup';
 import { SettingsRedesignPopup } from './SettingsRedesignPopup';
 import { Reveal } from './Reveal';
-import settingsLaptop from '../../assets/settings_laptop.webp';
+import settingsFamily from '../../assets/settings_family.webp';
 import rogTaskSwitcher from '../../assets/rog_task_switcher.webp';
 import uclaMacbook from '../../assets/ucla_macbook.webp';
 import bobsPolaroid from '../../assets/1cc8a2ee1d5d8f52b0d3f2c8b21e2d8e7cad3e1b.webp';
@@ -34,10 +34,10 @@ const projects: Project[] = [
     title: "Redesigning Xbox Settings across every device",
     label: 'Shipped',
     description: "One settings structure that scales across PC, Smart TV and web.",
-    image: settingsLaptop,
-    alt: "Xbox Settings in the PC app shown on a laptop",
-    width: 1109,
-    height: 609,
+    image: settingsFamily,
+    alt: "Xbox Settings on a TV, a laptop, a handheld and a phone",
+    width: 1762,
+    height: 1005,
     colors: ['#c6e6cc', '#d3e1ee', '#e5ebe1'],
     imagePad: 'p-[14px] lg:p-[16px]',
   },
