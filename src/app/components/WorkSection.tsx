@@ -6,12 +6,14 @@ import { XboxGameArtPopup } from './XboxGameArtPopup';
 import { UclaLibraryPopup } from './UclaLibraryPopup';
 import { GameModeTaskSwitcherPopup } from './GameModeTaskSwitcherPopup';
 import { SettingsRedesignPopup } from './SettingsRedesignPopup';
+import { FiltersPopup } from './FiltersPopup';
 import { Reveal } from './Reveal';
 import settingsFamily from '../../assets/settings_family.webp';
 import rogTaskSwitcher from '../../assets/rog_task_switcher.webp';
 import uclaMacbook from '../../assets/ucla_macbook.webp';
 import bobsPolaroid from '../../assets/1cc8a2ee1d5d8f52b0d3f2c8b21e2d8e7cad3e1b.webp';
 import rogHandheld from '../../assets/rog_handheld.webp';
+import filtersCover from '../../assets/filters_cover.webp';
 
 // Each card's glass is a soft gradient built from three colors sampled from its cover.
 type Project = {
@@ -30,7 +32,7 @@ type Project = {
 };
 
 // The first two projects get the large cards; the rest are shown as a compact row.
-const FEATURED = 2;
+const FEATURED = 3;
 
 const projects: Project[] = [
   {
@@ -54,6 +56,17 @@ const projects: Project[] = [
     height: 535,
     colors: ['#bfe3cf', '#bfe9ef', '#dfe6e3'],
     imagePad: 'p-[14px] lg:p-[30px]',
+  },
+  {
+    title: "Unifying filtering and sorting across Xbox",
+    label: 'Shipped',
+    description: "A consistent way to find and organize games, from the header to a redesigned filter panel.",
+    image: filtersCover,
+    alt: "Redesigned Xbox filter panel in the new PC app",
+    width: 1166,
+    height: 720,
+    colors: ['#c3e3cd', '#cfe4ea', '#e0e8e2'],
+    imagePad: 'p-[14px] lg:p-[8px]',
   },
   {
     title: "Improving UCLA Library's search experience",
@@ -268,6 +281,7 @@ const CASE_SLUGS: Record<string, string> = {
   "Making Task Switcher a full-screen experience": "task-switcher",
   "Improving UCLA Library's search experience": "ucla-library",
   "Bobs Entertainment": "bobs-entertainment",
+  "Unifying filtering and sorting across Xbox": "filters",
   "Xbox game art updater": "xbox-game-art",
   "Handheld Compatibility Program": "handheld-compatibility",
 };
@@ -352,6 +366,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
           <XboxGameArtPopup inline isOpen={activeSlug === 'xbox-game-art'} onClose={closeCase} />
           <UclaLibraryPopup inline isOpen={activeSlug === 'ucla-library'} onClose={closeCase} />
           <SettingsRedesignPopup inline isOpen={activeSlug === 'settings-redesign'} onClose={closeCase} />
+          <FiltersPopup inline isOpen={activeSlug === 'filters'} onClose={closeCase} />
           <GameModeTaskSwitcherPopup inline isOpen={activeSlug === 'task-switcher'} onClose={closeCase} />
         </div>
       ) : (
