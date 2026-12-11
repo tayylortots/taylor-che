@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { Layers, SlidersHorizontal, LayoutGrid, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass, Gauge } from 'lucide-react';
@@ -19,6 +20,12 @@ import quickImg from '../../assets/filters_quick.webp';
 import beforeWebImg from '../../assets/filters_before_web.webp';
 import beforeConsoleLibraryImg from '../../assets/filters_before_console_library.webp';
 import beforeConsoleStoreImg from '../../assets/filters_before_console_store.webp';
+import acrossGamePass from '../../assets/filters_across_gamepass.mp4';
+import acrossGamePassPoster from '../../assets/filters_across_gamepass_poster.webp';
+import acrossLibrary from '../../assets/filters_across_library.mp4';
+import acrossLibraryPoster from '../../assets/filters_across_library_poster.webp';
+import acrossStore from '../../assets/filters_across_store.mp4';
+import acrossStorePoster from '../../assets/filters_across_store_poster.webp';
 
 // ---------------------------------------------------------------------------
 // Images: drop each file into src/assets, import it here and set the value.
@@ -275,6 +282,81 @@ function Approach() {
   );
 }
 
+// A looping clip that only plays while it is on screen. With reduced motion it stays on the poster.
+function LazyVideo({ src, poster, label, ratio }: { src: string; poster: string; label: string; ratio: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [still] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || still) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [still]);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={label}
+      className="block w-full h-auto rounded-[8px] sm:rounded-[10px] md:rounded-[12px]"
+      style={{ aspectRatio: ratio }}
+    />
+  );
+}
+
+function AcrossPages() {
+  const pages = [
+    {
+      name: 'Library',
+      src: acrossLibrary,
+      poster: acrossLibraryPoster,
+      ratio: '1400 / 578',
+      t: "Players are managing what they own, so the panel leads with Source (owned or Game Pass), then Genres, Capabilities and the rest. Sorting and a grid view sit in the row.",
+    },
+    {
+      name: 'Game Pass',
+      src: acrossGamePass,
+      poster: acrossGamePassPoster,
+      ratio: '1400 / 670',
+      t: "Players are browsing a catalog, so Genres, Multiplayer and Relevance sort get quick filters, and the panel adds supported languages and accessibility.",
+    },
+    {
+      name: 'Store',
+      src: acrossStore,
+      poster: acrossStorePoster,
+      ratio: '1400 / 1076',
+      t: "Price comes first here, along with number of players, age rating and handheld compatibility, and sorting by price sits in the row.",
+    },
+  ];
+  return (
+    <Section>
+      <Head label="Across pages" title="The same pattern, tuned to each page." />
+      <div className="bg-[#f6f6f6] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[28px] md:p-[40px] flex flex-col gap-[28px] sm:gap-[40px] md:gap-[56px]">
+        {pages.map((p) => (
+          <div key={p.name} className="flex flex-col gap-[12px] sm:gap-[16px]">
+            <div className="flex flex-col gap-[4px] max-w-[640px]">
+              <p className={LABEL}>{p.name}, new PC app</p>
+              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{p.t}</p>
+            </div>
+            <LazyVideo src={p.src} poster={p.poster} label={`${p.name} filters, with each clicked control highlighted`} ratio={p.ratio} />
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 function Decisions() {
   const items: { icon: LucideIcon; h: string; t: string }[] = [
     { icon: SlidersHorizontal, h: "Quick filters live in the same row", t: "They sit apart from the full filter panel, so the filters people use most are easy to reach in context, without searching through every option." },
@@ -473,6 +555,7 @@ export function FiltersPopup({ isOpen }: FiltersPopupProps) {
       <Reveal><Approach /></Reveal>
       <Reveal><NorthStar /></Reveal>
       <Reveal><Decisions /></Reveal>
+      <Reveal><AcrossPages /></Reveal>
       <Reveal><Devices /></Reveal>
       <Reveal><Collaboration /></Reveal>
       <Reveal><Impact /></Reveal>
