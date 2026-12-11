@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { HandheldPopup } from './HandheldPopup';
 import { BobsEntertainmentPopup } from './BobsEntertainmentPopup';
 import { XboxGameArtPopup } from './XboxGameArtPopup';
@@ -14,6 +14,7 @@ import uclaMacbook from '../../assets/ucla_macbook.webp';
 import bobsPolaroid from '../../assets/1cc8a2ee1d5d8f52b0d3f2c8b21e2d8e7cad3e1b.webp';
 import rogHandheld from '../../assets/rog_handheld.webp';
 import filtersCover from '../../assets/filters_cover.webp';
+import { FiltersCoverAnim } from './FiltersCoverAnim';
 
 // Each card's glass is a soft gradient built from three colors sampled from its cover.
 type Project = {
@@ -29,6 +30,8 @@ type Project = {
   imagePad: string;
   // Extra classes for the preview itself (rounded corners + shadow for flat photos)
   imageClass?: string;
+  // Optional live preview (replaces the image). Sized by width/height.
+  node?: ReactNode;
 };
 
 // The first two projects get the large cards; the rest are shown as a compact row.
@@ -62,6 +65,7 @@ const projects: Project[] = [
     label: 'Shipped',
     description: "A consistent way to find and organize games, from the header to a redesigned filter panel.",
     image: filtersCover,
+    node: <FiltersCoverAnim className="block w-full h-full" />,
     alt: "Redesigned Xbox filter panel in the new PC app",
     width: 1166,
     height: 720,
@@ -214,6 +218,15 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
         />
         {/* Preview grows a little on hover */}
         <div className={`absolute inset-0 flex items-center justify-center box-border ${project.imagePad}`}>
+          {project.node ? (
+            <div
+              className={`block w-full h-full transition-transform duration-700 ${EASE} group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:transform-none`}
+              role="img"
+              aria-label={project.alt}
+            >
+              {project.node}
+            </div>
+          ) : (
           <img
             src={project.image}
             alt={project.alt}
@@ -223,6 +236,7 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
             decoding="async"
             className={`block max-w-full max-h-full w-auto h-auto transition-transform duration-700 ${EASE} group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:transform-none ${project.imageClass ?? ''}`}
           />
+          )}
         </div>
         <CornerNotch />
       </motion.a>
