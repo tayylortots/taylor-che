@@ -15,6 +15,7 @@ import bobsPolaroid from '../../assets/1cc8a2ee1d5d8f52b0d3f2c8b21e2d8e7cad3e1b.
 import rogHandheld from '../../assets/rog_handheld.webp';
 import filtersCover from '../../assets/filters_cover.webp';
 import { FiltersCoverAnim } from './FiltersCoverAnim';
+import { TaskSwitcherCardMotion } from './CardMotion';
 
 // Each card's glass is a soft gradient built from three colors sampled from its cover.
 type Project = {
@@ -54,6 +55,7 @@ const projects: Project[] = [
     label: 'Shipped',
     description: "First designer to collaborate with Windows to make task switching a handheld-friendly experience.",
     image: rogTaskSwitcher,
+    node: <TaskSwitcherCardMotion />,
     alt: "Xbox Ally task switcher shown on an ROG Xbox Ally",
     width: 1280,
     height: 535,
