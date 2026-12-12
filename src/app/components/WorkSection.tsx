@@ -75,6 +75,17 @@ const projects: Project[] = [
     imagePad: 'p-[14px] lg:p-[8px]',
   },
   {
+    title: "Handheld Compatibility Program",
+    label: 'Shipped',
+    description: "Helping players understand how games perform on handheld systems.",
+    image: rogHandheld,
+    alt: "Handheld compatibility details shown on an ROG Xbox Ally",
+    width: 1280,
+    height: 535,
+    colors: ['#cfe8d3', '#e3f1d2', '#dde9e1'],
+    imagePad: 'p-[14px] lg:p-[30px]',
+  },
+  {
     title: "Improving UCLA Library's search experience",
     label: 'Concept',
     description: "Guiding students to advanced search when results fall short.",
@@ -100,17 +111,6 @@ const projects: Project[] = [
     colors: ['#f2c3e6', '#f1f6b8', '#e5d6f4'],
     imagePad: 'p-[18px] lg:p-[22px]',
     imageClass: 'rounded-[10px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]',
-  },
-  {
-    title: "Handheld Compatibility Program",
-    label: 'Shipped',
-    description: "Helping players understand how games perform on handheld systems.",
-    image: rogHandheld,
-    alt: "Handheld compatibility details shown on an ROG Xbox Ally",
-    width: 1280,
-    height: 535,
-    colors: ['#cfe8d3', '#e3f1d2', '#dde9e1'],
-    imagePad: 'p-[14px] lg:p-[30px]',
   },
 ];
 
