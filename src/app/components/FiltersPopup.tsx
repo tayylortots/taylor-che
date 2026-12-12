@@ -418,7 +418,7 @@ function NorthStar() {
         ))}
       </div>
       <div className="flex flex-col gap-[8px] w-full">
-        <Shot id="shippedHeader" ratio="1600 / 696" label="redesigned header, existing app" alt="The redesigned Library header with quick filters in the existing PC app" />
+        <Shot id="shippedHeader" ratio="1600 / 1017" label="redesigned header, existing app" alt="The redesigned Library header with quick filters in the existing PC app" />
         <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[13px] tracking-[0.3px]">The redesigned header and quick filters that shipped in the existing PC app</p>
       </div>
       <p className={`${BODY} w-full`}>
