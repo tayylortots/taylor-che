@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import optPage from "../../assets/hc_optimized_page.webp";
 import optModal from "../../assets/hc_optimized_modal.webp";
 import mostlyPage from "../../assets/hc_mostly_page.webp";
+import mostlyModal from "../../assets/hc_mostly_modal.webp";
 import unsPage from "../../assets/hc_unsupported_page.webp";
 import unsModal from "../../assets/hc_unsupported_modal.webp";
 import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Library, Users } from 'lucide-react';
@@ -185,7 +186,7 @@ function Design() {
 type StateKey = 'optimized' | 'mostly' | 'unsupported';
 const STATES: { key: StateKey; label: string; dot: string; note: string; page: string; modal?: string }[] = [
   { key: 'optimized', label: 'Handheld optimized', dot: '#2e9e5b', note: 'Passes every handheld check, with no setup needed.', page: optPage, modal: optModal },
-  { key: 'mostly', label: 'Mostly compatible', dot: '#3b82c4', note: 'Works, with a few usability issues players should know about.', page: mostlyPage },
+  { key: 'mostly', label: 'Mostly compatible', dot: '#3b82c4', note: 'Works, with a few usability issues players should know about.', page: mostlyPage, modal: mostlyModal },
   { key: 'unsupported', label: 'Unsupported', dot: '#8a8a8a', note: 'Some or all of the game does not function on handheld.', page: unsPage, modal: unsModal },
 ];
 
