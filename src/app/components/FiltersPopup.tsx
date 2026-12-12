@@ -8,15 +8,15 @@ import heroPoster from '../../assets/filters_hero_poster.webp';
 import beforeLibraryImg from '../../assets/filters_before_library.webp';
 import beforeGamePassImg from '../../assets/filters_before_gamepass.webp';
 import beforeStoreImg from '../../assets/filters_before_store.webp';
-import headerNewImg from '../../assets/filters_header_new.webp';
+import headerNewImg from '../../assets/filters_wire_header.webp';
 import devicePcImg from '../../assets/filters_device_pc.webp';
 import deviceHandheldImg from '../../assets/filters_device_handheld.webp';
 import deviceMobileImg from '../../assets/filters_device_mobile.webp';
 import phoneFrame from '../../assets/phone_frame.webp';
 import { ROG, LAPTOP } from './DeviceShot';
 import headerShippedImg from '../../assets/filters_header_shipped.webp';
-import panelImg from '../../assets/filters_panel.webp';
-import quickImg from '../../assets/filters_quick.webp';
+import panelImg from '../../assets/filters_wire_panel.webp';
+import quickImg from '../../assets/filters_wire_quick.webp';
 import beforeWebImg from '../../assets/filters_before_web.webp';
 import beforeConsoleLibraryImg from '../../assets/filters_before_console_library.webp';
 import beforeConsoleStoreImg from '../../assets/filters_before_console_store.webp';
@@ -38,9 +38,9 @@ const IMG: Record<string, string | undefined> = {
   beforeWeb: beforeWebImg,
   beforeConsoleLibrary: beforeConsoleLibraryImg,
   beforeConsoleStore: beforeConsoleStoreImg,
-  designHeader: headerNewImg, // redesigned header, new PC app
-  designQuick: quickImg, // grouped quick filters, new PC app
-  designPanel: panelImg, // open redesigned filter panel, new PC app
+  designHeader: headerNewImg, // wireframe: redesigned header
+  designQuick: quickImg, // wireframe: grouped quick filters
+  designPanel: panelImg, // wireframe: redesigned filter panel
   shippedHeader: headerShippedImg, // redesigned header, existing PC app
 };
 
