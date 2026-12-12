@@ -322,21 +322,21 @@ function AcrossPages() {
       src: acrossLibrary,
       poster: acrossLibraryPoster,
       ratio: '1400 / 672',
-      t: "Players are managing what they own, so the panel leads with Source (owned or Game Pass), then Genres, Capabilities and the rest. Sorting and a grid view sit in the row.",
+      t: "The row holds the filter button, a sort (Last played, Alphabetical or Install size) and a grid view toggle. The panel covers Source, Multiplayer, Genres, Subscriptions, Capabilities and Maturity rating, and Source is where players narrow to Owned or Game Pass.",
     },
     {
       name: 'Game Pass',
       src: acrossGamePass,
       poster: acrossGamePassPoster,
       ratio: '1400 / 672',
-      t: "Players are browsing a catalog, so Genres, Multiplayer and Relevance sort get quick filters, and the panel adds supported languages and accessibility.",
+      t: "The row holds Genres, Multiplayer and a sort (Relevance, Alphabetical, Date added to Game Pass or Release date). The panel starts with Multiplayer and adds Supported languages and Accessibility.",
     },
     {
       name: 'Store',
       src: acrossStore,
       poster: acrossStorePoster,
       ratio: '1400 / 672',
-      t: "Price comes first here, along with number of players, age rating and handheld compatibility, and sorting by price sits in the row.",
+      t: "The row holds Genre, Number of players and a sort (Relevance, Alphabetical, Release date, Price or Most wishlisted). The panel starts with Prices and adds Age rating, Handheld compatibility and Accessibility.",
     },
   ];
   return (
