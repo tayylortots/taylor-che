@@ -7,14 +7,14 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
   return (
     <motion.div
-      className="w-full h-full relative overflow-hidden rounded-[12px] sm:rounded-[20px] flex flex-col items-center justify-center" style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
+      className="w-full h-full relative overflow-hidden rounded-[12px] sm:rounded-[20px] flex flex-col items-center justify-center [--b:min(245px,34cqh)] [--c:max(120px,min(280px,calc(100cqh_-_var(--b)_-_228px)))] sm:[--c:400px] md:[--c:520px]" style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always', containerType: 'size' }}
       animate={{ backgroundColor: isRevealed ? '#5b8da3' : '#757575' }}
       transition={{ duration: 1.2, ease: 'easeInOut' }}
     >
 
       {/* Circle Graphic - clickable, triggers color shift */}
       <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] md:w-[520px] md:h-[520px] select-none z-10 pointer-events-none"
+        className="absolute left-1/2 top-[calc(var(--b)_+_0.5*var(--c))] sm:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[var(--c)] h-[var(--c)] select-none z-10 pointer-events-none"
         initial={{ scale: 0.8, opacity: 0 }}
         animate={isRevealed ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
@@ -56,8 +56,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Left Cloud — slides in from left */}
       <motion.div
-        className="absolute z-20 pointer-events-none w-[180px] sm:w-[240px] md:w-[280px] h-auto"
-        style={{ left: '26.5%', top: '57.7%' }}
+        className="absolute z-20 pointer-events-none w-[calc(0.64*var(--c))] sm:w-[240px] md:w-[280px] h-auto left-[calc(50%_-_0.33*var(--c))] top-[calc(var(--b)_+_0.65*var(--c))] sm:left-[26.5%] sm:top-[57.7%]"
         initial={false}
         animate={isRevealed ? { x: 0, opacity: 1 } : { x: '-120%', opacity: 0 }}
         transition={{ duration: 0.9, ease: 'easeOut', delay: isRevealed ? 0.25 : 0 }}
@@ -72,8 +71,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Right Cloud — slides in from right */}
       <motion.div
-        className="absolute z-20 pointer-events-none w-[100px] sm:w-[130px] md:w-[150px] h-auto"
-        style={{ left: '66%', top: '41.9%' }}
+        className="absolute z-20 pointer-events-none w-[calc(0.357*var(--c))] sm:w-[130px] md:w-[150px] h-auto left-[calc(50%_+_0.22*var(--c))] top-[calc(var(--b)_+_0.4*var(--c))] sm:left-[66%] sm:top-[41.9%]"
         initial={false}
         animate={isRevealed ? { x: 0, opacity: 1 } : { x: '220%', opacity: 0 }}
         transition={{ duration: 0.9, ease: 'easeOut', delay: isRevealed ? 0.35 : 0 }}
@@ -85,7 +83,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Main Text — gray (fades out) */}
       <motion.div
-        className="absolute left-1/2 top-[22%] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
+        className="absolute left-1/2 top-[calc(var(--b)_-_80px)] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
         initial={{ opacity: 0, y: 20 }}
         animate={isRevealed ? { opacity: isRevealed ? 0 : 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0 }}
@@ -97,7 +95,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Main Text — cream (fades in on activate) */}
       <motion.div
-        className="absolute left-1/2 top-[22%] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
+        className="absolute left-1/2 top-[calc(var(--b)_-_80px)] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
         initial={{ opacity: 0, y: 20 }}
         animate={isRevealed ? { opacity: isRevealed ? 1 : 0, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0 }}
