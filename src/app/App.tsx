@@ -39,6 +39,8 @@ export default function App() {
     () => (window.location.pathname.startsWith('/contact') ? 'contact' : 'work')
   );
   const [footerRevealed, setFooterRevealed] = useState(false);
+  // The footer sits under the page and only matters near the end, so it stays out of sight (no edge peek) until then
+  const [footerLayerOn, setFooterLayerOn] = useState(false);
   const [workSectionRevealed, setWorkSectionRevealed] = useState(false);
   const [contactSectionRevealed, setContactSectionRevealed] = useState(
     () => window.location.pathname.startsWith('/contact')
@@ -94,6 +96,15 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const id = requestAnimationFrame(() => {
+      setFooterLayerOn(el.scrollHeight - el.scrollTop - el.clientHeight < el.clientHeight * 1.1);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [activeTab, isPopupOpen]);
+
   const handleScrollToTop = () => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
@@ -104,6 +115,7 @@ export default function App() {
     if (!scrollContainerRef.current) return;
     const { scrollTop, scrollHeight, clientHeight } = scrollContainerRef.current;
     const scrolledToBottom = scrollHeight - scrollTop - clientHeight < 100;
+    setFooterLayerOn(scrollHeight - scrollTop - clientHeight < clientHeight * 1.1);
     if (scrolledToBottom) setFooterRevealed(true);
     if (!scrolledToBottom) setFooterRevealed(false);
     if (scrollTop > clientHeight * 0.5 && !workSectionRevealed) setWorkSectionRevealed(true);
@@ -146,6 +158,11 @@ export default function App() {
 
   const handleGenerate = (e: React.MouseEvent) => {
     e.stopPropagation();
+    // Once every tag is out, the same button clears them so the cloud can start over
+    if (visibleBubbles.length >= orderedBubbles.length + randomBubblesPool.length) {
+      setVisibleBubbles([]);
+      return;
+    }
     setStage('generating');
     const currentCount = visibleBubbles.length;
     if (currentCount < orderedBubbles.length) {
@@ -169,14 +186,14 @@ export default function App() {
 
   return (
     <div
-      className="relative w-full h-screen bg-[#f0f0f0] overflow-hidden flex items-center justify-center cursor-default"
+      className="relative w-full h-dvh bg-[#f0f0f0] overflow-hidden flex items-center justify-center cursor-default"
     >
       <CustomCursor isActive={stage === 'initial'} isHoveringChar={isHoveringChar} />
 
       {/* Main Card */}
       <motion.div
         layout
-        className="relative w-[95vw] sm:w-[90vw] max-w-[1829px] h-[95vh] sm:h-[90vh] max-h-[972px] rounded-[12px] sm:rounded-[20px] shadow-[0px_4px_27.1px_2px_rgba(200,200,200,0.12)] isolate" style={{ overflow: "clip" }} 
+        className="relative w-[95vw] sm:w-[90vw] max-w-[1829px] h-[95dvh] sm:h-[90dvh] max-h-[972px] rounded-[12px] sm:rounded-[20px] shadow-[0px_4px_27.1px_2px_rgba(200,200,200,0.12)] isolate" style={{ overflow: "clip" }} 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
@@ -198,7 +215,7 @@ export default function App() {
         </AnimatePresence>
 
         {/* Layer 0 — Footer */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 z-0 pointer-events-none" style={{ visibility: footerLayerOn ? 'visible' : 'hidden' }}>
           <Footer onScrollToTop={handleScrollToTop} isRevealed={footerRevealed} />
         </div>
 
@@ -323,17 +340,19 @@ export default function App() {
                           <button
                             data-generate-button
                             onClick={handleGenerate}
-                            disabled={allBubblesGenerated}
-                            className={`flex items-center justify-center w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[44px] md:h-[44px] rounded-full border border-[#e5e5e5] transition-all flex-shrink-0 ${
-                              allBubblesGenerated
-                                ? 'bg-gray-100 cursor-not-allowed opacity-50'
-                                : 'bg-white hover:bg-gray-50 cursor-pointer'
-                            }`}
-                            aria-label="Generate bubble"
+                            className="flex items-center justify-center w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[44px] md:h-[44px] rounded-full border border-[#e5e5e5] transition-all flex-shrink-0 bg-white hover:bg-gray-50 cursor-pointer"
+                            aria-label={allBubblesGenerated ? 'Reset tags' : 'Generate bubble'}
+                            title={allBubblesGenerated ? 'Start over' : undefined}
                           >
+                            {allBubblesGenerated ? (
+                              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.07M2.5 2.5v3h3" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                            ) : (
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                               <path d="M8 13V3M3 8l5-5 5 5" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                             </svg>
+                            )}
                           </button>
                         </motion.div>
                       )}
