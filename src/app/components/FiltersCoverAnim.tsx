@@ -17,7 +17,9 @@ const CSS = `
 @keyframes fca-genre{0%,66%{opacity:0}70%,90%{opacity:1}97%,100%{opacity:0}}
 @keyframes fca-press{0%,13%{transform:scale(1)}14.5%{transform:scale(.9)}16%,100%{transform:scale(1)}}
 .fca .a{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:both}
-@media (prefers-reduced-motion:reduce){.fca .a{animation:none!important}.fca .rm-hide{opacity:0!important}.fca .rm-show{opacity:1!important}}
+@media (prefers-reduced-motion:reduce){.fca .a{animation:none!important}
+.fca [style*="fca-rows"],.fca [style*="fca-countA"],.fca [style*="fca-gbars"],.fca [style*="fca-genre"]{opacity:0!important}
+.fca [style*="fca-cursor"]{transform:translate(324px,262px)!important}}
 `;
 
 const INK = '#e9edea';
