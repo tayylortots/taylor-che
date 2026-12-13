@@ -130,10 +130,11 @@ export default function App() {
   };
 
   const orderedBubbles = [
-    { text: "product designer @ microsoft", x: -250, y: -150, delay: 0 },
+    { text: "ex-product designer @ microsoft", x: -250, y: -150, delay: 0 },
     { text: "visual designer", x: 300, y: 80, delay: 0, hasArrow: true, href: "https://www.behance.net/taylorche" },
     { text: "doodler", x: 200, y: 0, delay: 0, hasArrow: true, href: "https://www.instagram.com/tayylor.tots/" },
     { text: "home barista", x: -300, y: 120, delay: 0, hasArrow: true, href: "https://www.instagram.com/taystea.cafe?igsh=NTc4MTIwNjQ2YQ%3D%3D" },
+    { text: "looking for her next design (eng) role!", x: -120, y: -235, delay: 0 },
   ];
 
   const randomBubblesPool = [
@@ -386,9 +387,10 @@ export default function App() {
                   {/* Bubbles */}
                   <div ref={bubbleContainerRef} className="absolute inset-0 pointer-events-none flex items-center justify-center z-40">
                     <AnimatePresence>
-                      {visibleBubbles.map((bubble) => (
+                      {visibleBubbles.map((bubble, slot) => (
                         <Bubble
                           key={bubble.text}
+                          slot={slot}
                           text={bubble.text}
                           x={bubble.x}
                           y={bubble.y}
@@ -406,7 +408,7 @@ export default function App() {
                 )}
 
                 {/* Section 2 — Work list */}
-                <div className="relative bg-white min-h-[90vh] z-20 mb-[90vh]">
+                <div className="relative bg-white min-h-[90vh] z-20 mb-[95dvh] sm:mb-[90dvh]">
                   <WorkSection isVisible={workSectionRevealed} onPopupChange={setIsPopupOpen} />
                 </div>
               </motion.div>
@@ -421,7 +423,7 @@ export default function App() {
                 transition={{ duration: 0.25 }}
                 className="w-full"
               >
-                <div className="relative bg-white z-20 mb-[90vh]">
+                <div className="relative bg-white z-20 mb-[95dvh] sm:mb-[90dvh]">
                   <div className="px-[24px] sm:px-[40px] md:px-[60px] pt-[80px] sm:pt-[100px] md:pt-[120px] pb-[60px] sm:pb-[80px] md:pb-[100px]">
                     <ContactSection isVisible={contactSectionRevealed} />
                   </div>
@@ -441,7 +443,7 @@ export default function App() {
             aria-label="Back to top"
             data-interactive="true"
             onClick={handleScrollToTop}
-            className="absolute left-1/2 -translate-x-1/2 bottom-[56px] sm:bottom-[18px] md:bottom-[34px] w-[200px] h-[56px] z-30 cursor-pointer bg-transparent"
+            className="absolute left-1/2 -translate-x-1/2 bottom-[118px] sm:bottom-[18px] md:bottom-[34px] w-[200px] h-[56px] z-30 cursor-pointer bg-transparent"
           />
         )}
 
