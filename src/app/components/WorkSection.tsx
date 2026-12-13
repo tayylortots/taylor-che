@@ -366,7 +366,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
   return (
     <div className="w-full">
       {activeSlug ? (
-        <div className="w-full max-w-[900px] mx-auto">
+        <div className="w-full max-w-[900px] mx-auto pt-[36px] sm:pt-0">
           <button
             onClick={closeCase}
             className="group flex items-center gap-[8px] mb-[24px] sm:mb-[32px] font-['Work_Sans'] text-[#767676] text-[14px] sm:text-[16px] md:text-[18px] hover:opacity-70 transition-opacity cursor-pointer"

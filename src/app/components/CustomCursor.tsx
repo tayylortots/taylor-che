@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
-export function CustomCursor({ isActive, isHoveringChar }: { isActive: boolean; isHoveringChar?: boolean }) {
+export function CustomCursor({ isActive: wantActive, isHoveringChar }: { isActive: boolean; isHoveringChar?: boolean }) {
+  // The glow follows a mouse pointer; on touch screens it would only flash on taps, so skip it there
+  const isTouch = typeof window !== 'undefined' && !!window.matchMedia?.('(hover: none)').matches;
+  const isActive = wantActive && !isTouch;
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
   

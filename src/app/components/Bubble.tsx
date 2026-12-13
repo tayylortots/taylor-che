@@ -15,8 +15,10 @@ export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, hre
   const [isDragging, setIsDragging] = useState(false);
 
   // Scale down initial bubble positions on small screens so they stay within bounds
-  const scaledX = typeof window !== 'undefined' && window.innerWidth < 640 ? x * 0.35 : x;
-  const scaledY = typeof window !== 'undefined' && window.innerWidth < 640 ? y * 0.35 : y;
+  // On phones tags are centered on their spot (so they can't run off the right edge) and spread more vertically
+  const isSmall = typeof window !== 'undefined' && window.innerWidth < 640;
+  const scaledX = isSmall ? x * 0.12 : x;
+  const scaledY = isSmall ? y * 1.1 : y;
   
   // Randomize float range slightly for organic feel
   const { floatY, floatX, duration } = useMemo(() => ({
@@ -52,7 +54,7 @@ export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, hre
         rotate: { duration: 0.8, delay, ease: "backOut" },
       }}
       className="absolute z-20 pointer-events-auto"
-      style={{ left: '50%', top: '50%', marginLeft: scaledX, marginTop: scaledY }}
+      style={{ left: '50%', top: '50%', marginLeft: scaledX, marginTop: scaledY, ...(isSmall ? { translate: '-50% -50%' } : {}) }}
     >
       <motion.div
         animate={{
