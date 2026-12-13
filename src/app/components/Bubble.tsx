@@ -9,16 +9,21 @@ interface BubbleProps {
   hasArrow?: boolean;
   constraintRef: RefObject<HTMLDivElement>;
   href?: string;
+  slot?: number;
 }
 
-export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, href }: BubbleProps) {
+export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, href, slot = 0 }: BubbleProps) {
   const [isDragging, setIsDragging] = useState(false);
 
   // Scale down initial bubble positions on small screens so they stay within bounds
   // On phones tags are centered on their spot (so they can't run off the right edge) and spread more vertically
   const isSmall = typeof window !== 'undefined' && window.innerWidth < 640;
-  const scaledX = isSmall ? x * 0.12 : x;
-  const scaledY = isSmall ? y * 1.1 : y;
+  // Each tag gets its own slot down the screen (a loose zig-zag) so they never pile up, and the row beside the "is a..." button is skipped
+  const XS = [-30, 28, -12, 34, -34, 8, 30, -26, 20, -32, 36, -8, 26, -30, 12, 32, -22, 30, -28, 18];
+  const slotY = -205 + slot * 28;
+  const mobileY = slotY >= 56 ? slotY + 70 : slotY;
+  const scaledX = isSmall ? XS[slot % XS.length] : x;
+  const scaledY = isSmall ? mobileY : y;
   
   // Randomize float range slightly for organic feel
   const { floatY, floatX, duration } = useMemo(() => ({

@@ -400,7 +400,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
       </motion.div>
 
       {/* Projects: each card fades in as it scrolls into view */}
-      <div className="flex flex-col gap-[12px] w-full">
+      <div className="flex flex-col gap-[36px] sm:gap-[12px] w-full">
         {projects.slice(0, FEATURED).map((project, index) => {
           const slug = CASE_SLUGS[project.title];
           return (
@@ -416,7 +416,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         })}
         {/* Smaller projects sit together in one row */}
         <Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[36px] sm:gap-[12px] w-full">
             {projects.slice(FEATURED).map((project) => {
               const slug = CASE_SLUGS[project.title];
               return (

@@ -109,7 +109,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Footer Meta — bottom left */}
       <motion.div
-        className="absolute bottom-[120px] sm:bottom-8 md:bottom-12 left-1/2 sm:left-8 md:left-12 -translate-x-1/2 sm:translate-x-0 font-['Work_Sans'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal w-[200px] sm:w-[180px] md:w-[200px] text-center sm:text-left z-20 pointer-events-auto"
+        className="absolute bottom-[176px] sm:bottom-8 md:bottom-12 left-1/2 sm:left-8 md:left-12 -translate-x-1/2 sm:translate-x-0 font-['Work_Sans'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal w-[200px] sm:w-[180px] md:w-[200px] text-center sm:text-left z-20 pointer-events-auto"
         initial={{ opacity: 0, x: -20 }}
         animate={isRevealed ? { opacity: 1, x: 0, color: isRevealed ? '#fefed6' : '#cecece' } : { opacity: 0, x: -20 }}
         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.4 }}
@@ -120,7 +120,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
       {/* Back to Top — bottom center, tight hitbox */}
       <motion.button
         onClick={onScrollToTop}
-        className="absolute bottom-[70px] sm:bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 inline-flex items-center gap-[6px] sm:gap-[8px] md:gap-[10px] z-20 pointer-events-auto cursor-pointer hover:opacity-70 transition-opacity"
+        className="absolute bottom-[124px] sm:bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 inline-flex items-center gap-[6px] sm:gap-[8px] md:gap-[10px] z-20 pointer-events-auto cursor-pointer hover:opacity-70 transition-opacity"
         style={{ width: 'max-content' }}
         initial={{ opacity: 0, y: 20 }}
         animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -155,7 +155,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Thanks for visiting — bottom right */}
       <motion.div
-        className="absolute bottom-6 sm:bottom-8 md:bottom-12 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 sm:right-8 md:right-12 font-['Work_Sans'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal text-center sm:text-right z-20 pointer-events-auto"
+        className="absolute bottom-[84px] sm:bottom-8 md:bottom-12 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 sm:right-8 md:right-12 font-['Work_Sans'] text-[14px] sm:text-[16px] md:text-[20px] leading-normal text-center sm:text-right z-20 pointer-events-auto"
         initial={{ opacity: 0, x: 20 }}
         animate={isRevealed ? { opacity: 1, x: 0, color: isRevealed ? '#fefed6' : '#cecece' } : { opacity: 0, x: 20 }}
         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.6 }}
