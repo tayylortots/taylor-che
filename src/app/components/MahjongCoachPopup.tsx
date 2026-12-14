@@ -159,22 +159,10 @@ function Overview() {
       </div>
       <div className={`grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] ${FONT}`}>
         {items.map((i) => (
-          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-[16px] md:gap-[24px] md:items-center' : 'flex-col gap-[12px] sm:gap-[14px]'} ${FONT}`}>
-            <div className={`flex flex-col gap-[12px] sm:gap-[14px] ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
-              <Icon icon={i.icon} />
-              <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
-              <div className="flex flex-col gap-[4px]">
-                <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal] m-0">What I changed</p>
-                <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.change}</p>
-              </div>
-              <div className="flex flex-col gap-[4px]">
-                <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal] m-0">Why</p>
-                <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.why}</p>
-              </div>
-            </div>
-            {i.img && (
-              <img src={introShot} alt="The opening sequence: four wind tiles drawn to decide seats, with a caption and Next and Skip buttons" className="block w-full md:flex-1 min-w-0 h-auto rounded-[10px] sm:rounded-[14px]" width={1600} height={1000} loading="lazy" />
-            )}
+          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[14px] ${FONT}`}>
+            <Icon icon={i.icon} />
+            <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
+            <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.t}</p>
           </div>
         ))}
       </div>
@@ -471,17 +459,22 @@ function Decisions() {
       <Head label="Design decisions" title="The choices that shaped it." />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] w-full">
         {items.map((i) => (
-          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[14px] ${FONT}`}>
-            <Icon icon={i.icon} />
-            <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal]">{i.h}</p>
-            <div className="flex flex-col gap-[4px]">
-              <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal]">What I changed</p>
-              <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px]">{i.change}</p>
+          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-[16px] md:gap-[24px] md:items-center' : 'flex-col gap-[12px] sm:gap-[14px]'} ${FONT}`}>
+            <div className={`flex flex-col gap-[12px] sm:gap-[14px] ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
+              <Icon icon={i.icon} />
+              <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
+              <div className="flex flex-col gap-[4px]">
+                <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal] m-0">What I changed</p>
+                <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.change}</p>
+              </div>
+              <div className="flex flex-col gap-[4px]">
+                <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal] m-0">Why</p>
+                <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.why}</p>
+              </div>
             </div>
-            <div className="flex flex-col gap-[4px]">
-              <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal]">Why</p>
-              <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px]">{i.why}</p>
-            </div>
+            {i.img && (
+              <img src={introShot} alt="The opening sequence: four wind tiles drawn to decide seats, with a caption and Next and Skip buttons" className="block w-full md:flex-1 min-w-0 h-auto rounded-[12px]" loading="lazy" />
+            )}
           </div>
         ))}
       </div>
