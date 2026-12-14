@@ -340,8 +340,10 @@ function HeroLink() {
 function CaseContent() {
   return (
     <>
-      <Reveal><Frame /></Reveal>
-      <Reveal><HeroLink /></Reveal>
+      <div className="flex flex-col gap-[24px] sm:gap-[32px] w-full">
+        <Reveal><Frame /></Reveal>
+        <Reveal><HeroLink /></Reveal>
+      </div>
       <Reveal><OverviewGroup /></Reveal>
       <Reveal><Problem /></Reveal>
       <Reveal><Challenge /></Reveal>

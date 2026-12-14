@@ -22,10 +22,10 @@ import baTilB from '../../assets/ba_tiles_before.webp';
 import baTilA from '../../assets/ba_tiles_after.webp';
 import baOpenB from '../../assets/ba_open_before.webp';
 import baOpenA from '../../assets/ba_open_after.webp';
+import baDiscB from '../../assets/ba_disc_before.webp';
+import baDiscA from '../../assets/ba_disc_after.webp';
 import baChatB from '../../assets/ba_chat_before.webp';
 import baChatA from '../../assets/ba_chat_after.webp';
-import baFitB from '../../assets/ba_fit_before.webp';
-import baFitA from '../../assets/ba_fit_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -555,11 +555,11 @@ const CASES: PromptCase[] = [
     alt: 'Before: coach text with characters only. After: inline tiles and a Pong definition popover.',
   },
   {
-    area: 'Responsive layout',
-    prompt: "Constrain the desktop layout to the viewport with no page scroll. Scale tile size with window height. In the discard pond, fit each zone to its available space and summarize overflow as a +N chip that opens the full discards dialog.",
-    before: baFitB, after: baFitA, beforeLabel: 'Before', afterLabel: 'After',
-    caption: 'At 1280×720 the whole table fits, so you can read it at once.',
-    alt: 'Before: a cramped board that scrolls at 1280 by 720. After: the whole table fits the viewport.',
+    area: 'Discards',
+    prompt: "The discard pile gets crowded fast, and it was getting hard to read. Fit each player's pile to the space they have, show a +N chip when tiles overflow, and add an All discards button that opens the full list by player or by tile.",
+    before: baDiscB, after: baDiscA, beforeLabel: 'Before', afterLabel: 'After',
+    caption: 'Piles stay readable as the game goes on, and every discard is one click away.',
+    alt: 'Before: discard piles crowd the board. After: piles fit their space with +N chips and an All discards button.',
   },
 ];
 const MORE: [string, string][] = [
