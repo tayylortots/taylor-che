@@ -7,14 +7,24 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
   return (
     <motion.div
-      className="w-full h-full relative overflow-hidden rounded-[12px] sm:rounded-[20px] flex flex-col items-center justify-center [--u:min(calc(100cqw_/_382),calc(100cqh_/_800))] [--oy:calc(50%_-_400*var(--u))] [--c:calc(280*var(--u))] sm:[--c:400px] md:[--c:520px]" style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always', containerType: 'size' }}
+      className="w-full h-full relative overflow-hidden rounded-[12px] sm:rounded-[20px] flex flex-col items-center justify-center sm:[--c:400px] md:[--c:520px]" style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always', containerType: 'size' }}
       animate={{ backgroundColor: isRevealed ? '#5b8da3' : '#757575' }}
       transition={{ duration: 1.2, ease: 'easeInOut' }}
     >
 
+      <style>{`
+@media (max-width:639px){
+.ft-vars{--u:min(calc(100cqw / 382),calc(100cqh / 800));--oy:calc(50% - 400 * var(--u));--dd:0px;--hf:56;--hs:44;--c:calc(280 * var(--u))}
+.ft-ty{display:block}
+@container (min-aspect-ratio: 7/10){
+.ft-vars{--u:min(calc(100cqw / 382),calc(100cqh / 650));--oy:calc(50% - 325 * var(--u));--dd:calc(105 * var(--u));--hf:46;--hs:36}
+.ft-ty{display:inline}
+}}
+`}</style>
+      <div className="ft-vars absolute inset-0">
       {/* Circle Graphic - clickable, triggers color shift */}
       <motion.div
-        className="absolute left-1/2 top-[calc(var(--oy)_+_385*var(--u))] sm:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[var(--c)] h-[var(--c)] select-none z-10 pointer-events-none"
+        className="absolute left-1/2 top-[calc(var(--oy)_+_385*var(--u)_-_var(--dd))] sm:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[var(--c)] h-[var(--c)] select-none z-10 pointer-events-none"
         initial={{ scale: 0.8, opacity: 0 }}
         animate={isRevealed ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
@@ -56,7 +66,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Left Cloud — slides in from left */}
       <motion.div
-        className="absolute z-20 pointer-events-none w-[calc(180*var(--u))] sm:w-[240px] md:w-[280px] h-auto left-[calc(50%_-_92*var(--u))] top-[calc(var(--oy)_+_427*var(--u))] sm:left-[26.5%] sm:top-[57.7%]"
+        className="absolute z-20 pointer-events-none w-[calc(180*var(--u))] sm:w-[240px] md:w-[280px] h-auto left-[calc(50%_-_92*var(--u))] top-[calc(var(--oy)_+_427*var(--u)_-_var(--dd))] sm:left-[26.5%] sm:top-[57.7%]"
         initial={false}
         animate={isRevealed ? { x: 0, opacity: 1 } : { x: '-120%', opacity: 0 }}
         transition={{ duration: 0.9, ease: 'easeOut', delay: isRevealed ? 0.25 : 0 }}
@@ -71,7 +81,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Right Cloud — slides in from right */}
       <motion.div
-        className="absolute z-20 pointer-events-none w-[calc(100*var(--u))] sm:w-[130px] md:w-[150px] h-auto left-[calc(50%_+_62*var(--u))] top-[calc(var(--oy)_+_357*var(--u))] sm:left-[66%] sm:top-[41.9%]"
+        className="absolute z-20 pointer-events-none w-[calc(100*var(--u))] sm:w-[130px] md:w-[150px] h-auto left-[calc(50%_+_62*var(--u))] top-[calc(var(--oy)_+_357*var(--u)_-_var(--dd))] sm:left-[66%] sm:top-[41.9%]"
         initial={false}
         animate={isRevealed ? { x: 0, opacity: 1 } : { x: '220%', opacity: 0 }}
         transition={{ duration: 0.9, ease: 'easeOut', delay: isRevealed ? 0.35 : 0 }}
@@ -83,31 +93,31 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Main Text — gray (fades out) */}
       <motion.div
-        className="absolute left-1/2 top-[calc(var(--oy)_+_165*var(--u))] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
+        className="absolute left-1/2 top-[calc(var(--oy)_+_165*var(--u)_-_0.8*var(--dd))] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
         initial={{ opacity: 0, y: 20 }}
         animate={isRevealed ? { opacity: isRevealed ? 0 : 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0 }}
       >
-        <h1 className="text-[length:calc(56*var(--u))] sm:text-[90px] md:text-[128px] leading-tight font-black font-['Noto_Sans_SC'] text-transparent bg-clip-text bg-gradient-to-b from-[#d9d9d9] to-[#737373]">
-          谢谢 <span className="block sm:inline font-['Work_Sans'] italic font-extralight text-[length:calc(44*var(--u))] sm:text-[90px] md:text-[128px] whitespace-nowrap">(thank you).</span>
+        <h1 className="text-[length:calc(var(--hf)*var(--u))] sm:text-[clamp(48px,min(9vw,15vh),90px)] md:text-[clamp(56px,min(9vw,17vh),128px)] leading-tight font-black font-['Noto_Sans_SC'] text-transparent bg-clip-text bg-gradient-to-b from-[#d9d9d9] to-[#737373]">
+          谢谢 <span className="ft-ty font-['Work_Sans'] italic font-extralight text-[length:calc(var(--hs)*var(--u))] sm:text-[clamp(48px,min(9vw,15vh),90px)] md:text-[clamp(56px,min(9vw,17vh),128px)] whitespace-nowrap">(thank you).</span>
         </h1>
       </motion.div>
 
       {/* Main Text — cream (fades in on activate) */}
       <motion.div
-        className="absolute left-1/2 top-[calc(var(--oy)_+_165*var(--u))] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
+        className="absolute left-1/2 top-[calc(var(--oy)_+_165*var(--u)_-_0.8*var(--dd))] sm:top-[15%] -translate-x-1/2 -translate-y-1/2 z-0 text-center pointer-events-none select-none w-full px-4"
         initial={{ opacity: 0, y: 20 }}
         animate={isRevealed ? { opacity: isRevealed ? 1 : 0, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.8, ease: 'easeOut', delay: 0 }}
       >
-        <h1 className="text-[length:calc(56*var(--u))] sm:text-[90px] md:text-[128px] leading-tight font-black font-['Noto_Sans_SC'] text-transparent bg-clip-text bg-gradient-to-b from-[#fefed6] to-[rgba(243,238,190,0)]">
-          谢谢 <span className="block sm:inline font-['Work_Sans'] italic font-extralight text-[length:calc(44*var(--u))] sm:text-[90px] md:text-[128px] whitespace-nowrap">(thank you).</span>
+        <h1 className="text-[length:calc(var(--hf)*var(--u))] sm:text-[clamp(48px,min(9vw,15vh),90px)] md:text-[clamp(56px,min(9vw,17vh),128px)] leading-tight font-black font-['Noto_Sans_SC'] text-transparent bg-clip-text bg-gradient-to-b from-[#fefed6] to-[rgba(243,238,190,0)]">
+          谢谢 <span className="ft-ty font-['Work_Sans'] italic font-extralight text-[length:calc(var(--hs)*var(--u))] sm:text-[clamp(48px,min(9vw,15vh),90px)] md:text-[clamp(56px,min(9vw,17vh),128px)] whitespace-nowrap">(thank you).</span>
         </h1>
       </motion.div>
 
       {/* Footer Meta — bottom left */}
       <motion.div
-        className="absolute top-[calc(var(--oy)_+_585*var(--u))] sm:top-auto sm:bottom-8 md:bottom-12 left-1/2 sm:left-8 md:left-12 -translate-x-1/2 sm:translate-x-0 font-['Work_Sans'] text-[length:max(11px,calc(14*var(--u)))] sm:text-[16px] md:text-[20px] leading-normal w-[calc(200*var(--u))] sm:w-[180px] md:w-[200px] text-center sm:text-left z-20 pointer-events-auto"
+        className="absolute top-[calc(var(--oy)_+_585*var(--u)_-_var(--dd))] sm:top-auto sm:bottom-8 md:bottom-12 left-1/2 sm:left-8 md:left-12 -translate-x-1/2 sm:translate-x-0 font-['Work_Sans'] text-[length:max(11px,calc(14*var(--u)))] sm:text-[16px] md:text-[20px] leading-normal w-[calc(200*var(--u))] sm:w-[180px] md:w-[200px] text-center sm:text-left z-20 pointer-events-auto"
         initial={{ opacity: 0, x: -20 }}
         animate={isRevealed ? { opacity: 1, x: 0, color: isRevealed ? '#fefed6' : '#cecece' } : { opacity: 0, x: -20 }}
         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.4 }}
@@ -118,7 +128,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
       {/* Back to Top — bottom center, tight hitbox */}
       <motion.button
         onClick={onScrollToTop}
-        className="absolute top-[calc(var(--oy)_+_668*var(--u))] sm:top-auto sm:bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 inline-flex items-center gap-[6px] sm:gap-[8px] md:gap-[10px] z-20 pointer-events-auto cursor-pointer hover:opacity-70 transition-opacity"
+        className="absolute top-[calc(var(--oy)_+_668*var(--u)_-_var(--dd))] sm:top-auto sm:bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 inline-flex items-center gap-[6px] sm:gap-[8px] md:gap-[10px] z-20 pointer-events-auto cursor-pointer hover:opacity-70 transition-opacity"
         style={{ width: 'max-content' }}
         initial={{ opacity: 0, y: 20 }}
         animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -153,7 +163,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
 
       {/* Thanks for visiting — bottom right */}
       <motion.div
-        className="absolute top-[calc(var(--oy)_+_712*var(--u))] sm:top-auto sm:bottom-8 md:bottom-12 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 sm:right-8 md:right-12 font-['Work_Sans'] text-[length:max(11px,calc(14*var(--u)))] sm:text-[16px] md:text-[20px] leading-normal text-center sm:text-right z-20 pointer-events-auto"
+        className="absolute top-[calc(var(--oy)_+_712*var(--u)_-_var(--dd))] sm:top-auto sm:bottom-8 md:bottom-12 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 sm:right-8 md:right-12 font-['Work_Sans'] text-[length:max(11px,calc(14*var(--u)))] sm:text-[16px] md:text-[20px] leading-normal text-center sm:text-right z-20 pointer-events-auto"
         initial={{ opacity: 0, x: 20 }}
         animate={isRevealed ? { opacity: 1, x: 0, color: isRevealed ? '#fefed6' : '#cecece' } : { opacity: 0, x: 20 }}
         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.6 }}
@@ -161,6 +171,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
         thanks for visiting!
       </motion.div>
 
+      </div>
     </motion.div>
   );
 }
