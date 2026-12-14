@@ -33,16 +33,22 @@ type Project = {
   imageClass?: string;
   // Optional live preview (replaces the image). Sized by width/height.
   node?: ReactNode;
+  problem?: string;
+  statusDot?: boolean;
 };
 
 // The first two projects get the large cards; the rest are shown as a compact row.
-const FEATURED = 3;
+const FEATURED = 1;
 
+import { MahjongCoachPopup } from './MahjongCoachPopup';
+import { MahjongTilesPlay } from './MahjongTilesPlay';
+import mahjongMock from '../../assets/mj_game.webp';
 const projects: Project[] = [
   {
     title: "Redesigning Xbox Settings across every device",
+    problem: "Defined one settings structure and navigation pattern across PC, Smart TV and web, replacing a different organization on every device.",
     label: 'Shipped',
-    description: "One settings structure that scales across PC, Smart TV and web.",
+    description: "Defined one settings structure and navigation pattern across PC, Smart TV and web, replacing a different organization on every device.",
     image: settingsFamily,
     alt: "Xbox Settings on a TV, a laptop, a handheld and a phone",
     width: 1762,
@@ -52,6 +58,7 @@ const projects: Project[] = [
   },
   {
     title: "Making Task Switcher a full-screen experience",
+    problem: "As the first designer bridging Xbox and Windows, drove a controller-first Task Switcher for handhelds; the spec informed what shipped.",
     label: 'Shipped',
     description: "First designer to collaborate with Windows to make task switching a handheld-friendly experience.",
     image: rogTaskSwitcher,
@@ -64,6 +71,7 @@ const projects: Project[] = [
   },
   {
     title: "Unifying filtering and sorting across Xbox",
+    problem: "Led design for unified filtering and sorting on the Xbox PC app, replacing inconsistent behavior across Store, Library and Game Pass.",
     label: 'Shipped',
     description: "A consistent way to find and organize games, from the header to a redesigned filter panel.",
     image: filtersCover,
@@ -75,7 +83,22 @@ const projects: Project[] = [
     imagePad: 'p-[14px] lg:p-[8px]',
   },
   {
+    title: "Mahjong coach",
+    problem: "Designed a Hong Kong mahjong trainer and its design system end to end, with Claude as engineer, around a coach that explains every move.",
+    label: 'Shipped · ongoing',
+    statusDot: true,
+    description: "A friendly AI coach that teaches Hong Kong mahjong to total beginners.",
+    node: <MahjongTilesPlay />,
+    image: mahjongMock,
+    alt: "Mahjong tiles with a coach chat bubble",
+    width: 1000,
+    height: 620,
+    colors: ['#f3c9c4', '#cfe8d3', '#f6e7b4'],
+    imagePad: 'p-[10px]',
+  },
+  {
     title: "Handheld Compatibility Program",
+    problem: "Designed handheld compatibility ratings, a quick modal and a details panel so players know if a game will run well before they play.",
     label: 'Shipped',
     description: "Helping players understand how games perform on handheld systems.",
     image: rogHandheld,
@@ -87,6 +110,7 @@ const projects: Project[] = [
   },
   {
     title: "Improving UCLA Library's search experience",
+    problem: "As design lead, audited Primo search for 40,000+ students and designed guidance to advanced search when results fall short.",
     label: 'Concept',
     description: "Guiding students to advanced search when results fall short.",
     image: uclaMacbook,
@@ -102,6 +126,7 @@ const projects: Project[] = [
   // },
   {
     title: "Bobs Entertainment",
+    problem: "Created a satirical installation examining the legacy of gendered power dynamics in gaming.",
     label: 'Exhibit piece',
     description: "Satirical installation exploring the legacy of gendered power dynamics in gaming.",
     image: bobsPolaroid,
@@ -272,6 +297,7 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
           style={{ background: hoverGlass(project.colors) }}
         />
         <div className="absolute inset-0 flex items-center justify-center box-border p-[14px] md:p-[16px]">
+          {project.node ? <div className="w-full h-full">{project.node}</div> : (
           <img
             src={project.image}
             alt={project.alt}
@@ -281,11 +307,13 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
             decoding="async"
             className={`block max-w-full max-h-full w-auto h-auto transition-transform duration-700 ${EASE} group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:transform-none ${project.imageClass ?? ''}`}
           />
+          )}
         </div>
       </div>
       <div className="px-[6px] pt-[2px] pb-[8px] md:px-[8px] md:pb-[10px] pr-[52px] md:pr-[64px] min-h-[68px] md:min-h-[84px] flex flex-col gap-[4px]">
-        <span className="text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.label}</span>
+        <span className="flex items-center gap-[6px] text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.statusDot && <span aria-hidden className="inline-block size-[7px] rounded-full bg-[#3b82f6]" />}{project.label}</span>
         <p className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">{project.title}</p>
+        {project.problem && <p className="mt-[2px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#8a8a8a]">{project.problem}</p>}
       </div>
       <CornerNotch />
     </motion.a>
@@ -300,6 +328,7 @@ const CASE_SLUGS: Record<string, string> = {
   "Unifying filtering and sorting across Xbox": "filters",
   "Xbox game art updater": "xbox-game-art",
   "Handheld Compatibility Program": "handheld-compatibility",
+  "Mahjong coach": "mahjong-coach",
 };
 
 function slugFromPath(pathname: string): string | null {
@@ -383,6 +412,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
           <UclaLibraryPopup inline isOpen={activeSlug === 'ucla-library'} onClose={closeCase} />
           <SettingsRedesignPopup inline isOpen={activeSlug === 'settings-redesign'} onClose={closeCase} />
           <FiltersPopup inline isOpen={activeSlug === 'filters'} onClose={closeCase} />
+          <MahjongCoachPopup inline isOpen={activeSlug === 'mahjong-coach'} onClose={closeCase} />
           <GameModeTaskSwitcherPopup inline isOpen={activeSlug === 'task-switcher'} onClose={closeCase} />
         </div>
       ) : (
