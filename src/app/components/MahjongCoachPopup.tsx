@@ -390,7 +390,7 @@ function Why() {
     <Section>
       <Head label="Why a mahjong AI coach?" title="People want to learn, and nothing teaches them." />
       <p className={`${BODY} w-full`}>
-        Hong Kong style mahjong is having a moment, and a lot of people in my city want to learn it. The same question shows up across Reddit and social media: how do I even start? Rules are passed down at the table, and most beginners don't have a table.
+        Hong Kong style mahjong is having a moment, and a lot of people in my city want to learn it. The same question shows up across Reddit and social media: how do I even start? Rules are passed down at the table, and most beginners don't have a table. And even if you're familiar with mahjong, there's still a biiig learning curve. It takes a couple of games before the rules and the hand combinations start to feel familiar.
       </p>
       <SocialProof posts={POSTS} cols={2} />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] w-full">
