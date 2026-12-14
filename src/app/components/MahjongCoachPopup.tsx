@@ -424,7 +424,7 @@ function Why() {
       <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] w-full">
         <p className={LABEL}>Why I built it this way</p>
         <p className={`${BODY} w-full`}>
-          Those gaps pointed to one approach: a game you play, not a guide you read. You sit at a table against three bots and a coach explains each move as it happens. That answers each gap in turn. Playing replaces reading first. Every suggestion comes with its reason. The opening is part of the game. Terms open beside the board when you need them. And the goal is learning, not ranking.
+          Those gaps pointed me toward a game you play rather than a guide you read. You sit at a table against three bots while a coach explains each move as it happens, so you learn by playing instead of reading first, every suggestion arrives with its reason, the opening is part of the game, and terms open beside the board right when you need them. I also built it around learning instead of ranking, since that is the part the existing apps leave out.
         </p>
       </div>
       <p className={`${BODY} w-full text-[11px] sm:text-[12px]`}>
