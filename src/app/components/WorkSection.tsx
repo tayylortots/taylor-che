@@ -86,7 +86,6 @@ const projects: Project[] = [
     title: "Mahjong coach",
     problem: "Designed a Hong Kong mahjong trainer and its design system end to end, with Claude as engineer, around a coach that explains every move.",
     label: 'Shipped · ongoing',
-    statusDot: true,
     description: "A friendly AI coach that teaches Hong Kong mahjong to total beginners.",
     node: <MahjongTilesPlay />,
     image: mahjongMock,
@@ -207,14 +206,14 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
     >
       {/* Text (not a link) */}
       <div className="lg:flex-[5] min-w-0 rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[18px] md:p-[24px] flex flex-col justify-between gap-[20px] font-['Work_Sans']">
-        <span className="text-[12px] md:text-[13px] tracking-[0.06em] text-[#6b6b6b]">
+        <span className="text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">
           {project.label}
         </span>
         <div>
-          <p className="text-[20px] sm:text-[22px] lg:text-[24px] 2xl:text-[28px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">
+          <p className="text-[16px] md:text-[18px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">
             {project.title}
           </p>
-          <p className="mt-[8px] md:mt-[12px] text-[15px] md:text-[16px] 2xl:text-[18px] leading-[1.4] text-[#5a5a5a]">
+          <p className="mt-[8px] md:mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#5a5a5a]">
             {project.description}
           </p>
         </div>
@@ -311,7 +310,7 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
         </div>
       </div>
       <div className="px-[6px] pt-[2px] pb-[8px] md:px-[8px] md:pb-[10px] pr-[52px] md:pr-[64px] min-h-[68px] md:min-h-[84px] flex flex-col gap-[4px]">
-        <span className="flex items-center gap-[6px] text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.statusDot && <span aria-hidden className="inline-block size-[7px] rounded-full bg-[#3b82f6]" />}{project.label}</span>
+        <span className="flex items-center gap-[6px] text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.label}</span>
         <p className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">{project.title}</p>
         {project.problem && <p className="mt-[2px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#8a8a8a]">{project.problem}</p>}
       </div>

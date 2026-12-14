@@ -21,10 +21,10 @@ import baDirB from '../../assets/ba_direction_before.webp';
 import baDirA from '../../assets/ba_direction_after.webp';
 import baTilB from '../../assets/ba_tiles_before.webp';
 import baTilA from '../../assets/ba_tiles_after.webp';
-import baSpB from '../../assets/ba_spacing_before.webp';
-import baSpA from '../../assets/ba_spacing_after.webp';
-import baStB from '../../assets/ba_states_before.webp';
-import baStA from '../../assets/ba_states_after.webp';
+import baOpenB from '../../assets/ba_open_before.webp';
+import baOpenA from '../../assets/ba_open_after.webp';
+import baChatB from '../../assets/ba_chat_before.webp';
+import baChatA from '../../assets/ba_chat_after.webp';
 import baFitB from '../../assets/ba_fit_before.webp';
 import baFitA from '../../assets/ba_fit_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
@@ -55,15 +55,12 @@ function Icon({ icon: I }: { icon: LucideIcon }) {
 function Section({ children }: { children: React.ReactNode }) {
   return <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">{children}</div>;
 }
-function Dot({ className = '' }: { className?: string }) {
-  return <span aria-hidden className={`inline-block size-[8px] rounded-full bg-[#3b82f6] ${className}`} />;
-}
 
 // ---------- header + hero ----------
 function Frame() {
   return (
     <div className="flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className={`${FONT} flex items-center gap-[8px] leading-[normal] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]`}><Dot />Shipped · ongoing</p>
+      <p className={`${FONT} flex items-center gap-[8px] leading-[normal] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]`}>Shipped · ongoing</p>
       <div className="h-px bg-[#989898] flex-1 hidden sm:block" />
       <p className={`${FONT} leading-[normal] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]`}>Mahjong coach</p>
     </div>
@@ -547,18 +544,18 @@ const CASES: PromptCase[] = [
     alt: 'Before: tiles with Chinese characters and English captions only. After: flat illustrated suit faces.',
   },
   {
-    area: 'Design system',
-    prompt: "Define a 4px spacing scale (4, 8, 12, 16) and apply it across the hand, seat labels, discard pond and melds. Replace one-off values with the scale. Reserve 20px above the hand row so a selected tile's 12px lift and its coach tag are never clipped.",
-    before: baSpB, after: baSpA, beforeLabel: 'Before', afterLabel: 'After',
-    caption: 'One spacing scale, so every panel lines up and nothing is clipped.',
-    alt: 'Before and after of the table with a consistent spacing scale.',
+    area: 'The opening',
+    prompt: "When a new game starts, run the table ritual as a guided sequence: draw seat winds, wash the tiles, roll three dice, deal. Caption each step in plain English and explain why it matters, such as how your seat wind sets who deals first. Advance on Next and keep Skip available.",
+    before: baOpenB, after: baOpenA, beforeLabel: 'Before', afterLabel: 'After',
+    caption: 'Before the first tile, players see how a table is set up and why their seat matters.',
+    alt: 'Before: the game starts straight on the board. After: a step-by-step opening explaining how seats are drawn.',
   },
   {
-    area: 'States and hierarchy',
-    prompt: "Keep the Discard button visible but disabled at reduced opacity until a tile is selected, so the next action is discoverable without shifting the layout. Quiet the hint text beside it.",
-    before: baStB, after: baStA, beforeLabel: 'Before', afterLabel: 'After',
-    caption: 'The next step is always on screen, and the layout stays put.',
-    alt: 'Before: no Discard button until a tile is chosen. After: a disabled Discard button is always shown.',
+    area: 'Coach with glossary and visuals',
+    prompt: "Replace plain-text coach tips with visual ones: show example tiles inline instead of characters. Underline mahjong terms with a dotted rule, and open a plain-English definition with example tiles on click.",
+    before: baChatB, after: baChatA, beforeLabel: 'Before', afterLabel: 'After',
+    caption: 'Example tiles replace characters, and every term opens a plain-English definition.',
+    alt: 'Before: coach text with characters only. After: inline tiles and a Pong definition popover.',
   },
   {
     area: 'Responsive layout',
@@ -635,8 +632,8 @@ export function MahjongCoachPopup({ isOpen, inline = false }: Props) {
       <div className="flex flex-col gap-[24px] sm:gap-[32px] w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><Hero /></Reveal>
+        <div className="mt-[16px] sm:mt-[24px] md:mt-[32px]"><Reveal><Overview /></Reveal></div>
       </div>
-      <Reveal><Overview /></Reveal>
       <Reveal><Why /></Reveal>
       <Reveal><InMotion /></Reveal>
       <Reveal><Process /></Reveal>
