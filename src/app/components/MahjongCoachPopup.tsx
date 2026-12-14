@@ -3,14 +3,13 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { TileArt } from './MahjongTileFace';
 import gameShot from '../../assets/mj_game.webp';
-import introShot from '../../assets/mj_intro.webp';
+import openingClip from '../../assets/opening4.mp4';
+import openingWebm from '../../assets/opening4.webm';
 import { LOGOS } from './mahjongLogos';
 import { PromptDemo, ClipPlayer, SocialProof, type PromptCase, type Post } from './MahjongProductDemo';
 import bpClip from '../../assets/breakpoints.mp4';
 import bpWebm from '../../assets/breakpoints.webm';
-import introClip from '../../assets/intro.mp4';
 import playClip from '../../assets/play.mp4';
-import introWebm from '../../assets/intro.webm';
 import playWebm from '../../assets/play.webm';
 import whyPost1 from '../../assets/why_post1.webp';
 import whyPost2 from '../../assets/why_post2.webp';
@@ -134,7 +133,7 @@ function Overview() {
   const items: { icon: LucideIcon; h: string; t: string }[] = [
     { icon: Compass, h: "The problem", t: "Hong Kong mahjong is hard to learn from a rulebook." },
     { icon: Palette, h: "What I did", t: "Designed a game and a design system around a coach that explains every move." },
-    { icon: Rocket, h: "Where it is", t: "A playable game against three bots, built and iterated on in days." },
+    { icon: Rocket, h: "Where it is", t: "A playable game against three bots, built and iterated on in 3 days." },
   ];
   return (
     <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
@@ -437,8 +436,7 @@ function InMotion() {
   return (
     <Section>
       <Head label="The product" title="A tour of how it plays." />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] w-full">
-        <ClipPlayer src={introClip} webm={introWebm} label="Screen recording of the opening sequence" caption="The opening: draw seat winds, wash the tiles, roll the dice, deal. Each step waits for Next." />
+      <div className="grid grid-cols-1 gap-[12px] w-full">
         <ClipPlayer src={playClip} webm={playWebm} label="Screen recording of a turn" caption="A turn: pick the coach's tile, discard, and a bot calls pong. The coach explains each move." />
       </div>
     </Section>
@@ -446,12 +444,12 @@ function InMotion() {
 }
 
 function Decisions() {
-  const items: { icon: LucideIcon; h: string; change: string; why: string; img?: boolean }[] = [
+  const items: { icon: LucideIcon; h: string; change: string; why: string; img?: boolean; wide?: boolean }[] = [
     { icon: Palette, h: "Choose a direction by trying four", change: "Built four looks in one day, then settled on Hong Kong signage.", why: "Comparing real builds beat debating mockups." },
     { icon: Brain, h: "The coach explains, the engine calculates", change: "A tested rules engine does the math. The language model only explains it.", why: "Beginners can't spot a wrong coach, so the numbers must be right." },
     { icon: Languages, h: "Chinese and English together", change: "Every tile and action is bilingual. Terms open a plain-English definition on click.", why: "Learners need the real terms before they can read them." },
     { icon: LayoutGrid, h: "The whole table in one glance", change: "The desktop layout never scrolls, and tiles scale with window height.", why: "Mahjong is read as a whole table, and scrolling breaks that." },
-    { icon: MousePointerClick, h: "Show the next step, don't hide it", change: "Discard is always visible, disabled until you pick a tile. The coach's pick is tagged.", why: "Beginners shouldn't hunt for what to do next." },
+    { icon: MousePointerClick, h: "Show the next step, don't hide it", change: "Discard is always visible, disabled until you pick a tile. The coach's pick is tagged.", why: "Beginners shouldn't hunt for what to do next.", wide: true },
     { icon: Hourglass, h: "An opening that teaches the table", change: "A new game starts with drawing winds, washing tiles, dice and the deal.", why: "It teaches seats and dealing at the reader's pace.", img: true },
   ];
   return (
@@ -459,7 +457,7 @@ function Decisions() {
       <Head label="Design decisions" title="The choices that shaped it." />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] w-full">
         {items.map((i) => (
-          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-[16px] md:gap-[24px] md:items-center' : 'flex-col gap-[12px] sm:gap-[14px]'} ${FONT}`}>
+          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-[16px] md:gap-[24px] md:items-center' : `flex-col gap-[12px] sm:gap-[14px] ${i.wide ? 'md:col-span-2' : ''}`} ${FONT}`}>
             <div className={`flex flex-col gap-[12px] sm:gap-[14px] ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
               <Icon icon={i.icon} />
               <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
@@ -473,7 +471,7 @@ function Decisions() {
               </div>
             </div>
             {i.img && (
-              <img src={introShot} alt="The opening sequence: four wind tiles drawn to decide seats, with a caption and Next and Skip buttons" className="block w-full md:flex-1 min-w-0 h-auto rounded-[12px]" loading="lazy" />
+              <div className="w-full md:flex-1 min-w-0"><ClipPlayer src={openingClip} webm={openingWebm} label="Screen recording of the four opening steps: drawing seats, washing the tiles, rolling the dice, dealing" caption="The four steps: draw seats, wash the tiles, roll the dice, deal." /></div>
             )}
           </div>
         ))}
