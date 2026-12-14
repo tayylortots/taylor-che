@@ -179,7 +179,7 @@ function Process() {
   ];
   return (
     <Section>
-      <Head label="How I work" title="From idea to a working game, in a tight loop." />
+      <Head label="My process" title="From idea to a working game, in a tight loop." />
       <p className={`${BODY} w-full`}>
         The project has 69 commits in its first three days. The rhythm is the point: short specs, a running build to react to, and small reversible steps. It's how I work when there's no team, no tickets and no handoff.
       </p>
@@ -420,6 +420,12 @@ function Why() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] w-full">
+        <p className={LABEL}>Why I built it this way</p>
+        <p className={`${BODY} w-full`}>
+          Those gaps pointed to one approach: a game you play, not a guide you read. You sit at a table against three bots and a coach explains each move as it happens. That answers each gap in turn. Playing replaces reading first. Every suggestion comes with its reason. The opening is part of the game. Terms open beside the board when you need them. And the goal is learning, not ranking.
+        </p>
       </div>
       <p className={`${BODY} w-full text-[11px] sm:text-[12px]`}>
         Press has been tracking the revival too: {' '}
