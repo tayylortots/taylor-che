@@ -65,7 +65,7 @@ function Frame() {
     </div>
   );
 }
-const LIVE_URL = 'https://mahjong-coach-lovat.vercel.app/';
+const LIVE_URL = 'https://mahjong-coach.space/';
 
 // The page-white tab in the panel's bottom-right corner, with curved edges, that holds the arrow.
 // Same notch and springy 45° arrow as the index cards.
