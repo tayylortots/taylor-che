@@ -133,7 +133,7 @@ function Overview() {
   const items: { icon: LucideIcon; h: string; t: string }[] = [
     { icon: Compass, h: "The problem", t: "Hong Kong mahjong is hard to learn from a rulebook." },
     { icon: Palette, h: "What I did", t: "Designed a game and a design system around a coach that explains every move." },
-    { icon: Rocket, h: "Where it is", t: "A playable game against three bots, built and iterated on in 3 days." },
+    { icon: Rocket, h: "What it is", t: "A playable game against three bots, built and iterated on in 3 days." },
   ];
   return (
     <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
