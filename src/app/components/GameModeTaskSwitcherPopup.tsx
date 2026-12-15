@@ -3,7 +3,7 @@ import { Reveal } from './Reveal';
 import { useState, useRef, useEffect } from 'react';
 import Maximize from "../../imports/Maximize2";
 import Minimize from "../../imports/Minimize";
-import heroImage from "../../assets/hero_image.webp";
+import heroImage from "../../assets/hero_task_switcher.webp";
 import beforeImage from "../../assets/before_task_Switcher.webp";
 import afterVideo from "../../assets/task_switcher_card.mp4";
 import afterPoster from "../../assets/task_switcher_card_poster.webp";
@@ -32,7 +32,7 @@ function Header() {
 // Hero image
 function HeroImage() {
   return (
-    <DeviceShot device={ROG} src={heroImage} alt="Xbox Ally Game Mode Task Switcher" width={1392} height={786} lazy={false} />
+    <DeviceShot device={ROG} src={heroImage} alt="Xbox Ally Game Mode Task Switcher" width={1004} height={562} lazy={false} />
   );
 }
 
