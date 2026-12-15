@@ -9,7 +9,7 @@ import afterVideo from "../../assets/task_switcher_card.mp4";
 import afterPoster from "../../assets/task_switcher_card_poster.webp";
 import { DeviceShot, ROG, LAPTOP } from './DeviceShot';
 import switcherImg from "../../assets/ts_switcher.webp";
-import redditImg from "../../assets/ts_reddit_video.webp";
+import redditImg from "../../assets/ts_reddit_post.webp";
 import similarImg from "../../assets/ts_similar.webp";
 
 // Header breadcrumb
@@ -347,7 +347,7 @@ function UserVoice() {
         </blockquote>
       </div>
       <div className="w-full sm:flex-1 min-w-0">
-        <img src={redditImg} alt="Video from a Reddit post showing a handheld screen tapped and virtual desktops popping up" className={`${IMG} w-full sm:ml-auto`} loading="lazy" />
+        <img src={redditImg} alt="Reddit post on r/MSIClaw titled Tapping on screen or taskbar brings up virtual desktop selection, with a video of a handheld screen and the owner's description of the problem" className={`${IMG} w-full sm:max-w-[420px] sm:ml-auto border border-[#ececec]`} loading="lazy" />
       </div>
     </div>
   );
