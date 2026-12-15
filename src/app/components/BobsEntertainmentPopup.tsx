@@ -106,32 +106,30 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
         className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
       >
         <Reveal><Frame /></Reveal>
-        <div className="flex flex-col md:flex-row gap-[24px] sm:gap-[36px] md:gap-[48px] w-full">
-          <div className="flex-1">
-            <div className="flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px]">
-                    <Reveal className="relative shrink-0 w-full aspect-square max-w-[455px]">
-                      <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid1} />
-                    </Reveal>
-                    
-                    <Reveal className="relative shrink-0 w-full aspect-square max-w-[455px]">
-                      <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid2} />
-                    </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-x-[48px] gap-y-[16px] sm:gap-y-[20px] md:gap-y-[24px] w-full">
+          <Reveal className="relative shrink-0 w-full aspect-square max-w-[455px] md:col-start-1">
+            <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid1} />
+          </Reveal>
 
-                    {/* Video with controls */}
-                    <Reveal className="relative shrink-0 w-full max-w-[455px] rounded-[12px] overflow-hidden bg-black">
-                      <video
-                        controls
-                        className="w-full h-auto"
-                        playsInline
-                        preload="metadata"
-                      >
-                        <source src="/bobs_entertainment_video.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    </Reveal>
-                  </div>
-          </div>
-          <div className="shrink-0 flex items-start md:items-center">
+          <Reveal className="relative shrink-0 w-full aspect-square max-w-[455px] md:col-start-1">
+            <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid2} />
+          </Reveal>
+
+          {/* Video with controls */}
+          <Reveal className="relative shrink-0 w-full max-w-[455px] rounded-[12px] overflow-hidden bg-black md:col-start-1">
+            <video
+              controls
+              className="w-full h-auto"
+              playsInline
+              preload="metadata"
+            >
+              <source src="/bobs_entertainment_video.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </Reveal>
+
+          {/* Text and link: beside the first image on desktop, centered on it; below the media on small screens */}
+          <div className="md:col-start-2 md:row-start-1 md:self-center mt-[8px] md:mt-0">
             <Reveal full={false} delay={0.15}><Frame4 /></Reveal>
           </div>
         </div>
