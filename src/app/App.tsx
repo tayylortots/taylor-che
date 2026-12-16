@@ -130,7 +130,7 @@ export default function App() {
   };
 
   const orderedBubbles = [
-    { text: "ex-product designer @ microsoft", x: -250, y: -150, delay: 0 },
+    { text: "product designer @ microsoft", x: -250, y: -150, delay: 0 },
     { text: "visual designer", x: 300, y: 80, delay: 0, hasArrow: true, href: "https://www.behance.net/taylorche" },
     { text: "doodler", x: 200, y: 0, delay: 0, hasArrow: true, href: "https://www.instagram.com/tayylor.tots/" },
     { text: "home barista", x: -300, y: 120, delay: 0, hasArrow: true, href: "https://www.instagram.com/taystea.cafe?igsh=NTc4MTIwNjQ2YQ%3D%3D" },
