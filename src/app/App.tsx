@@ -8,6 +8,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Navigation } from './components/Navigation';
 import characterOverlay from 'figma:asset/6cdd6409ae10b18f67dab84eac20a197e8d5b501.png';
+import { Analytics } from '@vercel/analytics/react';
 
 // The hero keeps its stage across a refresh (sessionStorage); the tags always start over.
 const HERO_KEY = 'hero-state-v1';
@@ -450,6 +451,7 @@ export default function App() {
         {/* Custom scrollbar overlay */}
         <CustomScrollbar scrollContainerRef={scrollContainerRef} />
       </motion.div>
+      <Analytics />
     </div>
   );
 }
