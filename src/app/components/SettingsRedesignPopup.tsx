@@ -442,6 +442,74 @@ function Learnings() {
   );
 }
 
+// Press link row (same layout as the Task Switcher case study)
+function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="group block w-full">
+      <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-[#ebebeb] group-hover:opacity-70 transition-opacity">
+        <div className="flex items-center justify-between w-full">
+          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[13px] not-italic tracking-[0.42px] uppercase">{outlet}</p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#767676] shrink-0">
+            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+        <p className="font-['Work_Sans'] text-[#767676] text-[13px] sm:text-[15px] md:text-[17px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
+        <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
+      </div>
+    </a>
+  );
+}
+
+// Reception
+function Reception() {
+  const pressLinks = [
+    {
+      outlet: "Games.gg",
+      title: "Xbox PC App redesign brings up to 60% faster launches to Insiders",
+      snippet: "Noted the refreshed game cards, Home, Settings and animations across the redesigned app.",
+      url: "https://games.gg/news/xbox-pc-app-insider-redesign/",
+    },
+    {
+      outlet: "NoobFeed",
+      title: "XBOX App Redesign Makes XBOX Mode 60% Faster",
+      snippet: "Covered the redesigned app on Windows handhelds, including how players reach system settings.",
+      url: "https://www.noobfeed.com/articles/xbox-app-redesign-xbox-mode-faster",
+    },
+    {
+      outlet: "The Verge",
+      title: "Xbox overhauls its PC, web, and cloud apps",
+      snippet: "Reported on the redesign across the Xbox PC app, web and cloud gaming.",
+      url: "https://www.theverge.com/news/1027353/microsoft-new-xbox-pc-app-redesign",
+    },
+    {
+      outlet: "Geeky Gadgets",
+      title: "Xbox PC App Insider Preview Tested on the ROG Ally X",
+      snippet: "Tested the updated Xbox PC app on the ROG Xbox Ally X.",
+      url: "https://www.geeky-gadgets.com/xbox-app/",
+    },
+    {
+      outlet: "YouTube · Windows Central Gaming",
+      title: "TESTED: New Xbox Ally interface for 2026",
+      snippet: "Hands-on video of an early build of the new Xbox Ally interface.",
+      url: "https://www.youtube.com/watch?v=YOizdnFwTcI",
+    },
+  ];
+  return (
+    <div className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-start relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+        <p className={LABEL}>The reception</p>
+        <p className={BIG}>Coverage of the redesigned Xbox app</p>
+        <p className={`${BODY} min-w-full w-[min-content] whitespace-pre-wrap`}>The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign across PC, handheld, web and cloud, and the refreshed Settings is part of what they showed.</p>
+      </div>
+      <div className="w-full border-t border-[#ebebeb]">
+        {pressLinks.map((link, i) => (
+          <PressLink key={i} {...link} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 interface SettingsRedesignPopupProps {
   isOpen: boolean;
   onClose: () => void;
@@ -467,6 +535,7 @@ export function SettingsRedesignPopup({ isOpen }: SettingsRedesignPopupProps) {
         <Reveal><Scenarios /></Reveal>
         <Reveal><Workflow /></Reveal>
         <Reveal><Impact /></Reveal>
+        <Reveal><Reception /></Reveal>
         <Reveal><Learnings /></Reveal>
       </div>
     </motion.div>
