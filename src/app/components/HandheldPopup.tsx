@@ -142,18 +142,18 @@ function Challenge() {
   return (
     <Section>
       <Head label="The challenge" title="Compatibility isn't a yes or no." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {cases.map((c) => (
           <div key={c.t} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex items-center gap-[14px]`}>
             <Icon icon={c.icon} tone="white" />
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[15px] md:text-[16px] leading-[1.35] tracking-[0.3px]">{c.t}</p>
+            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[14px] md:text-[16px] leading-[1.35] tracking-[0.42px]">{c.t}</p>
           </div>
         ))}
       </div>
       <p className={`${BODY} w-full`}>On a small handheld screen, I couldn't show everything. I had to decide:</p>
       <div className="flex flex-wrap gap-[8px] w-full">
         {questions.map((q) => (
-          <span key={q} className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] tracking-[0.3px] border border-[#e4e4e4] rounded-full px-[14px] py-[7px]">{q}</span>
+          <span key={q} className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] tracking-[0.42px] border border-[#e4e4e4] rounded-full px-[14px] py-[7px]">{q}</span>
         ))}
       </div>
     </Section>
@@ -169,13 +169,13 @@ function Design() {
   return (
     <Section>
       <Head label="What I designed" title="Technical detail, kept simple." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[10px] sm:gap-[14px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {parts.map((p) => (
           <div key={p.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[14px] sm:gap-[26px]`}>
             <Icon icon={p.icon} tone="white" />
-            <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.3px]">
-              <p className="text-[#666] text-[15px] sm:text-[16px] md:text-[18px] leading-[1.2]">{p.h}</p>
-              <p className="text-[#767676] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.35]">{p.t}</p>
+            <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.42px]">
+              <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[1.2]">{p.h}</p>
+              <p className="text-[#767676] text-[12px] sm:text-[12px] md:text-[14px] leading-[1.35]">{p.t}</p>
             </div>
           </div>
         ))}
@@ -201,7 +201,7 @@ function RatingStates() {
   const { frame, w, h, screen } = ROG;
   const pad = 2;
   const pct = (v: number, t: number) => `${(v / t) * 100}%`;
-  const pill = (active: boolean) => `font-['Work_Sans'] text-[12px] sm:text-[14px] tracking-[0.3px] rounded-full px-[12px] sm:px-[16px] py-[7px] sm:py-[8px] border transition-colors cursor-pointer flex items-center gap-[8px] ${active ? 'bg-[#666] border-[#666] text-white' : 'bg-transparent border-[#e0e0e0] text-[#767676] hover:border-[#bdbdbd]'}`;
+  const pill = (active: boolean) => `font-['Work_Sans'] text-[12px] sm:text-[14px] tracking-[0.42px] rounded-full px-[12px] sm:px-[16px] py-[7px] sm:py-[8px] border transition-colors cursor-pointer flex items-center gap-[8px] ${active ? 'bg-[#666] border-[#666] text-white' : 'bg-transparent border-[#e0e0e0] text-[#767676] hover:border-[#bdbdbd]'}`;
   return (
     <Section>
       <Head label="The ratings" title="Three ratings, one consistent pattern." />
@@ -231,7 +231,7 @@ function RatingStates() {
         {cur.modal && (
           <div className="flex gap-[4px] p-[3px] rounded-full bg-[#f1f1f1] self-start sm:self-auto shrink-0">
             {(['page', 'modal'] as const).map((v) => (
-              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-[12px] sm:text-[13px] tracking-[0.3px] rounded-full px-[14px] py-[6px] cursor-pointer transition-colors ${activeView === v ? 'bg-white text-[#666] shadow-sm' : 'text-[#8c8c8c]'}`}>
+              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-[12px] sm:text-[12px] tracking-[0.42px] rounded-full px-[14px] py-[6px] cursor-pointer transition-colors ${activeView === v ? 'bg-white text-[#666] shadow-sm' : 'text-[#8c8c8c]'}`}>
                 {v === 'page' ? 'On the page' : 'Details'}
               </button>
             ))}
@@ -253,13 +253,13 @@ function Collaboration() {
   return (
     <Section>
       <Head label="How I worked" title="Making complicated information easy to read." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {partners.map((x) => (
           <div key={x.who} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex items-start gap-[14px]`}>
             <Icon icon={x.icon} tone="white" />
             <div className="flex flex-col gap-[4px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[15px] md:text-[16px] tracking-[0.3px]">{x.who}</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.4] tracking-[0.3px]">{x.t}</p>
+              <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">{x.who}</p>
+              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.4] tracking-[0.42px]">{x.t}</p>
             </div>
           </div>
         ))}
@@ -274,6 +274,7 @@ function Collaboration() {
 function Impact() {
   return (
     <ResultPanel
+      icon={<Icon icon={BadgeCheck} />}
       label="The result"
       title="Compatibility information players can trust."
       stats={[
@@ -430,7 +431,7 @@ export function HandheldPopup({ isOpen, onClose, inline = false }: HandheldPopup
     if (!isOpen) return null;
     return (
       <motion.div
-        className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-stretch w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
+        className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-stretch w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
       >
         <CaseContent />
       </motion.div>

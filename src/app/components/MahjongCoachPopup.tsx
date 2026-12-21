@@ -104,7 +104,7 @@ function Hero() {
           ) : (
             <button type="button" onClick={() => setLive(true)} aria-label="Play the Mahjong coach in this page"
               className="absolute inset-0 grid place-items-center bg-black/10 hover:bg-black/15 transition-colors cursor-pointer">
-              <span className="inline-flex items-center gap-[8px] rounded-full bg-white px-[18px] py-[10px] text-[#555] text-[14px] sm:text-[15px] shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-[0.42px]">
+              <span className="inline-flex items-center gap-[8px] rounded-full bg-white px-[18px] py-[10px] text-[#666] text-[14px] sm:text-[14px] shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-[0.42px]">
                 <Play className="size-[16px]" strokeWidth={2} fill="currentColor" />Play it here
               </span>
             </button>
@@ -112,7 +112,7 @@ function Hero() {
         </div>
       </div>
       <div className="flex items-center pl-[14px] sm:pl-[18px] md:pl-[22px] pr-[calc(var(--t)+12px)] font-['Work_Sans'] tracking-[0.42px]" style={{ height: 'var(--t)' }}>
-        <span className="text-[#8c8c8c] text-[11px] sm:text-[12px] md:text-[13px] leading-[normal]">Playable demo. Start it here, or open it full page.</span>
+        <span className="text-[#8c8c8c] text-[11px] sm:text-[12px] md:text-[14px] leading-[normal]">Playable demo. Start it here, or open it full page.</span>
       </div>
       <CornerNotch hovered={hovered} />
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the Mahjong coach full page (opens in a new tab)"
@@ -183,7 +183,7 @@ function Process() {
       <p className={`${BODY} w-full`}>
         The project has 69 commits in its first three days. The rhythm is the point: short specs, a running build to react to, and small reversible steps. It's how I work when there's no team, no tickets and no handoff.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {steps.map((s) => (
           <div key={s.h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[10px] sm:gap-[12px] ${FONT}`}>
             <Icon icon={s.icon} />
@@ -301,7 +301,7 @@ function DesignSystem() {
       <div className={`${PANEL} p-[16px] sm:p-[24px] md:p-[32px] flex flex-col gap-[28px] sm:gap-[36px]`} style={TS_VARS}>
         <div className="flex flex-col gap-[12px]">
           <p className={LABEL}>Color</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-[12px] sm:gap-[16px]">{SWATCHES.map((s) => <Sw key={s.name} s={s} />)}</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-[12px] sm:gap-[16px] md:gap-[24px]">{SWATCHES.map((s) => <Sw key={s.name} s={s} />)}</div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[28px] sm:gap-[36px]">
           <div className="flex flex-col gap-[12px]">
@@ -343,7 +343,7 @@ function DesignSystem() {
         </div>
       </div>
       <ActionSigns />
-      <div className={`grid grid-cols-1 sm:grid-cols-2 gap-[12px] w-full`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full`}>
         {rules.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[6px] ${FONT}`}>
             <p className="text-[#666] text-[14px] sm:text-[16px] leading-[normal]">{h}</p>
@@ -393,30 +393,30 @@ function Why() {
         Hong Kong style mahjong is having a moment, and a lot of people in my city want to learn it. The same question shows up across Reddit and social media: how do I even start? Rules are passed down at the table, and most beginners don't have a table. And even if you're familiar with mahjong, there's still a biiig learning curve. It takes a couple of games before the rules and the hand combinations start to feel familiar.
       </p>
       <SocialProof posts={POSTS} cols={2} />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {QUOTES.map(([q, src]) => (
           <figure key={q} className={`${PANEL} p-[16px] sm:p-[20px] m-0 flex flex-col justify-between gap-[12px] ${FONT}`}>
-            <blockquote className="m-0 text-[#666] text-[14px] sm:text-[15px] leading-[22px] sm:leading-[24px]">“{q}”</blockquote>
-            <figcaption className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em]">{src}</figcaption>
+            <blockquote className="m-0 text-[#666] text-[14px] sm:text-[14px] leading-[22px] sm:leading-[24px]">“{q}”</blockquote>
+            <figcaption className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px]">{src}</figcaption>
           </figure>
         ))}
       </div>
       <div className="flex flex-col gap-[16px] w-full">
         <p className={LABEL}>What exists today</p>
         <p className={`${BODY} w-full`}>A few web apps already teach Hong Kong style. From my own review of them, they leave the same gaps.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
           {COMPS.map((c) => (
             <figure key={c.source} className={`${PANEL} bg-[#f6f6f6] p-[10px] sm:p-[12px] m-0 flex flex-col gap-[8px] ${FONT}`}>
               <img src={c.src} alt={c.alt} className="block w-full h-auto rounded-[10px]" loading="lazy" />
-              <figcaption className="text-[#767676] text-[11px] sm:text-[12px] px-[2px]"><span className="text-[#8c8c8c] uppercase tracking-[0.08em] text-[10px] sm:text-[11px]">{c.source}</span><br />{c.caption}</figcaption>
+              <figcaption className="text-[#767676] text-[11px] sm:text-[12px] px-[2px]"><span className="text-[#8c8c8c] tracking-[0.42px] text-[11px] sm:text-[11px]">{c.source}</span><br />{c.caption}</figcaption>
             </figure>
           ))}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
           {GAPS.map(([h, t]) => (
             <div key={h} className={`${PANEL} p-[14px] sm:p-[18px] flex flex-col gap-[6px] ${FONT}`}>
-              <p className="m-0 text-[#666] text-[14px] sm:text-[15px] leading-[normal]">{h}</p>
-              <p className="m-0 text-[#767676] text-[12px] sm:text-[13px] leading-[18px] sm:leading-[20px]">{t}</p>
+              <p className="m-0 text-[#666] text-[14px] sm:text-[14px] leading-[normal]">{h}</p>
+              <p className="m-0 text-[#767676] text-[12px] sm:text-[12px] leading-[18px] sm:leading-[20px]">{t}</p>
             </div>
           ))}
         </div>
@@ -442,7 +442,7 @@ function InMotion() {
   return (
     <Section>
       <Head label="The product" title="A tour of how it plays." />
-      <div className="grid grid-cols-1 gap-[12px] w-full">
+      <div className="grid grid-cols-1 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         <ClipPlayer src={playClip} webm={playWebm} label="Screen recording of a turn" caption="A turn: pick the coach's tile, discard, and a bot calls pong. The coach explains each move." />
       </div>
     </Section>
@@ -461,18 +461,18 @@ function Decisions() {
   return (
     <Section>
       <Head label="Design decisions" title="The choices that shaped it." />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {items.map((i) => (
           <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-[16px] md:gap-[24px] md:items-center' : `flex-col gap-[12px] sm:gap-[14px] ${i.wide ? 'md:col-span-2' : ''}`} ${FONT}`}>
             <div className={`flex flex-col gap-[12px] sm:gap-[14px] ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
               <Icon icon={i.icon} />
               <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
               <div className="flex flex-col gap-[4px]">
-                <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal] m-0">What I changed</p>
+                <p className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">What I changed</p>
                 <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.change}</p>
               </div>
               <div className="flex flex-col gap-[4px]">
-                <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal] m-0">Why</p>
+                <p className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">Why</p>
                 <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.why}</p>
               </div>
             </div>
@@ -509,7 +509,7 @@ function Stack() {
   return (
     <Section>
       <Head label="Tech stack" title="Plain, small and testable." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {groups.map((g) => (
           <div key={g.h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[14px] ${FONT} ${g.logos.length > 3 ? 'sm:col-span-2' : ''}`}>
             <p className="text-[#666] text-[14px] sm:text-[16px] leading-[normal] m-0">{g.h}</p>
@@ -579,8 +579,8 @@ function Prompts() {
       <div className="flex flex-col gap-[12px] w-full">
         {MORE.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[10px] ${FONT}`}>
-            <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal]">{h}</p>
-            <p className="text-[#666] text-[13px] sm:text-[14px] md:text-[15px] leading-[20px] sm:leading-[22px] md:leading-[24px]">“{t}”</p>
+            <p className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal]">{h}</p>
+            <p className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px] leading-[20px] sm:leading-[22px] md:leading-[24px]">“{t}”</p>
           </div>
         ))}
       </div>
@@ -600,7 +600,7 @@ function Next() {
   return (
     <Section>
       <Head label="Next steps" title="What I'd consider next." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {rows.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[6px] ${FONT}`}>
             <p className="text-[#666] text-[14px] sm:text-[16px] leading-[normal] m-0">{h}</p>
@@ -609,7 +609,7 @@ function Next() {
         ))}
         <div className={`${PANEL} p-[16px] sm:p-[20px] sm:col-span-2 flex flex-col gap-[12px] ${FONT}`}>
           <p className="text-[#666] text-[14px] sm:text-[16px] leading-[normal] m-0">What to build</p>
-          <ul className="m-0 pl-[20px] flex flex-col gap-[6px] list-disc marker:text-[#b0b0b0]">
+          <ul className="m-0 pl-[20px] flex flex-col gap-[6px] list-disc marker:text-[#8c8c8c]">
             {build.map((t) => (
               <li key={t} className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{t}</li>
             ))}
@@ -625,7 +625,7 @@ interface Props { isOpen: boolean; onClose: () => void; inline?: boolean }
 export function MahjongCoachPopup({ isOpen, inline = false }: Props) {
   if (!isOpen || !inline) return null;
   return (
-    <div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
+    <div className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
       <div className="flex flex-col gap-[24px] sm:gap-[32px] w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><Hero /></Reveal>

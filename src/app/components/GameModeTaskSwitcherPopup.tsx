@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
 import { Reveal } from './Reveal';
-import { ResultPanel, ResultHighlight } from './ResultPanel';
+import { ResultPanel, ResultHighlight, ResultIcon } from './ResultPanel';
 import { useState, useRef, useEffect } from 'react';
 import Maximize from "../../imports/Maximize2";
 import Minimize from "../../imports/Minimize";
@@ -114,7 +114,7 @@ function Summary() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] sm:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[56px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
       {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} h={i.h} lead={(i as any).lead} t={i.t} />
+          <ResultHighlight key={i.h} icon={<ResultIcon />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
         <div key={i.h} className="flex flex-col gap-[8px]">
           <p className={LABEL}>{i.h}</p>
@@ -150,7 +150,7 @@ function MyRole() {
   return (
     <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
       <Head label="My role" title="I owned the audit and the design direction. The Windows team built and shipped it." />
-      <div className="bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[24px] sm:p-[36px] md:p-[49px] flex flex-col sm:flex-row gap-[24px] sm:gap-[38px]">
+      <div className="bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px] flex flex-col sm:flex-row gap-[24px] sm:gap-[38px]">
         <List title="What I did" items={mine} />
         <List title="What the Windows team did" items={theirs} />
       </div>
@@ -212,8 +212,8 @@ function GapCard({ gap, index }: { gap: typeof GAPS[number]; index: number }) {
       <div className="flex items-center gap-[12px] sm:gap-[14px]">
         <div className="size-[34px] sm:size-[44px] shrink-0 rounded-[10px] bg-white/10 border border-white/15 p-[8px] sm:p-[10px] text-white">{gap.icon}</div>
         <div className="flex flex-col">
-          <p className="text-[10px] sm:text-[11px] text-white/55 uppercase tracking-[0.8px]">Gap {index + 1} of {GAPS.length}</p>
-          <p className="text-[15px] sm:text-[19px] md:text-[21px] leading-[1.2]">{gap.title}</p>
+          <p className="text-[11px] sm:text-[11px] text-white/55 tracking-[0.42px]">Gap {index + 1} of {GAPS.length}</p>
+          <p className="text-[14px] sm:text-[19px] md:text-[21px] leading-[1.2]">{gap.title}</p>
         </div>
       </div>
       <p className="text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] text-white/70">{gap.body}</p>
@@ -278,7 +278,7 @@ function Gaps() {
       <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
         <Head label="What I found" title="Three gaps that made it feel like a desktop on a small screen." />
         <DeviceShot device={ROG} src={switcherImg} alt="The existing Windows Task Switcher: open tasks on top, virtual desktops and taskbar below" width={1305} height={731} />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px]">
           {GAPS.map((g, i) => <GapCard key={g.title} gap={g} index={i} />)}
         </div>
       </div>
@@ -345,7 +345,7 @@ function UserVoice() {
         <p className="leading-[normal] text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[22px] md:text-[26px]">Players were noticing too.</p>
         <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen.</p>
         <blockquote className="border-l-2 border-[#e2e2e2] pl-[14px] sm:pl-[18px] mt-[4px] flex flex-col gap-[8px]">
-          <p className="leading-[20px] sm:leading-[24px] text-[#666] text-[14px] sm:text-[16px] md:text-[18px] font-light">"I don't need and have never needed virtual desktop on a gaming handheld."</p>
+          <p className="leading-[20px] sm:leading-[24px] text-[#666] text-[14px] sm:text-[16px] md:text-[18px]">"I don't need and have never needed virtual desktop on a gaming handheld."</p>
           <p className="text-[#8c8c8c] text-[11px] sm:text-[12px]">Reddit post, r/MSIClaw</p>
         </blockquote>
       </div>
@@ -383,7 +383,7 @@ function Iteration() {
   return (
     <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
       <Head label="Iteration" title="From first concept to something that fits Windows." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full font-['Work_Sans'] tracking-[0.42px]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full font-['Work_Sans'] tracking-[0.42px]">
         {steps.map((st) => (
           <div key={st.h} className="flex flex-col gap-[6px] border-t border-[#ebebeb] pt-[14px] sm:pt-[16px]">
             <p className="leading-[normal] text-[#666] text-[14px] sm:text-[16px]">{st.h}</p>
@@ -392,7 +392,7 @@ function Iteration() {
         ))}
       </div>
       <p className={`${LABEL} font-['Work_Sans'] tracking-[0.42px]`}>Learnings from auditing and iterating</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[20px] w-full font-['Work_Sans'] tracking-[0.42px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full font-['Work_Sans'] tracking-[0.42px]">
         {learn.map((l) => (
           <div key={l.h} className="flex flex-col gap-[6px] bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px]">
             <p className="leading-[normal] text-[#666] text-[14px] sm:text-[16px]">{l.h}</p>
@@ -419,7 +419,7 @@ function Solution() {
           href="https://www.youtube.com/watch?v=uvqOIDtKuGM"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-['Work_Sans'] text-[#767676] text-[10px] sm:text-[11px] md:text-[12px] not-italic tracking-[0.42px] hover:opacity-70 transition-opacity"
+          className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[11px] md:text-[12px] not-italic tracking-[0.42px] hover:opacity-70 transition-opacity"
         >
           YouTube review and clip ↗
         </a>
@@ -431,7 +431,7 @@ function Solution() {
 // Considerations section — styled like "A surprise constraint"
 function Considerations() {
   return (
-    <div className="bg-[#f9f8f8] min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[24px] sm:p-[36px] md:p-[49px]">
+    <div className="bg-[#f9f8f8] min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[16px] sm:p-[20px] md:p-[24px]">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">Considerations</p>
         <p className="leading-[normal] relative text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">
@@ -453,12 +453,12 @@ function PressLink({ outlet, title, snippet, url }: { outlet: string; title: str
     >
       <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-[#ebebeb] group-hover:opacity-70 transition-opacity">
         <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[13px] not-italic tracking-[0.42px] uppercase">{outlet}</p>
+          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[14px] not-italic tracking-[0.42px]">{outlet}</p>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#767676] shrink-0">
             <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <p className="font-['Work_Sans'] text-[#767676] text-[13px] sm:text-[15px] md:text-[17px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
+        <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] md:text-[18px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
         <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
       </div>
     </a>
@@ -509,9 +509,9 @@ function Impact() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-start relative shrink-0 w-full">
       <ResultPanel
+        plain
         label="The impact"
         title="Reception from online"
-        stats={[{ n: "800,000+", t: "players reached" }]}
         body={[`The redesigned Task Switcher shipped as a flagship feature of the Xbox Full Screen Experience, receiving widespread praise from reviewers. Outlets called it "a literal godsend" for handheld gaming, and the feature has since expanded beyond the ROG Xbox Ally to all Windows 11 PCs and handhelds, reaching 800,000+ players. The long-press task switcher interaction also influenced how Xbox controllers work on Windows 11 broadly, rolling out to all controller users system-wide.`]}
       />
       {/* Press links */}
@@ -595,7 +595,7 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
 
                 <Reveal><HeroImage /></Reveal>
 
-                <div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
                   <Reveal><OverviewGroup /></Reveal>
                   <Reveal><MyRole /></Reveal>
                   <Reveal><Problem /></Reveal>
@@ -660,7 +660,7 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
 
                 <HeroImage />
 
-                <div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
                   <OverviewGroup />
                   <MyRole />
                   <Problem />

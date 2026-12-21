@@ -84,7 +84,7 @@ function Shot({ id, label, ratio = '16 / 10', alt, round = R_STD }: { id: string
       className={`w-full ${round} border border-dashed border-[#d6d6d6] bg-[#f6f6f6] flex items-center justify-center text-center px-[16px]`}
       style={{ aspectRatio: ratio }}
     >
-      <p className="font-['Work_Sans'] text-[#a0a0a0] text-[12px] sm:text-[14px] tracking-[0.3px]">Add image: {label}</p>
+      <p className="font-['Work_Sans'] text-[#a0a0a0] text-[12px] sm:text-[14px] tracking-[0.42px]">Add image: {label}</p>
     </div>
   );
 }
@@ -108,7 +108,7 @@ function Hero() {
         />
       </div>
     </div>
-    <p className="text-center font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[13px] tracking-[0.3px]">The redesigned filter panel, in the new PC app</p>
+    <p className="text-center font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned filter panel, in the new PC app</p>
     </div>
   );
 }
@@ -174,13 +174,13 @@ function BeforeGroup({ title, cols, items, ratio = '1600 / 1010', className = ''
   return (
     <div className={`flex flex-col gap-[12px] w-full ${className}`}>
       <p className={LABEL}>{title}, before</p>
-      <div className={`grid grid-cols-1 ${cols} gap-[16px] sm:gap-[14px] w-full`}>
+      <div className={`grid grid-cols-1 ${cols} gap-[12px] sm:gap-[16px] md:gap-[24px] w-full`}>
         {items.map(([id, l, note]) => (
           <div key={id} className="flex flex-col gap-[10px]">
             <Shot id={id} label={`${title} ${l}, before`} ratio={ratio} round={R_SMALL} alt={`${l} filtering on ${title}`} />
             <div className="flex flex-col gap-[2px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[13px] sm:text-[14px] tracking-[0.3px]">{l}</p>
-              <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[13px] leading-[1.4] tracking-[0.3px]">{note}</p>
+              <p className="font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] tracking-[0.42px]">{l}</p>
+              <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[12px] leading-[1.4] tracking-[0.42px]">{note}</p>
             </div>
           </div>
         ))}
@@ -209,7 +209,7 @@ function Problem() {
             ["beforeStore", "Store", "The filter button sits in a different place."],
           ]}
         />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[24px] sm:gap-[14px] w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
           <BeforeGroup
             title="Console"
             cols="sm:grid-cols-2"
@@ -259,16 +259,16 @@ function Approach() {
           <div key={st.n} className="relative grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-[14px] md:gap-[28px] md:items-center">
             <span aria-hidden className="hidden sm:flex absolute -left-[52px] top-0 md:top-1/2 md:-translate-y-1/2 size-[28px] items-center justify-center rounded-full bg-white border border-[#dcdcdc] text-[#767676] font-['Work_Sans'] text-[12px]">{st.n}</span>
             <div className="flex flex-col gap-[8px] sm:gap-[10px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[18px] md:text-[20px] tracking-[0.3px]">{st.h}</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{st.t}</p>
+              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[18px] md:text-[20px] tracking-[0.42px]">{st.h}</p>
+              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{st.t}</p>
               {st.points && (
                 <div className="flex flex-col gap-[8px] pt-[6px]">
-                  <p className="font-['Work_Sans'] text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.8px]">The important changes we made</p>
+                  <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px]">The important changes we made</p>
                   <ul className="flex flex-col gap-[8px]">
                     {st.points.map((pt) => (
                       <li key={pt.t} className="flex items-center gap-[10px]">
                         <Icon icon={pt.icon} tone="white" />
-                        <span className="font-['Work_Sans'] text-[#666] text-[13px] sm:text-[14px] tracking-[0.3px]">{pt.t}</span>
+                        <span className="font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] tracking-[0.42px]">{pt.t}</span>
                       </li>
                     ))}
                   </ul>
@@ -350,7 +350,7 @@ function AcrossPages() {
           <div key={p.name} className="flex flex-col gap-[12px] sm:gap-[16px]">
             <div className="flex flex-col gap-[4px] max-w-[640px]">
               <p className={LABEL}>{p.name}, new PC app</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{p.t}</p>
+              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
             </div>
             <LazyVideo src={p.src} poster={p.poster} label={`${p.name} filters, with each clicked control highlighted`} ratio={p.ratio} />
           </div>
@@ -368,13 +368,13 @@ function Decisions() {
   return (
     <Section>
       <Head label="Decisions" title="Showing the right filters in the right place." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {items.map((c) => (
           <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[16px]`}>
             <Icon icon={c.icon} tone="white" />
             <div className="flex flex-col gap-[6px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[17px] md:text-[18px] tracking-[0.3px]">{c.h}</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{c.t}</p>
+              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
+              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{c.t}</p>
             </div>
           </div>
         ))}
@@ -395,8 +395,8 @@ function Learnings() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px]">
         {items.map((p) => (
           <div key={p.h} className="flex flex-col gap-[6px]">
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.3px]">{p.h}</p>
-            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{p.t}</p>
+            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
+            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
           </div>
         ))}
       </div>
@@ -412,17 +412,17 @@ function NorthStar() {
   return (
     <Section>
       <Head label="The north star" title="A clear direction, and what could ship first." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {cols.map((c) => (
           <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[8px]`}>
-            <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[17px] md:text-[18px] tracking-[0.3px]">{c.h}</p>
-            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{c.t}</p>
+            <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
+            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{c.t}</p>
           </div>
         ))}
       </div>
       <div className="flex flex-col gap-[8px] w-full">
         <Shot id="shippedHeader" ratio="1600 / 1017" label="redesigned header, existing app" alt="The redesigned Library header with quick filters in the existing PC app" />
-        <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[13px] tracking-[0.3px]">The redesigned header and quick filters that shipped in the existing PC app</p>
+        <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned header and quick filters that shipped in the existing PC app</p>
       </div>
       <p className={`${BODY} w-full`}>
         Keeping the north star clear meant the header and quick filters were a real step toward it, not a one-off.
@@ -477,15 +477,15 @@ function Devices() {
       <p className={`${BODY} w-full`}>
         The same patterns adapt to the screen size and how someone navigates. These screens show the new Xbox experience.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {items.map((d) => (
           <div key={d.who} className={`${PANEL} ${d.span ?? ''} p-[18px] sm:p-[22px] md:p-[26px] flex flex-col gap-[16px] sm:gap-[28px] justify-between`}>
             <div className="flex items-center gap-[10px]">
               <Icon icon={d.icon} tone="white" />
-              <span className="font-['Work_Sans'] text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.8px]">{d.who}</span>
+              <span className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px]">{d.who}</span>
             </div>
             <div className="flex-1 flex items-center justify-center w-full">{d.media}</div>
-            <p className="font-['Work_Sans'] text-[#666] text-[15px] sm:text-[16px] leading-[1.35] tracking-[0.3px]">{d.text}</p>
+            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] leading-[1.35] tracking-[0.42px]">{d.text}</p>
           </div>
         ))}
       </div>
@@ -508,8 +508,8 @@ function Collaboration() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px]">
         {parts.map((p) => (
           <div key={p.h} className="flex flex-col gap-[6px]">
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.3px]">{p.h}</p>
-            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.3px]">{p.t}</p>
+            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
+            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
           </div>
         ))}
       </div>
@@ -520,6 +520,7 @@ function Collaboration() {
 function Impact() {
   return (
     <ResultPanel
+      icon={<Icon icon={BadgeCheck} />}
       label="The result"
       title="A consistent way to find and organize games, shipped to millions of players."
       points={[
@@ -538,12 +539,12 @@ function PressLink({ outlet, title, snippet, url }: { outlet: string; title: str
     <a href={url} target="_blank" rel="noopener noreferrer" className="group block w-full">
       <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-[#ebebeb] group-hover:opacity-70 transition-opacity">
         <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[13px] not-italic tracking-[0.42px] uppercase">{outlet}</p>
+          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[14px] not-italic tracking-[0.42px]">{outlet}</p>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#767676] shrink-0">
             <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <p className="font-['Work_Sans'] text-[#767676] text-[13px] sm:text-[15px] md:text-[17px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
+        <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] md:text-[18px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
         <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
       </div>
     </a>
@@ -607,7 +608,7 @@ interface FiltersPopupProps {
 export function FiltersPopup({ isOpen }: FiltersPopupProps) {
   if (!isOpen) return null;
   return (
-    <motion.div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-stretch w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]">
+    <motion.div className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-stretch w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]">
       <div className="flex flex-col gap-[20px] sm:gap-[28px] md:gap-[36px] w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><Hero /></Reveal>
