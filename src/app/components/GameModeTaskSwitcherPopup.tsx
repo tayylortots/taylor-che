@@ -369,23 +369,32 @@ function Benchmark() {
 
 // Iteration + learnings
 function Iteration() {
+  const steps = [
+    { h: "Explored", t: "Concepts for moving through open apps with a controller, so switching felt like part of the game." },
+    { h: "Balanced", t: "Worked with the Windows team to blend a gaming feel with Windows desktop UX." },
+    { h: "Handed off", t: "A full design spec with the reasoning behind each component, so they could build it." },
+  ];
   const learn = [
-    { h: "Teach new actions through familiar buttons", t: "Use button guides and contextual cues to show players what they can do." },
-    { h: "Clarify task switching", t: "Make it clear what task switching does and how it differs from desktop concepts." },
-    { h: "Bring games into focus", t: "Give app thumbnails more of the screen for a more immersive, handheld-first experience." },
-    { h: "Make navigation controller-first", t: "Support controller navigation throughout, with a clear focus state for the active selection." },
+    { h: "Teach new actions through familiar buttons", t: "Button guides and contextual cues show players what they can do." },
+    { h: "Clarify task switching", t: "Make clear what it does and how it differs from desktop concepts." },
+    { h: "Bring games into focus", t: "Larger app thumbnails for a more immersive, handheld-first feel." },
+    { h: "Make navigation controller-first", t: "Controller navigation throughout, with a clear focus state." },
   ];
   return (
     <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
       <Head label="Iteration" title="From first concept to something that fits Windows." />
-      <div className="flex flex-col gap-[16px] sm:gap-[20px] w-full">
-        <p className={`${BODY} w-full`}>I explored concepts for how players move through their open apps with a controller, aiming for something that felt exciting and made switching part of the game.</p>
-        <p className={`${BODY} w-full`}>From there I worked with the Windows team to balance a gaming feel with Windows desktop UX. I handed them a full design spec, with the reasons behind where each component sits and why, so they could build it.</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full font-['Work_Sans'] tracking-[0.42px]">
+        {steps.map((st) => (
+          <div key={st.h} className="flex flex-col gap-[6px] border-t border-[#ebebeb] pt-[14px] sm:pt-[16px]">
+            <p className="leading-[normal] text-[#666] text-[14px] sm:text-[16px]">{st.h}</p>
+            <p className={BODY}>{st.t}</p>
+          </div>
+        ))}
       </div>
       <p className={`${LABEL} font-['Work_Sans'] tracking-[0.42px]`}>Learnings from auditing and iterating</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[24px] sm:gap-x-[38px] sm:gap-y-[32px] w-full font-['Work_Sans'] tracking-[0.42px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[20px] w-full font-['Work_Sans'] tracking-[0.42px]">
         {learn.map((l) => (
-          <div key={l.h} className="flex flex-col gap-[6px]">
+          <div key={l.h} className="flex flex-col gap-[6px] bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px]">
             <p className="leading-[normal] text-[#666] text-[14px] sm:text-[16px]">{l.h}</p>
             <p className={BODY}>{l.t}</p>
           </div>

@@ -397,7 +397,7 @@ function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt
         <img loading="lazy" decoding="async" alt={alt} className="w-full h-auto max-h-[520px] object-contain pointer-events-none" src={src} />
       </div>
       <div className="flex flex-col gap-[2px]">
-        <p className="font-['Work_Sans'] font-bold not-italic text-[#666] text-[11px] sm:text-[12px] md:text-[14px] tracking-[0.42px]">{label}</p>
+        <p className="font-['Work_Sans'] not-italic text-[#666] text-[11px] sm:text-[12px] md:text-[14px] tracking-[0.42px]">{label}</p>
         <p className={captionText}>{caption}</p>
       </div>
     </div>
@@ -406,20 +406,28 @@ function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt
 
 function FrameDesignSystem() {
   return (
-    <div className="content-stretch flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
+    <div className="content-stretch flex flex-col gap-[40px] sm:gap-[56px] md:gap-[72px] items-start relative shrink-0 w-full">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">Design system</p>
         <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Aligning Primo with the new UCLA Library design system</p>
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-6 gap-[16px] sm:gap-[20px] md:gap-[24px] w-full">
+      <div className="flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] w-full">
+        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">Components</p>
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-x-[16px] sm:gap-x-[20px] md:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[48px] w-full">
         <DsTile className="md:col-span-3" src={imgDsButtons} alt="Primary button styles on desktop and mobile, default and hover, with and without an arrow" label="Buttons" caption="Primary buttons for desktop and mobile, default and hover." />
         <DsTile className="md:col-span-3" src={imgDsControls} alt="Toggle, checkbox, label and navigation bar button styles" label="Controls" caption="Toggle, checkbox, label, and nav bar button states." />
         <DsTile className="md:col-span-4" src={imgDsLinks} alt="Primary link styles for how to get it, journal contents, available online and check availability" label="Links" caption="Link styles for access and availability actions, with underlined hover states." />
         <DsTile className="md:col-span-2" src={imgDsDropdown} alt="Sort by drop-down in closed and open states" label="Drop-down" caption="Sort drop-down, closed and open." />
-        <DsTile className="md:col-span-3" src={imgDsAccess} alt="Access Online and Request pop-up using the redesigned components" label="In context: Access Online" caption="The access and request pop-up, rebuilt with the new buttons and links." />
-        <DsTile className="md:col-span-3" src={imgDsCriteria} alt="Advanced Search modal using the redesigned form components" label="In context: Advanced Search" caption="The Advanced Search form with the updated tabs, radio options, filter rows, and drop-downs." />
-        <DsTile className="md:col-span-6" src={imgDsResults} alt="Search results page using the redesigned components" label="In context: Search results" caption="The results page with the redesigned facets, result cards, and action buttons." />
+        </div>
+      </div>
+      <div className="flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] w-full">
+        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">In context</p>
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-x-[16px] sm:gap-x-[20px] md:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[48px] w-full">
+        <DsTile className="md:col-span-3" src={imgDsAccess} alt="Access Online and Request pop-up using the redesigned components" label="Access Online" caption="The access and request pop-up, rebuilt with the new buttons and links." />
+        <DsTile className="md:col-span-3" src={imgDsCriteria} alt="Advanced Search modal using the redesigned form components" label="Advanced Search" caption="The Advanced Search form with the updated tabs, radio options, filter rows, and drop-downs." />
+        <DsTile className="md:col-span-6" src={imgDsResults} alt="Search results page using the redesigned components" label="Search results" caption="The results page with the redesigned facets, result cards, and action buttons." />
+        </div>
       </div>
     </div>
   );
