@@ -464,33 +464,21 @@ function PressLink({ outlet, title, snippet, url }: { outlet: string; title: str
 function Reception() {
   const pressLinks = [
     {
-      outlet: "Games.gg",
-      title: "Xbox PC App redesign brings up to 60% faster launches to Insiders",
-      snippet: "Noted the refreshed game cards, Home, Settings and animations across the redesigned app.",
-      url: "https://games.gg/news/xbox-pc-app-insider-redesign/",
-    },
-    {
       outlet: "NoobFeed",
       title: "XBOX App Redesign Makes XBOX Mode 60% Faster",
-      snippet: "Covered the redesigned app on Windows handhelds, including how players reach system settings.",
+      snippet: "Listed Settings among the app's improvements and walked through the reordered menu: Account, Device & Connections, System, Apps and Accessibility.",
       url: "https://www.noobfeed.com/articles/xbox-app-redesign-xbox-mode-faster",
-    },
-    {
-      outlet: "The Verge",
-      title: "Xbox overhauls its PC, web, and cloud apps",
-      snippet: "Reported on the redesign across the Xbox PC app, web and cloud gaming.",
-      url: "https://www.theverge.com/news/1027353/microsoft-new-xbox-pc-app-redesign",
     },
     {
       outlet: "Geeky Gadgets",
       title: "Xbox PC App Insider Preview Tested on the ROG Ally X",
-      snippet: "Tested the updated Xbox PC app on the ROG Xbox Ally X.",
+      snippet: "Gave the new Settings its own section, saying the menu was reorganized \"for better usability\" and that it simplifies configuring cloud gaming, remote play and system options.",
       url: "https://www.geeky-gadgets.com/xbox-app/",
     },
     {
       outlet: "YouTube · Windows Central Gaming",
       title: "TESTED: New Xbox Ally interface for 2026",
-      snippet: "Hands-on video of an early build of the new Xbox Ally interface.",
+      snippet: "Hands-on demo of an early build of the new Xbox Ally interface, including its Settings menu.",
       url: "https://www.youtube.com/watch?v=YOizdnFwTcI",
     },
   ];
@@ -499,7 +487,7 @@ function Reception() {
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
         <p className={LABEL}>The reception</p>
         <p className={BIG}>Coverage of the redesigned Xbox app</p>
-        <p className={`${BODY} min-w-full w-[min-content] whitespace-pre-wrap`}>The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign across PC, handheld, web and cloud, and the refreshed Settings is part of what they showed.</p>
+        <p className={`${BODY} min-w-full w-[min-content] whitespace-pre-wrap`}>The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign, and the reorganized Settings was described as an improvement in their write-ups.</p>
       </div>
       <div className="w-full border-t border-[#ebebeb]">
         {pressLinks.map((link, i) => (
