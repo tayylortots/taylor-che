@@ -559,7 +559,7 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
                 <Reveal><Frame2 /></Reveal>
                 
                 {/* All content sections */}
-                <div className="content-stretch flex flex-col gap-[48px] sm:gap-[70px] md:gap-[100px] items-start relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
                   <Reveal><Frame6 /></Reveal>
                   <Reveal><Frame25 /></Reveal>
                   <Reveal><Frame44 /></Reveal>
@@ -639,7 +639,7 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
                 <Frame2 />
                 
                 {/* All content sections */}
-                <div className="content-stretch flex flex-col gap-[48px] sm:gap-[70px] md:gap-[100px] items-start relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
                   <Frame6 />
                   <Frame25 />
                   <Frame44 />
