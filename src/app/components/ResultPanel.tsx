@@ -69,14 +69,14 @@ export function ResultPanel({
           <p key={b} className="leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">{b}</p>
         ))}
         {points.length > 0 && (
-          <div className="flex flex-col border-t border-[#e6e4e4]">
+          <ul className="flex flex-col gap-[8px] sm:gap-[10px] pl-[18px] sm:pl-[20px] list-disc marker:text-[#8c8c8c]">
             {points.map((p) => (
-              <p key={p} className="py-[12px] sm:py-[14px] border-b border-[#e6e4e4] leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">{p}</p>
+              <li key={p} className="leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">{p}</li>
             ))}
-          </div>
+          </ul>
         )}
         {reviews && (
-          <div className="flex flex-col gap-[6px] pt-[4px]">
+          <div className="flex flex-col gap-[6px] border-t border-[#e6e4e4] pt-[12px] sm:pt-[16px]">
             <p className="text-[#666] text-[11px] sm:text-[12px] md:text-[14px]">What reviewers said</p>
             <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">{reviews}</p>
           </div>
