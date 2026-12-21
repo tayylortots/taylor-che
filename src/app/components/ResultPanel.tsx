@@ -6,7 +6,7 @@ type Stat = { n: string; t: string };
 // Highlighted "The result" card used in the three-up summary at the top of a case study.
 export function ResultHighlight({ icon, h, lead, t }: { icon?: ReactNode; h: string; lead: string; t: string }) {
   return (
-    <div className="sm:col-span-2 flex flex-row gap-[14px] sm:gap-[18px] items-start bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px] font-['Work_Sans'] tracking-[0.42px]">
+    <div className="sm:col-span-2 mt-[48px] sm:mt-[80px] md:mt-[114px] flex flex-row gap-[14px] sm:gap-[18px] items-start bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px] font-['Work_Sans'] tracking-[0.42px]">
       {icon}
       <div className="flex flex-col gap-[6px]">
         <p className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">{h}</p>
