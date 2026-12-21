@@ -397,7 +397,7 @@ function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt
         <img loading="lazy" decoding="async" alt={alt} className="w-full h-auto max-h-[520px] object-contain pointer-events-none" src={src} />
       </div>
       <div className="flex flex-col gap-[2px]">
-        <p className="font-['Work_Sans'] not-italic text-[#666] text-[11px] sm:text-[12px] md:text-[14px] tracking-[0.42px] uppercase">{label}</p>
+        <p className="font-['Work_Sans'] font-bold not-italic text-[#666] text-[11px] sm:text-[12px] md:text-[14px] tracking-[0.42px]">{label}</p>
         <p className={captionText}>{caption}</p>
       </div>
     </div>
@@ -559,8 +559,8 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
                   <Reveal><Frame19 /></Reveal>
                   <Reveal><Frame27 /></Reveal>
                   <Reveal><Frame28 /></Reveal>
-                  <Reveal><Frame39 /></Reveal>
                   <Reveal><FrameDesignSystem /></Reveal>
+                  <Reveal><Frame39 /></Reveal>
                 </div>
       </motion.div>
     );
@@ -639,8 +639,8 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
                   <Frame19 />
                   <Frame27 />
                   <Frame28 />
-                  <Frame39 />
                   <FrameDesignSystem />
+                  <Frame39 />
                 </div>
                 
                 {/* Expand/Minimize button */}
