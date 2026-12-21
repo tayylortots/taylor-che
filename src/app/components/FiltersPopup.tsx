@@ -535,6 +535,71 @@ function Impact() {
   );
 }
 
+// Press link row (same layout as the Task Switcher case study)
+function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="group block w-full">
+      <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-[#ebebeb] group-hover:opacity-70 transition-opacity">
+        <div className="flex items-center justify-between w-full">
+          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[13px] not-italic tracking-[0.42px] uppercase">{outlet}</p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#767676] shrink-0">
+            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+        <p className="font-['Work_Sans'] text-[#767676] text-[13px] sm:text-[15px] md:text-[17px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
+        <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
+      </div>
+    </a>
+  );
+}
+
+// Reception
+function Reception() {
+  const pressLinks = [
+    {
+      outlet: "GameTechPlanet",
+      title: "Xbox PC App Insider Preview on the Xbox Ally X: First Impressions",
+      snippet: "Said filtering installed games with a controller is much easier than in the old app, where the reviewer often ended up using the touchscreen, and that switching sort options feels quicker, with artwork repopulating \"super snappy.\"",
+      url: "https://gametechplanet.com/articles/xbox-pc-app-insider-preview-xbox-ally-x-first-impressions",
+    },
+    {
+      outlet: "YouTube · GameTechPlanet",
+      title: "ROG Xbox Ally X Gets the New Xbox PC App! Insider Preview Hands-On",
+      snippet: "Video version of the hands-on review.",
+      url: "https://www.youtube.com/watch?v=rcQktaU7i8s",
+    },
+    {
+      outlet: "Geeky Gadgets",
+      title: "Updated Xbox PC App Brings Console Layout to ROG Xbox Ally X",
+      snippet: "Said the filters for sorting games by last played, install size or alphabetical order are faster and more responsive, and that the updated filters make finding and organizing games faster.",
+      url: "https://www.geeky-gadgets.com/xbox-app/",
+    },
+    {
+      outlet: "GG.deals",
+      title: "The newly refreshed Xbox PC app finally lets you filter by games you actually own",
+      snippet: "Called finding and sorting games one of the app's more irritating elements \"since, well, forever,\" and said the update \"should start to address that issue\" with updated filters, more intuitive navigation and more ways to organize the library.",
+      url: "https://gg.deals/gaming-news/the-newly-refreshed-xbox-pc-app-finally-lets-you-filter-by-games-you-actually-own/",
+    },
+    {
+      outlet: "YouTube · Tech Based",
+      title: "Video demo of the updated filters and library organization",
+      snippet: "Demonstrated the update, calling out simpler navigation and updated filters that make it easier to browse your collection (around 3:47).",
+      url: "https://www.youtube.com/watch?v=hmGWskLeojA&t=227s",
+    },
+  ];
+  return (
+    <Section>
+      <Head label="The reception" title="Coverage of the redesigned filters and sorting" />
+      <p className={`${BODY} w-full`}>The new filters and sorting are part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Reviewers pointed to the library filters and sorting as easier to use with a controller and more intuitive to navigate.</p>
+      <div className="w-full border-t border-[#ebebeb]">
+        {pressLinks.map((link, i) => (
+          <PressLink key={i} {...link} />
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 interface FiltersPopupProps {
   isOpen: boolean;
   onClose: () => void;
@@ -559,6 +624,7 @@ export function FiltersPopup({ isOpen }: FiltersPopupProps) {
       <Reveal><Devices /></Reveal>
       <Reveal><Collaboration /></Reveal>
       <Reveal><Impact /></Reveal>
+      <Reveal><Reception /></Reveal>
       <Reveal><Learnings /></Reveal>
     </motion.div>
   );
