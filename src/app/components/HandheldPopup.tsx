@@ -1,5 +1,6 @@
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Reveal } from './Reveal';
+import { ResultPanel, ResultHighlight } from './ResultPanel';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import svgPaths from "../../imports/svg-8dvhuk7ghz";
 import imgHandheldCompatibilityGif from "figma:asset/a0bd4d9bfd5b68d04c56e87ed54843c28e9d1ecf.gif";
@@ -79,10 +80,10 @@ function ExternalLink() {
 
 // ---- Case study content ----
 function OverviewGroup() {
-  const items: { icon: LucideIcon; h: string; t: string }[] = [
+  const items: { icon: LucideIcon; h: string; t: string; lead?: string }[] = [
     { icon: Gauge, h: "The problem", t: "Players had to guess whether a game would work on handheld." },
     { icon: Compass, h: "What I did", t: "Designed the ratings, icons, modal and details panel in the Xbox app." },
-    { icon: BadgeCheck, h: "The result", t: "Reaches 800,000+ players across 1,000+ games." },
+    { icon: BadgeCheck, h: "The result", lead: "800,000+ players, 1,000+ games", t: "Players can tell whether a game will work on handheld before they play it." },
   ];
   return (
     <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
@@ -106,8 +107,10 @@ function OverviewGroup() {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
-        {items.map((i) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+        {items.map((i) => i.h === "The result" ? (
+          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
+        ) : (
           <div key={i.h} className="flex sm:flex-col gap-[12px] sm:gap-[14px] items-start">
             <Icon icon={i.icon} />
             <div className="flex flex-col gap-[4px]">
@@ -269,25 +272,15 @@ function Collaboration() {
 }
 
 function Impact() {
-  const stats: { icon: LucideIcon; n: string; t: string }[] = [
-    { icon: Library, n: "1,000+", t: "games covered" },
-    { icon: Users, n: "800,000+", t: "players reached" },
-  ];
   return (
-    <Section>
-      <Head label="The result" title="Compatibility information players can trust." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px] sm:gap-[14px] w-full">
-        {stats.map((s) => (
-          <div key={s.n} className={`${PANEL} p-[18px] sm:p-[22px] md:p-[26px] flex items-center gap-[16px]`}>
-            <Icon icon={s.icon} tone="white" />
-            <div className="font-['Work_Sans'] tracking-[0.3px]">
-              <p className="text-[#666] text-[22px] sm:text-[26px] md:text-[30px] leading-[1.1]">{s.n}</p>
-              <p className="text-[#767676] text-[13px] sm:text-[14px] mt-[4px]">{s.t}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </Section>
+    <ResultPanel
+      label="The result"
+      title="Compatibility information players can trust."
+      stats={[
+        { n: "1,000+", t: "games covered" },
+        { n: "800,000+", t: "players reached" },
+      ]}
+    />
   );
 }
 

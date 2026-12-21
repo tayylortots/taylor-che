@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
+import { ResultPanel, ResultHighlight } from './ResultPanel';
 import { Shuffle, Compass, Rocket, Map as MapIcon, Scale, Users, Repeat, User, Bluetooth, Gamepad2, Monitor, Settings2, LayoutGrid, Accessibility, Tv, Smartphone, Globe, MousePointer2, Keyboard, Hand, Layers, Expand, Brain, Network } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import laptopImg from "../../assets/settings_laptop.webp";
@@ -97,14 +98,16 @@ function Overview() {
 }
 
 function Summary() {
-  const items: { icon: LucideIcon; h: string; t: string }[] = [
+  const items: { icon: LucideIcon; h: string; t: string; lead?: string }[] = [
     { icon: Shuffle, h: "The problem", t: "Settings was organized differently on every device." },
     { icon: Compass, h: "What I did", t: "Designed one structure that scales across devices and inputs." },
-    { icon: Rocket, h: "The result", t: "Shipped on PC, web and Smart TV, built for millions of players." },
+    { icon: Rocket, h: "The result", lead: "Shipped to millions of players", t: "On PC, web and Smart TV, with one structure that scales across devices. NoobFeed and Geeky Gadgets called the reorganized Settings an improvement." },
   ];
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
-      {items.map((i) => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+      {items.map((i) => i.h === "The result" ? (
+          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
+        ) : (
         <div key={i.h} className="flex sm:flex-col gap-[12px] sm:gap-[14px] items-start">
           <Icon icon={i.icon} />
           <div className="flex flex-col gap-[4px]">
@@ -408,14 +411,15 @@ function Workflow() {
 // Impact
 function Impact() {
   return (
-    <div className={`${PANEL} overflow-clip relative shrink-0 w-full p-[24px] sm:p-[36px] md:p-[49px]`}>
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
-        <p className={`${LABEL} w-full`}>The impact</p>
-        <p className="leading-[normal] relative text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">A settings model built to scale for millions of players.</p>
-        <p className={`${BODY} w-full`}>Settings moved from endpoint-specific solutions to a shared IA that stays consistent across current and future Xbox experiences. It shipped on PC, web and Smart TV to glowing feedback from peers.</p>
-        <p className={`${BODY} w-full`}>Next time, I'd add Search and Recommended pages so settings surface in context. Limited engineering time and shifting deadlines kept them out of this release.</p>
-      </div>
-    </div>
+    <ResultPanel
+      label="The impact"
+      title="A settings model shipped to millions of players."
+      body={[
+        "Settings moved from endpoint-specific solutions to a shared IA that stays consistent across current and future Xbox experiences. It shipped on PC, web and Smart TV to glowing feedback from peers.",
+        "Next time, I'd add Search and Recommended pages so settings surface in context. Limited engineering time and shifting deadlines kept them out of this release.",
+      ]}
+      reviews={'NoobFeed listed the new Settings among the app\'s improvements, and Geeky Gadgets said the reorganized menu is "for better usability."'}
+    />
   );
 }
 
@@ -471,7 +475,7 @@ function Reception() {
     },
     {
       outlet: "Geeky Gadgets",
-      title: "Xbox PC App Insider Preview Tested on the ROG Ally X",
+      title: "Updated Xbox PC App Brings Console Layout to ROG Xbox Ally X",
       snippet: "Gave the new Settings its own section, saying the menu was reorganized \"for better usability\" and that it simplifies configuring cloud gaming, remote play and system options.",
       url: "https://www.geeky-gadgets.com/xbox-app/",
     },

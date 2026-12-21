@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
+import { ResultPanel, ResultHighlight } from './ResultPanel';
 import { Layers, SlidersHorizontal, LayoutGrid, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass, Gauge } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import heroVideo from '../../assets/filters_hero.mp4';
@@ -129,10 +130,10 @@ function Frame() {
 }
 
 function Overview() {
-  const items: { icon: LucideIcon; h: string; t: string }[] = [
+  const items: { icon: LucideIcon; h: string; t: string; lead?: string }[] = [
     { icon: Layers, h: "The problem", t: "Filtering and sorting worked differently from page to page." },
     { icon: Compass, h: "What I did", t: "Led the initial UX exploration for one filtering experience that adapts to each page and device." },
-    { icon: BadgeCheck, h: "The result", t: "Shipped a redesigned header and quick filters. The north star now guides the new PC app." },
+    { icon: BadgeCheck, h: "The result", lead: "Shipped to millions of players", t: "A redesigned header and quick filters, and a north star that now guides the new PC app. Reviewers of the new app call its filters easier to use with a controller." },
   ];
   return (
     <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
@@ -152,8 +153,10 @@ function Overview() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
-        {items.map((i) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+        {items.map((i) => i.h === "The result" ? (
+          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
+        ) : (
           <div key={i.h} className="flex items-start sm:flex-col gap-[14px] sm:gap-[12px]">
             <Icon icon={i.icon} />
             <div className="flex flex-col gap-[4px]">
@@ -515,23 +518,17 @@ function Collaboration() {
 }
 
 function Impact() {
-  const items: { icon: LucideIcon; t: string }[] = [
-    { icon: LayoutGrid, t: "Shipped a redesigned header and quick filters in the existing Xbox PC app, giving players fast access to the filters they use most." },
-    { icon: Gauge, t: "Set a north star for filtering and sorting that now guides the new Xbox PC app, extending the design beyond the original app." },
-    { icon: Layers, t: "Helped create a reusable filtering and sorting foundation for multiple Xbox browsing and discovery experiences." },
-  ];
   return (
-    <Section>
-      <Head label="The result" title="A consistent way to find and organize games." />
-      <div className="grid grid-cols-1 gap-[10px] sm:gap-[14px] w-full">
-        {items.map((i) => (
-          <div key={i.t} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex items-center gap-[14px] sm:gap-[18px]`}>
-            <Icon icon={i.icon} tone="white" />
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[15px] md:text-[16px] leading-[1.4] tracking-[0.3px]">{i.t}</p>
-          </div>
-        ))}
-      </div>
-    </Section>
+    <ResultPanel
+      label="The result"
+      title="A consistent way to find and organize games, shipped to millions of players."
+      points={[
+        "Shipped a redesigned header and quick filters in the existing Xbox PC app, giving players fast access to the filters they use most.",
+        "Set a north star for filtering and sorting that now guides the new Xbox PC app, extending the design beyond the original app.",
+        "Helped create a reusable filtering and sorting foundation for multiple Xbox browsing and discovery experiences.",
+      ]}
+      reviews={'Reviewers of the new Xbox PC app, which follows this north star, called the library filters easier to use with a controller and more intuitive to navigate. GG.deals said the update "should start to address" a long-standing frustration with finding and sorting games.'}
+    />
   );
 }
 

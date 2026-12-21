@@ -1,5 +1,6 @@
 import { motion, AnimatePresence, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
 import { Reveal } from './Reveal';
+import { ResultPanel, ResultHighlight } from './ResultPanel';
 import { useState, useRef, useEffect } from 'react';
 import Maximize from "../../imports/Maximize2";
 import Minimize from "../../imports/Minimize";
@@ -108,11 +109,13 @@ function Summary() {
   const items = [
     { h: "The problem", t: "Windows' Task Switcher was built for a mouse. On handhelds, the D-pad and buttons did nothing in it." },
     { h: "What I did", t: "Audited it hands-on with a controller, benchmarked other devices, then designed and iterated a controller-first experience." },
-    { h: "The result", t: "It shipped in the Xbox Full Screen Experience. Reviewers called it \"a literal godsend.\"" },
+    { h: "The result", lead: "Called \"a literal godsend\" by reviewers", t: "Shipped in the Xbox Full Screen Experience and has reached 800,000+ players." },
   ];
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
-      {items.map((i) => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+      {items.map((i) => i.h === "The result" ? (
+          <ResultHighlight key={i.h} h={i.h} lead={(i as any).lead} t={i.t} />
+        ) : (
         <div key={i.h} className="flex flex-col gap-[8px]">
           <p className={LABEL}>{i.h}</p>
           <p className={BODY}>{i.t}</p>
@@ -496,11 +499,12 @@ function Impact() {
 
   return (
     <div className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-start relative shrink-0 w-full">
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The impact</p>
-        <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Reception from online</p>
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">The redesigned Task Switcher shipped as a flagship feature of the Xbox Full Screen Experience, receiving widespread praise from reviewers. Outlets called it "a literal godsend" for handheld gaming, and the feature has since expanded beyond the ROG Xbox Ally to all Windows 11 PCs and handhelds, reaching 800,000+ players. The long-press task switcher interaction also influenced how Xbox controllers work on Windows 11 broadly, rolling out to all controller users system-wide.</p>
-      </div>
+      <ResultPanel
+        label="The impact"
+        title="Reception from online"
+        stats={[{ n: "800,000+", t: "players reached" }]}
+        body={[`The redesigned Task Switcher shipped as a flagship feature of the Xbox Full Screen Experience, receiving widespread praise from reviewers. Outlets called it "a literal godsend" for handheld gaming, and the feature has since expanded beyond the ROG Xbox Ally to all Windows 11 PCs and handhelds, reaching 800,000+ players. The long-press task switcher interaction also influenced how Xbox controllers work on Windows 11 broadly, rolling out to all controller users system-wide.`]}
+      />
       {/* Press links */}
       <div className="w-full border-t border-[#ebebeb]">
         {pressLinks.map((link, i) => (

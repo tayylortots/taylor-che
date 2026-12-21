@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Reveal } from './Reveal';
+import { ResultPanel } from './ResultPanel';
 import { useState, useRef, useEffect } from 'react';
 import svgPaths from "../../imports/svg-o69cactyx9";
 import Maximize from "../../imports/Maximize2";
@@ -11,6 +12,13 @@ import imgChannel1 from "figma:asset/23b92187e10292f0894c530ae37fecb1a5618211.pn
 import imgLibraryItemCard1 from "figma:asset/d5fb6d486121a06744f140a34a20937230623866.png";
 import imgSearchResults211 from "figma:asset/e9d3487121a1c8cf5c91e0e955cead775d346bcb.png";
 import imgFinalImage1 from "figma:asset/3f5678935f4f24f1a8e441f23e32591fd57ee466.png";
+import imgDsButtons from "../../assets/ucla_ds_buttons.webp";
+import imgDsLinks from "../../assets/ucla_ds_links.webp";
+import imgDsDropdown from "../../assets/ucla_ds_dropdown.webp";
+import imgDsControls from "../../assets/ucla_ds_controls.webp";
+import imgDsCriteria from "../../assets/ucla_ds_criteria.webp";
+import imgDsAccess from "../../assets/ucla_ds_access.webp";
+import imgDsResults from "../../assets/ucla_ds_results.webp";
 
 function Frame5() {
   return (
@@ -362,11 +370,11 @@ function Frame28() {
 
 function Frame40() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
-      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The impact</p>
-      <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Highly positive reception from the UC Library board and from usability tests</p>
-      <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">The proposals were well received by the UC Library board and validated through 8 usability tests. UC Libraries are using our recommendations to work with Primo on back-end improvements. Success will be measured through repeated use, higher Advanced Search engagement, and increased user confidence in finding resources. A full redesign of the design system will be covered in another case study.</p>
-    </div>
+    <ResultPanel
+      label="The impact"
+      title="Highly positive reception from the UC Library board and from usability tests"
+      body={["The proposals were well received by the UC Library board and validated through 8 usability tests. UC Libraries are using our recommendations to work with Primo on back-end improvements. Success will be measured through repeated use, higher Advanced Search engagement, and increased user confidence in finding resources."]}
+    />
   );
 }
 
@@ -376,6 +384,42 @@ function Frame39() {
       <Frame40 />
       <div className="h-auto max-h-[250px] sm:max-h-[320px] md:max-h-[376px] relative shrink-0 w-full max-w-[450px] sm:max-w-[550px] md:max-w-[656px]" data-name="final image 1">
         <img loading="lazy" decoding="async" alt="Final design solution" className="w-full h-auto max-w-none object-cover pointer-events-none" src={imgFinalImage1} />
+      </div>
+    </div>
+  );
+}
+
+function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt: string; caption: string; label: string; className?: string }) {
+  const captionText = "font-['Work_Sans'] leading-[14px] sm:leading-[16px] md:leading-[18px] not-italic text-[#767676] text-[10px] sm:text-[12px] md:text-[14px] tracking-[0.42px]";
+  return (
+    <div className={`flex flex-col gap-[10px] sm:gap-[12px] min-w-0 ${className}`}>
+      <div className="bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[12px] sm:p-[20px] md:p-[24px] flex items-center justify-center flex-1">
+        <img loading="lazy" decoding="async" alt={alt} className="w-full h-auto max-h-[520px] object-contain pointer-events-none" src={src} />
+      </div>
+      <div className="flex flex-col gap-[2px]">
+        <p className="font-['Work_Sans'] not-italic text-[#666] text-[11px] sm:text-[12px] md:text-[14px] tracking-[0.42px] uppercase">{label}</p>
+        <p className={captionText}>{caption}</p>
+      </div>
+    </div>
+  );
+}
+
+function FrameDesignSystem() {
+  return (
+    <div className="content-stretch flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">Design system</p>
+        <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Aligning Primo with the new UCLA Library design system</p>
+        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.</p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-[16px] sm:gap-[20px] md:gap-[24px] w-full">
+        <DsTile className="md:col-span-3" src={imgDsButtons} alt="Primary button styles on desktop and mobile, default and hover, with and without an arrow" label="Buttons" caption="Primary buttons for desktop and mobile, default and hover." />
+        <DsTile className="md:col-span-3" src={imgDsControls} alt="Toggle, checkbox, label and navigation bar button styles" label="Controls" caption="Toggle, checkbox, label, and nav bar button states." />
+        <DsTile className="md:col-span-4" src={imgDsLinks} alt="Primary link styles for how to get it, journal contents, available online and check availability" label="Links" caption="Link styles for access and availability actions, with underlined hover states." />
+        <DsTile className="md:col-span-2" src={imgDsDropdown} alt="Sort by drop-down in closed and open states" label="Drop-down" caption="Sort drop-down, closed and open." />
+        <DsTile className="md:col-span-3" src={imgDsAccess} alt="Access Online and Request pop-up using the redesigned components" label="In context: Access Online" caption="The access and request pop-up, rebuilt with the new buttons and links." />
+        <DsTile className="md:col-span-3" src={imgDsCriteria} alt="Advanced Search modal using the redesigned form components" label="In context: Advanced Search" caption="The Advanced Search form with the updated tabs, radio options, filter rows, and drop-downs." />
+        <DsTile className="md:col-span-6" src={imgDsResults} alt="Search results page using the redesigned components" label="In context: Search results" caption="The results page with the redesigned facets, result cards, and action buttons." />
       </div>
     </div>
   );
@@ -516,6 +560,7 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
                   <Reveal><Frame27 /></Reveal>
                   <Reveal><Frame28 /></Reveal>
                   <Reveal><Frame39 /></Reveal>
+                  <Reveal><FrameDesignSystem /></Reveal>
                 </div>
       </motion.div>
     );
@@ -595,6 +640,7 @@ export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibrar
                   <Frame27 />
                   <Frame28 />
                   <Frame39 />
+                  <FrameDesignSystem />
                 </div>
                 
                 {/* Expand/Minimize button */}
