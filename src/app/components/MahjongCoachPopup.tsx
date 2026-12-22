@@ -6,6 +6,7 @@ import gameShot from '../../assets/mj_game.webp';
 import openingClip from '../../assets/opening4.mp4';
 import openingWebm from '../../assets/opening4.webm';
 import { LOGOS } from './mahjongLogos';
+import exaLogo from '../../assets/exa_logo.png';
 import { PromptDemo, ClipPlayer, SocialProof, type PromptCase, type Post } from './MahjongProductDemo';
 import bpClip from '../../assets/breakpoints.mp4';
 import bpWebm from '../../assets/breakpoints.webm';
@@ -487,8 +488,21 @@ function Decisions() {
 }
 
 // ---------- stack ----------
+// Brand marks that aren't in the icon set are shipped as images.
+const IMAGE_LOGOS: Record<string, string> = { Exa: exaLogo };
 function Logo({ name }: { name: string }) {
   const l = LOGOS[name];
+  const img = IMAGE_LOGOS[name];
+  if (!l && img) {
+    return (
+      <div className={`flex flex-col items-center gap-[8px] ${FONT}`} title={name}>
+        <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-white">
+          <img src={img} alt={name} className="size-[28px] sm:size-[32px] object-contain" />
+        </span>
+        <span className="text-[#767676] text-[11px] sm:text-[12px] leading-[normal] text-center">{name}</span>
+      </div>
+    );
+  }
   return (
     <div className={`flex flex-col items-center gap-[8px] ${FONT}`} title={name}>
       <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-white">
@@ -503,6 +517,7 @@ function Stack() {
     { h: "Front end", logos: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "Radix UI", "Lucide"] },
     { h: "Design", logos: ["Figma"], note: "Illustrations, moodboarding and a competitive audit of other apps' components." },
     { h: "Rules engine", logos: ["JavaScript"], note: "Plain JavaScript with no dependencies, covered by unit tests." },
+    { h: "Research", logos: ["Exa", "ChatGPT"], note: "Exa and ChatGPT for competitive analysis and cross-checking the rules." },
     { h: "Coach", logos: ["Claude"], note: "Explains what the engine finds, using tools for hand status, discards, claims and scoring." },
     { h: "Workflow", logos: ["GitHub"], note: "Small commits, with each design iteration pinned by commit." },
   ];
