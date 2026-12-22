@@ -489,7 +489,7 @@ function Impact() {
     {
       outlet: "Windows Latest",
       title: "Microsoft built a bloat-free, optimized Windows 11 UI for handheld gaming",
-      snippet: "Noted the old task switcher \"is made for a mouse\" — framing exactly the problem your work solved.",
+      snippet: "Noted the old task switcher \"is made for a mouse,\" the same problem the redesign set out to fix.",
       url: "https://www.windowslatest.com/2025/06/09/microsoft-built-a-bloat-free-optimized-windows-11-ui-for-handheld-gaming/"
     },
     {

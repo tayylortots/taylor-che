@@ -563,7 +563,7 @@ function Reception() {
     {
       outlet: "YouTube · Tech Based",
       title: "Video demo of the updated filters and library organization",
-      snippet: "Demonstrated the update, calling out simpler navigation and updated filters that make it easier to browse your collection (around 3:47).",
+      snippet: "Demonstrated the update, calling out simpler navigation and updated filters that make a game library easier to browse (around 3:47).",
       url: "https://www.youtube.com/watch?v=hmGWskLeojA&t=227s",
     },
   ];
