@@ -136,7 +136,7 @@ function OverviewGroup() {
 }
 
 const SETTINGS_BEFORE: BeforeScreen[] = [
-  { src: beforeMobile, group: "Mobile", l: "Settings", note: "A long list of rows, organized its own way." },
+  { src: beforeMobile, tall: true, group: "Mobile", l: "Settings", note: "A long list of rows, organized its own way." },
   { src: beforeConsole, group: "Console", l: "Settings", note: "A sidebar of categories with a grid of tiles." },
   { src: beforePc, group: "PC app", l: "Settings", note: "A different category list and dense checkbox rows." },
   { src: beforeWebapp, group: "Web app", l: "Settings", note: "Its own sidebar and option cards." },

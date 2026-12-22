@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 // "Before" screens: one large viewer with a thumbnail strip, and a full-screen view on click.
-export type BeforeScreen = { src: string; group: string; l: string; note: string };
+export type BeforeScreen = { src: string; group: string; l: string; note: string; tall?: boolean };
 
 function Lightbox({ screens, index, onChange, onClose }: { screens: BeforeScreen[]; index: number; onChange: (i: number) => void; onClose: () => void }) {
   const n = screens.length;
@@ -44,8 +44,8 @@ export function BeforeGallery({ screens }: { screens: BeforeScreen[] }) {
   const arrow = "inline-flex items-center justify-center size-[32px] sm:size-[36px] rounded-full bg-white text-[#666] ring-1 ring-inset ring-black/[0.08] hover:bg-[#f1f1f1] transition-colors";
   return (
     <div className="flex flex-col gap-[16px] sm:gap-[20px] w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[16px] sm:p-[20px] md:p-[24px] box-border font-['Work_Sans'] tracking-[0.42px]">
-      <button type="button" onClick={() => setOpen(true)} aria-label={`Enlarge: ${cur.group}, ${cur.l}`} className="relative flex items-center justify-center w-full cursor-zoom-in overflow-hidden" style={{ aspectRatio: '16 / 10' }}>
-        <img key={cur.src} src={cur.src} alt={`${cur.l}, ${cur.group}, before`} decoding="async" className="block max-w-full max-h-full w-auto h-auto rounded-[8px] sm:rounded-[10px] md:rounded-[12px] ring-1 ring-inset ring-black/[0.12]" style={{ animation: 'beforeFade .25s ease' }} />
+      <button type="button" onClick={() => setOpen(true)} aria-label={`Enlarge: ${cur.group}, ${cur.l}`} className="relative flex items-center justify-center w-full cursor-zoom-in">
+        <img key={cur.src} src={cur.src} alt={`${cur.l}, ${cur.group}, before`} decoding="async" className={`block rounded-[8px] sm:rounded-[10px] md:rounded-[12px] ring-1 ring-inset ring-black/[0.12] ${cur.tall ? 'h-[420px] sm:h-[520px] w-auto max-w-full' : 'w-full h-auto'}`} style={{ animation: 'beforeFade .25s ease' }} />
       </button>
       <div className="flex items-start justify-between gap-[16px]">
         <div className="flex flex-col gap-[2px] min-w-0">
