@@ -4,7 +4,13 @@ import { ResultPanel, ResultHighlight } from './ResultPanel';
 import { Shuffle, Compass, Rocket, Map as MapIcon, Scale, Users, Repeat, User, Bluetooth, Gamepad2, Monitor, Settings2, LayoutGrid, Accessibility, Tv, Smartphone, Globe, MousePointer2, Keyboard, Hand, Layers, Expand, Brain, Network } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import laptopImg from "../../assets/settings_laptop.webp";
-import gridImg from "../../assets/settings_grid.webp";
+import beforeMobile from "../../assets/settings_before_mobile.webp";
+import beforeConsole from "../../assets/settings_before_console.webp";
+import beforePc from "../../assets/settings_before_pc.webp";
+import beforeWebapp from "../../assets/settings_before_webapp.webp";
+import beforeWebsite from "../../assets/settings_before_website.webp";
+import { BeforeGallery } from "./BeforeGallery";
+import type { BeforeScreen } from "./BeforeGallery";
 import { ROG, LAPTOP } from "./DeviceShot";
 import handheldVideo from "../../assets/settings_handheld.mp4";
 import handheldPoster from "../../assets/settings_handheld_poster.webp";
@@ -129,16 +135,21 @@ function OverviewGroup() {
   );
 }
 
+const SETTINGS_BEFORE: BeforeScreen[] = [
+  { src: beforeMobile, group: "Mobile", l: "Settings", note: "A long list of rows, organized its own way." },
+  { src: beforeConsole, group: "Console", l: "Settings", note: "A sidebar of categories with a grid of tiles." },
+  { src: beforePc, group: "PC app", l: "Settings", note: "A different category list and dense checkbox rows." },
+  { src: beforeWebapp, group: "Web app", l: "Settings", note: "Its own sidebar and option cards." },
+  { src: beforeWebsite, group: "Website", l: "Settings", note: "A separate web page with a quick-links list." },
+];
+
 // The problem
 function Problem() {
   return (
     <Section>
       <Head label="The problem" title="Settings lived in a different place on every device." />
       <p className={`${BODY} w-full`}>Each surface had its own design system, structure and inputs. A player who knew Settings on one device had to relearn where things lived on the next.</p>
-      <div className="flex flex-col gap-[8px] w-full">
-        <img src={gridImg} alt="Settings on mobile, console, the PC app, the web app and the website, each organized differently" className={IMG} loading="lazy" />
-        <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[11px] md:text-[12px] tracking-[0.42px]">Before: five surfaces, five different structures.</p>
-      </div>
+      <BeforeGallery screens={SETTINGS_BEFORE} />
     </Section>
   );
 }
