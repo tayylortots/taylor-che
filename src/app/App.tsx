@@ -2,6 +2,7 @@ import { CustomScrollbar } from "./components/CustomScrollbar";
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CustomCursor } from './components/CustomCursor';
+import { BubbleCursor } from './components/BubbleCursor';
 import { Bubble } from './components/Bubble';
 import { WorkSection } from './components/WorkSection';
 import { ContactSection } from './components/ContactSection';
@@ -216,6 +217,7 @@ export default function App() {
       className="relative w-full h-dvh bg-[#f0f0f0] overflow-hidden flex items-center justify-center cursor-default"
     >
       <CustomCursor isActive={stage === 'initial'} isHoveringChar={isHoveringChar} />
+      <BubbleCursor active={stage !== 'initial' && !isPopupOpen} />
 
       {/* Main Card */}
       <motion.div
