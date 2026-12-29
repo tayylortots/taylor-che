@@ -225,6 +225,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
     let last = performance.now();
     let raf = 0;
     let introAt = -1;
+    let capturedAt = 0;
     let prevX = -100, prevY = -100, speed = 0;
     let candEl: Element | null = null, candSince = 0;
     let heldEl: HTMLElement | null = null, heldAt = 0;
@@ -361,8 +362,8 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
       if (nextMode !== mode) {
         // a small squash as the bubble grabs or lets go
         if (!reduce) {
-          S.w.v += nextMode === 'captured' ? 70 : -40;
-          S.h.v += nextMode === 'captured' ? -50 : 30;
+          if (nextMode === 'captured') capturedAt = now;
+          else { S.w.v += -40; S.h.v += 30; }
         }
         mode = nextMode;
         const st = captured ? CAPTURED_STYLE : FREE_STYLE;
@@ -415,8 +416,10 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         }
       }
 
-      const posK = captured ? 170 : 900, posC = captured ? 20 : 48;
-      const sizeK = captured ? 220 : 170, sizeC = reduce ? 36 : captured ? 16 : 20;
+      // Capturing is slow and soft, like blowing a bubble over the thing: gentle springs with no bounce for the first moments, firmer afterwards so it still follows a scroll.
+      const blow = captured ? clamp((now - capturedAt) / 1400, 0, 1) : 1;
+      const posK = captured ? 28 + 142 * blow : 900, posC = captured ? 10 + 10 * blow : 48;
+      const sizeK = captured ? 20 + 200 * blow : 170, sizeC = reduce ? 36 : captured ? 8.5 + 7.5 * blow : 20;
       stepSpring(S.cx, tcx, posK, posC, dt);
       stepSpring(S.cy, tcy, posK, posC, dt);
       stepSpring(S.w, tw, sizeK, sizeC, dt);
