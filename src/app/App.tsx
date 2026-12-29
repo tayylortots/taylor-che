@@ -145,6 +145,7 @@ export default function App() {
     { text: "constant learner", x: -250, y: -200, delay: 0 },
     { text: "gamer", x: 150, y: -100, delay: 0 },
     { text: "visual storyteller", x: -180, y: 100, delay: 0 },
+    { text: "clarity nerd 🤓☝️", x: 40, y: -190, delay: 0 },
     { text: "interaction designer", x: 80, y: 140, delay: 0 },
     { text: "san francisco native", x: -120, y: -150, delay: 0 },
     { text: "infj", x: -200, y: -80, delay: 0 },
