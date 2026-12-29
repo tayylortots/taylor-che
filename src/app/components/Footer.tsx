@@ -122,7 +122,7 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
         animate={isRevealed ? { opacity: 1, x: 0, color: isRevealed ? '#fefed6' : '#cecece' } : { opacity: 0, x: -20 }}
         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.4 }}
       >
-        made with figma, react.js, &amp; some all-nighters.
+        designed in claude and vs code.
       </motion.div>
 
       {/* Back to Top — bottom center, tight hitbox */}
