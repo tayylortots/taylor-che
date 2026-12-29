@@ -179,7 +179,7 @@ function fullyInView(el: HTMLElement, r: DOMRect, now: number) {
 // Greys from the site (#e5e5e5 borders, #afafaf icons). Kept light so it reads as a bubble's edge. No colour, just a soft sheen.
 // Soap-bubble colors, muted: the outline is a soft pastel sheen whose colors keep drifting, and shift more as the pointer moves.
 const IRIDESCENT = true;
-const SHEEN = ['#eab9d0', '#c3b6ea', '#a7cdf2', '#a9e2d0', '#f2d6a3', '#eab9d0'];
+const SHEEN = ['#e9cfdb', '#d3cbea', '#c4d8ec', '#c8e7de', '#ece2c8', '#e9cfdb'];
 const sheen = (deg: number) => `conic-gradient(from ${deg.toFixed(1)}deg, ${SHEEN.join(', ')})`;
 const RING_GRADIENT = 'linear-gradient(135deg, #efefef 0%, #bdbdbd 48%, #e3e3e3 100%)';
 const FREE_STYLE = {
@@ -374,7 +374,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         el.style.background = st.background;
         el.style.border = st.border;
         el.style.boxShadow = st.boxShadow;
-        ring.style.opacity = IRIDESCENT ? '1' : captured ? '1' : '0.85';
+        ring.style.opacity = captured ? '1' : '0.85';
       }
 
       let tcx = mouse.x, tcy = mouse.y, tw: number, th: number, tr: number;
@@ -508,7 +508,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
           position: 'absolute',
           inset: 0,
           boxSizing: 'border-box',
-          padding: IRIDESCENT ? 2 : 1.25,
+          padding: 1.25,
           borderRadius: 'inherit',
           background: RING_GRADIENT,
           opacity: 0.85,
