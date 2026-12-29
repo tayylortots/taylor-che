@@ -225,7 +225,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
     let last = performance.now();
     let raf = 0;
     let introAt = -1;
-    const INTRO_MS = 1500;
+    const INTRO_MS = 3200;
 
     const onMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
@@ -375,8 +375,8 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         if (!reduce && introAt > 0 && !mouse.down) {
           const k = (now - introAt) / INTRO_MS;
           if (k < 1) {
-            const inflate = smooth(clamp(k / 0.35, 0, 1)); // 0..0.35: blown up
-            const settle = smooth(clamp((k - 0.6) / 0.4, 0, 1)); // 0.6..1: drifts down and shrinks to its normal size
+            const inflate = smooth(smooth(clamp(k / 0.45, 0, 1))); // 0..0.45: slowly blown up
+            const settle = smooth(smooth(clamp((k - 0.55) / 0.45, 0, 1))); // 0.55..1: slowly drifts down and shrinks to its normal size
             const big = 52 * inflate * (1 - settle) + s * settle;
             tw = th = Math.max(tw, big);
             tr = tw / 2;
