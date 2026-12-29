@@ -177,10 +177,11 @@ function fullyInView(el: HTMLElement, r: DOMRect, now: number) {
 }
 
 // Greys from the site (#e5e5e5 borders, #afafaf icons). Kept light so it reads as a bubble's edge. No colour, just a soft sheen.
-// Soap-bubble colors, muted: the outline is a soft pastel sheen whose colors keep drifting, and shift more as the pointer moves.
+// Soap-bubble outline: a thin, mostly clear ring with a soft white highlight on one side and a single faint tint on the other.
+// Only that tint changes hue (slowly, between pink, lilac and blue), and the whole ring turns gently as you move.
 const IRIDESCENT = true;
-const SHEEN = ['#e9cfdb', '#d3cbea', '#c4d8ec', '#c8e7de', '#ece2c8', '#e9cfdb'];
-const sheen = (deg: number) => `conic-gradient(from ${deg.toFixed(1)}deg, ${SHEEN.join(', ')})`;
+const sheen = (deg: number, hue: number) =>
+  `conic-gradient(from ${deg.toFixed(1)}deg, #f7f7f7 0deg, #e2e2e2 80deg, hsl(${hue.toFixed(0)}, 38%, 84%) 150deg, #e2e2e2 220deg, #fbfbfb 290deg, #f7f7f7 360deg)`;
 const RING_GRADIENT = 'linear-gradient(135deg, #efefef 0%, #bdbdbd 48%, #e3e3e3 100%)';
 const FREE_STYLE = {
   background: 'linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(140,140,140,0.08) 100%)',
@@ -438,7 +439,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
       el.style.borderRadius = `${Math.max(0, S.r.x)}px`;
       el.style.opacity = `${clamp(S.op.x, 0, 1)}`;
       el.style.transform = `translate3d(${S.cx.x - w / 2}px, ${S.cy.x - h / 2}px, 0) rotate(${rot}deg)`;
-      if (IRIDESCENT) ring.style.background = sheen(now * 0.022 + (S.cx.x + S.cy.x) * 0.35);
+      if (IRIDESCENT) ring.style.background = sheen(now * 0.012 + (S.cx.x + S.cy.x) * 0.12, 270 + Math.sin(now * 0.0006 + (S.cx.x + S.cy.x) * 0.002) * 70);
 
       // --- the warp rides with the bubble the whole time, so it is already there when you reach something (no fade-in, no wait).
       // It is small and subtle under the little free bubble, and opens up to a patch the size of the item's bubble when captured.
