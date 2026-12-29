@@ -56,12 +56,12 @@ export function FooterBubbles({ active }: { active: boolean }) {
     let raf = 0;
     let running = false;
 
-    const maxCount = () => (W < 640 ? 3 : 5);
+    const maxCount = () => (W < 640 ? 2 : 3);
     const spawn = (seeded = false) => {
       const small = W < 640;
       const r = rand(small ? 9 : 11, small ? 34 : 46); // radius in px
       const bigSlow = 1 - (r / 46) * 0.35; // bigger bubbles drift a little slower
-      const crossing = rand(15, 24); // seconds to cross the whole footer, left to right
+      const crossing = rand(30, 42); // seconds to cross the whole footer, left to right
       const lo = H * 0.1, hi = H * 0.9;
       const y0 = rand(lo, hi);
       const yEnd = rand(lo, hi); // a slow slant up or down, so the paths aren't all level
@@ -71,8 +71,8 @@ export function FooterBubbles({ active }: { active: boolean }) {
         vy: (yEnd - y0) / crossing,
         r,
         speed: ((W + r * 2) / crossing) * bigSlow,
-        sway: rand(8, 22), // gentle up-and-down bob
-        swayHz: rand(0.16, 0.36),
+        sway: rand(8, 20), // gentle up-and-down bob
+        swayHz: rand(0.08, 0.18),
         phase: rand(0, Math.PI * 2),
         popX: rand(W * 0.45, W * 0.98), // each one pops at its own spot
         cy: y0,
@@ -165,7 +165,7 @@ export function FooterBubbles({ active }: { active: boolean }) {
 
       if (activeRef.current && clock >= nextSpawn && bubbles.filter(b => b.poppedAt < 0).length < maxCount()) {
         spawn();
-        nextSpawn = clock + rand(3.5, 6);
+        nextSpawn = clock + rand(6, 10);
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -200,8 +200,8 @@ export function FooterBubbles({ active }: { active: boolean }) {
       last = performance.now();
       if (bubbles.length === 0) {
         // a few bubbles already on their way, so the screen doesn't start empty
-        for (let i = 0; i < 2; i++) spawn(true);
-        nextSpawn = clock + rand(1.5, 3);
+        spawn(true);
+        nextSpawn = clock + rand(3, 5);
       }
       raf = requestAnimationFrame(frame);
     };
