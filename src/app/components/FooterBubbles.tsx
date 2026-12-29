@@ -1,0 +1,234 @@
+import { useEffect, useRef } from 'react';
+
+// Slow, flat bubbles that drift in from the left and across the footer and pop one at a time.
+// Drawn on a canvas in a flat style, flat translucent white, like the clouds.
+// Click or tap a bubble to pop it. It stays still for anyone who prefers reduced motion.
+
+type Bubble = {
+  x: number; y: number; vy: number; r: number; speed: number; sway: number; swayHz: number; phase: number; popX: number; cy: number;
+  pop?: { px: number; py: number; off: number; dashes: { len: number; travel: number }[]; drops: { a: number; dist: number; size: number }[] };
+  born: number; popAt: number; poppedAt: number; // seconds on the loop clock; poppedAt < 0 while alive
+};
+
+const SWELL = 0.09; // seconds the bubble swells before it bursts (same as the cursor bubble)
+const BURST = 0.4; // seconds the burst takes
+const BURST_START = SWELL;
+const POP_SECONDS = SWELL + BURST;
+const FADE_IN = 1.6;
+
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const burstEase = (t: number) => 1 - (1 - t) ** 3.2;
+
+export function FooterBubbles({ active }: { active: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const activeRef = useRef(active);
+  const kickRef = useRef<() => void>(() => {});
+  activeRef.current = active;
+
+  useEffect(() => {
+    if (active) kickRef.current();
+  }, [active]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let W = 0, H = 0, dpr = 1;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const bubbles: Bubble[] = [];
+    let clock = 0;
+    let last = 0;
+    let nextSpawn = 0;
+    let raf = 0;
+    let running = false;
+
+    const maxCount = () => (W < 640 ? 3 : 5);
+    const spawn = (seeded = false) => {
+      const small = W < 640;
+      const r = rand(small ? 9 : 11, small ? 34 : 46); // radius in px
+      const bigSlow = 1 - (r / 46) * 0.35; // bigger bubbles drift a little slower
+      const crossing = rand(15, 24); // seconds to cross the whole footer, left to right
+      const lo = H * 0.1, hi = H * 0.9;
+      const y0 = rand(lo, hi);
+      const yEnd = rand(lo, hi); // a slow slant up or down, so the paths aren't all level
+      bubbles.push({
+        x: seeded ? rand(W * 0.04, W * 0.55) : -r - 6, // they float in from the left edge
+        y: y0,
+        vy: (yEnd - y0) / crossing,
+        r,
+        speed: ((W + r * 2) / crossing) * bigSlow,
+        sway: rand(8, 22), // gentle up-and-down bob
+        swayHz: rand(0.16, 0.36),
+        phase: rand(0, Math.PI * 2),
+        popX: rand(W * 0.45, W * 0.98), // each one pops at its own spot
+        cy: y0,
+        born: clock,
+        popAt: clock + crossing * 1.2,
+        poppedAt: -1,
+      });
+    };
+
+    // The same pop as the cursor bubble: a quick swell, then a thin ring snaps outward, short dashes fly off the edge,
+    // and small bubbles also scatter a few droplets. Everything is flat white, like the clouds.
+    const startPop = (b: Bubble, px = b.x, py = b.cy) => {
+      if (b.poppedAt >= 0) return;
+      b.poppedAt = clock;
+      const n = Math.min(18, Math.max(10, Math.round((Math.PI * 2 * b.r) / 17)));
+      b.pop = {
+        px, py,
+        off: Math.random() * Math.PI,
+        dashes: Array.from({ length: n }, () => ({ len: 8 + Math.random() * 5, travel: 12 + Math.random() * 12 })),
+        drops: b.r <= 30 ? Array.from({ length: 7 }, () => ({ a: Math.random() * Math.PI * 2, dist: 30 + Math.random() * 24, size: 4 + Math.random() * 4 })) : [],
+      };
+    };
+
+    // Flat, like the illustration: a plain circle in the cursor bubble's white-to-gray. No rim, no shine.
+    const drawBubble = (b: Bubble) => {
+      const age = clock - b.born;
+      const x = b.x;
+      const y = b.y + Math.sin(clock * b.swayHz * Math.PI * 2 + b.phase) * b.sway;
+      b.cy = y; // where it is on screen right now, for clicks
+      const fade = Math.min(1, age / FADE_IN);
+      const since = b.poppedAt < 0 ? -1 : clock - b.poppedAt;
+      ctx.save();
+      if (since < BURST_START) {
+        // alive, or in the short swell just before the burst
+        const sw = since < 0 ? 0 : easeOut(Math.min(1, since / SWELL));
+        const r = b.r * (1 + sw * 0.1);
+        if (fade > 0.002) {
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (b.pop) {
+        const bt = Math.min(1, (since - SWELL) / BURST);
+        const e = burstEase(bt);
+        const a = 1 - bt;
+        const cx = x;
+        const r0 = b.r * 1.1;
+        const white = (al: number) => `rgba(255, 255, 255, ${al})`;
+        // ring snaps outward and fades
+        const g = Math.min(20, Math.max(10, b.r * 0.6));
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = white(0.9 * a);
+        ctx.beginPath();
+        ctx.arc(cx, y, r0 + g * e, 0, Math.PI * 2);
+        ctx.stroke();
+        // dashes flying off the edge
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 2.5;
+        const n = b.pop.dashes.length;
+        b.pop.dashes.forEach((d, i) => {
+          const ang = b.pop!.off + (i / n) * Math.PI * 2;
+          const cs = Math.cos(ang), sn = Math.sin(ang);
+          const start = r0 + d.travel * e;
+          const len = d.len * (1 - 0.75 * e);
+          ctx.strokeStyle = white(0.85 * a);
+          ctx.beginPath();
+          ctx.moveTo(x + cs * start, y + sn * start);
+          ctx.lineTo(x + cs * (start + len), y + sn * (start + len));
+          ctx.stroke();
+        });
+        // droplets from the pointer (small bubbles only)
+        b.pop.drops.forEach((d) => {
+          const dx = x + (b.pop!.px - b.x) + Math.cos(d.a) * d.dist * e;
+          const dy = y + (b.pop!.py - b.cy) + Math.sin(d.a) * d.dist * e;
+          ctx.fillStyle = white(0.8 * a);
+          ctx.beginPath();
+          ctx.arc(dx, dy, (d.size / 2) * (1 - 0.8 * e), 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ctx.restore();
+    };
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      clock += dt;
+
+      if (activeRef.current && clock >= nextSpawn && bubbles.filter(b => b.poppedAt < 0).length < maxCount()) {
+        spawn();
+        nextSpawn = clock + rand(3.5, 6);
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        if (b.poppedAt < 0) {
+          b.x += b.speed * dt;
+          b.y += b.vy * dt;
+          // pop at its own height (or when its time is up)
+          if (clock >= b.popAt || b.x >= b.popX) startPop(b);
+          // when the visitor leaves the footer, let whatever is left pop gently
+          if (!activeRef.current && b.poppedAt < 0 && Math.random() < dt * 0.9) startPop(b);
+        } else if (clock - b.poppedAt > POP_SECONDS) {
+          bubbles.splice(i, 1);
+          continue;
+        }
+        drawBubble(b);
+      }
+
+      if (bubbles.length === 0 && !activeRef.current) {
+        running = false; // nothing left to draw, so stop the loop until the footer is calm again
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+
+    const start = () => {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      if (bubbles.length === 0) {
+        // a few bubbles already on their way, so the screen doesn't start empty
+        for (let i = 0; i < 2; i++) spawn(true);
+        nextSpawn = clock + rand(1.5, 3);
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    // Click or tap a bubble to pop it. Links and buttons keep their own clicks.
+    const onClick = (e: MouseEvent) => {
+      if (!activeRef.current || bubbles.length === 0) return;
+      if ((e.target as Element | null)?.closest?.('a, button, [role="button"], summary')) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left, py = e.clientY - rect.top;
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        if (b.poppedAt >= 0 || clock - b.born < 0.4) continue;
+        if (Math.hypot(px - b.x, py - b.cy) <= b.r + 6) { startPop(b, px, py); break; }
+      }
+    };
+    window.addEventListener('click', onClick);
+    kickRef.current = start;
+    if (activeRef.current) start();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      running = false;
+      ro.disconnect();
+      window.removeEventListener('click', onClick);
+      kickRef.current = () => {};
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 w-full h-full pointer-events-none z-[12]" />;
+}

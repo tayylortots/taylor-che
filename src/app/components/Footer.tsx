@@ -1,9 +1,17 @@
 
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { FooterBubbles } from './FooterBubbles';
 import svgPaths from '../../imports/svg-m6bckdirl1';
 
 export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => void; isRevealed: boolean }) {
-
+  // Once the visitor has stayed on the footer for a few seconds, calm bubbles start to drift across it
+  const [calm, setCalm] = useState(false);
+  useEffect(() => {
+    if (!isRevealed) { setCalm(false); return; }
+    const t = setTimeout(() => setCalm(true), 2500);
+    return () => clearTimeout(t);
+  }, [isRevealed]);
 
   return (
     <motion.div
@@ -63,6 +71,9 @@ export function Footer({ onScrollToTop, isRevealed }: { onScrollToTop: () => voi
           </defs>
         </motion.svg>
       </motion.div>
+
+      {/* Calm bubbles, behind the clouds and the small text */}
+      <FooterBubbles active={calm} />
 
       {/* Left Cloud — slides in from left */}
       <motion.div
