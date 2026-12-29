@@ -160,9 +160,21 @@ export default function App() {
 
   const handleGenerate = (e: React.MouseEvent) => {
     e.stopPropagation();
-    // Once every tag is out, the same button clears them so the cloud can start over
+    if (swapLocked || popping) return;
+    // Once every tag is out, the same button pops them one by one (newest first) so the cloud can start over
     if (visibleBubbles.length >= orderedBubbles.length + randomBubblesPool.length) {
-      setVisibleBubbles([]);
+      setPopping(true);
+      popTimerRef.current = window.setInterval(() => {
+        setVisibleBubbles(prev => {
+          if (prev.length <= 1) {
+            if (popTimerRef.current) window.clearInterval(popTimerRef.current);
+            popTimerRef.current = null;
+            setPopping(false);
+            return [];
+          }
+          return prev.slice(0, -1);
+        });
+      }, 90);
       return;
     }
     setStage('generating');
@@ -181,6 +193,19 @@ export default function App() {
   };
 
   const allBubblesGenerated = visibleBubbles.length >= orderedBubbles.length + randomBubblesPool.length;
+
+  // While tags pop away the button keeps showing replay, and it ignores clicks until the icon swap has finished
+  const [popping, setPopping] = useState(false);
+  const popTimerRef = useRef<number | null>(null);
+  useEffect(() => () => { if (popTimerRef.current) window.clearInterval(popTimerRef.current); }, []);
+  const showReplay = allBubblesGenerated || popping;
+  const [swapLocked, setSwapLocked] = useState(false);
+  useEffect(() => {
+    if (stage === 'initial') return;
+    setSwapLocked(true);
+    const t = setTimeout(() => setSwapLocked(false), showReplay ? 1300 : 550);
+    return () => clearTimeout(t);
+  }, [showReplay]);
 
   // Fix for Safari: character uses two overlaid elements instead of backgroundImage transition
   // to prevent blinking on hover
@@ -343,18 +368,36 @@ export default function App() {
                             data-generate-button
                             onClick={handleGenerate}
                             className="flex items-center justify-center w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[44px] md:h-[44px] rounded-full border border-[#e5e5e5] transition-all flex-shrink-0 bg-white hover:bg-gray-50 cursor-pointer"
-                            aria-label={allBubblesGenerated ? 'Reset tags' : 'Generate bubble'}
-                            title={allBubblesGenerated ? 'Start over' : undefined}
+                            aria-label={showReplay ? 'Reset tags' : 'Generate bubble'}
+                            aria-disabled={swapLocked}
+                            title={showReplay ? 'Start over' : undefined}
                           >
-                            {allBubblesGenerated ? (
-                              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                <path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.07M2.5 2.5v3h3" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                            ) : (
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                              <path d="M8 13V3M3 8l5-5 5 5" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                            )}
+                            <AnimatePresence mode="wait" initial={false}>
+                              {showReplay ? (
+                                <motion.svg
+                                  key="replay"
+                                  width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                  initial={{ opacity: 0, scale: 0.5, rotate: 180 }}
+                                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                                  exit={{ opacity: 0, scale: 0.5, rotate: -180, transition: { duration: 0.2 } }}
+                                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                                >
+                                  <path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.07M2.5 2.5v3h3" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                                </motion.svg>
+                              ) : (
+                                <motion.svg
+                                  key="arrow"
+                                  width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                  initial={{ opacity: 0, scale: 0.5 }}
+                                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                                  // wait a beat so the last tag lands before the arrow turns into replay
+                                  exit={{ opacity: 0, scale: 0.5, rotate: 90, transition: { duration: 0.3, delay: 0.5, ease: 'easeIn' } }}
+                                  transition={{ duration: 0.3 }}
+                                >
+                                  <path d="M8 13V3M3 8l5-5 5 5" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                                </motion.svg>
+                              )}
+                            </AnimatePresence>
                           </button>
                         </motion.div>
                       )}
