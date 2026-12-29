@@ -199,6 +199,9 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
   goneRef.current = gone;
   const ref = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const gooRef = useRef<SVGSVGElement>(null);
+  const gooARef = useRef<SVGRectElement>(null);
+  const gooBRef = useRef<SVGRectElement>(null);
   const warpRef = useRef<HTMLDivElement>(null);
   const [warpUrl, setWarpUrl] = useState('');
   const [warpOk] = useState(() => canWarp());
@@ -241,7 +244,47 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
     let candEl: Element | null = null, candSince = 0;
     let heldEl: HTMLElement | null = null, heldAt = 0;
     const CAPTURE_DELAY_MS = 150;
-    const RELEASE_GRACE_MS = 120;
+    const RELEASE_GRACE_MS = 260; // long enough to cross the gap to a neighbour
+    let heldRect: DOMRect | null = null;
+    let handoff: { a: DOMRect; start: number } | null = null;
+    const HANDOFF_MS = 820;
+    let pendingSnap = false;
+    // Two touching bubbles: the old one buds a new bubble at the pointer, a neck forms between them (a peanut shape),
+    // then the old one drains into the new one until a single bubble is left. An SVG blur-and-threshold filter makes the neck.
+    const drawGoo = (k: number, a0: DOMRect, b0: DOMRect) => {
+      const svg = gooRef.current, ra = gooARef.current, rb = gooBRef.current;
+      if (!svg || !ra || !rb) return;
+      const lerp = (x: number, y: number, t: number) => x + (y - x) * t;
+      const pad = (r: DOMRect) => ({ l: r.left - PAD, t: r.top - PAD, r: r.right + PAD, b: r.bottom + PAD });
+      const A = pad(a0), B = pad(b0);
+      // Both bubbles keep the plain rectangular shape of their own card. The new one slides out of the gap between the cards,
+      // the gap fills with a soft bridge (that's the crease), and then the old one flows across the crevice into the new one,
+      // keeping its edge by the gap until it has handed itself over, so the only thing that moves is the part right at the crevice.
+      const horizontal = Math.abs((B.l + B.r) / 2 - (A.l + A.r) / 2) >= Math.abs((B.t + B.b) / 2 - (A.t + A.b) / 2);
+      const grow = smooth(clamp(k / 0.5, 0, 1));
+      const drain = smooth(clamp((k - 0.4) / 0.6, 0, 1));
+      const MIN = 10;
+      const a = { ...A }, b = { ...B };
+      if (horizontal) {
+        const right = B.l >= A.l;
+        if (right) { b.r = lerp(B.l + MIN, B.r, grow); a.l = lerp(A.l, A.r - MIN, drain); }
+        else { b.l = lerp(B.r - MIN, B.l, grow); a.r = lerp(A.r, A.l + MIN, drain); }
+      } else {
+        const down = B.t >= A.t;
+        if (down) { b.b = lerp(B.t + MIN, B.b, grow); a.t = lerp(A.t, A.b - MIN, drain); }
+        else { b.t = lerp(B.b - MIN, B.t, grow); a.b = lerp(A.b, A.t + MIN, drain); }
+      }
+      const set = (el: SVGRectElement, q: { l: number; t: number; r: number; b: number }) => {
+        const w = Math.max(1, q.r - q.l), h = Math.max(1, q.b - q.t);
+        el.setAttribute('x', String(q.l)); el.setAttribute('y', String(q.t));
+        el.setAttribute('width', String(w)); el.setAttribute('height', String(h));
+        el.setAttribute('rx', String(Math.min(RADIUS, w / 2, h / 2)));
+      };
+      set(ra, a);
+      set(rb, b);
+      svg.style.opacity = '1';
+      svg.style.transition = 'none';
+    };
     const INTRO_MS = 3200;
 
     const onMove = (e: MouseEvent) => {
@@ -369,20 +412,26 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
       if (captured && hit) {
         if (hit.t !== candEl) { candEl = hit.t; candSince = now; }
         const settled = now - candSince >= CAPTURE_DELAY_MS && speed < 0.45;
-        if (settled || (mode === 'captured' && hit.t === heldEl)) { heldEl = hit.t; heldAt = now; }
+        // Moving straight onto a neighbour: the bubble doesn't let go and start over. It stretches to hold both for a moment,
+        // then draws itself in around the new one, like two touching bubbles joining and then becoming one.
+        const gap = (a: DOMRect, b: DOMRect) => Math.hypot(Math.max(0, a.left - b.right, b.left - a.right), Math.max(0, a.top - b.bottom, b.top - a.bottom));
+        if (!reduce && mode === 'captured' && heldEl && hit.t !== heldEl && heldRect && gap(heldRect, hit.r) < 56) {
+          handoff = { a: heldRect, start: now };
+          heldEl = hit.t; heldAt = now; heldRect = hit.r;
+        } else if (settled || (mode === 'captured' && hit.t === heldEl)) { heldEl = hit.t; heldAt = now; heldRect = hit.r; }
         else captured = false;
       } else {
         candEl = null;
         // a short grace period before letting go, so brushing past an edge doesn't flicker
         if (mode === 'captured' && heldEl && heldEl.isConnected && now - heldAt < RELEASE_GRACE_MS && !hidden) {
           const hr = heldEl.getBoundingClientRect();
-          const m = 14;
+          const m = 28;
           if (mouse.x >= hr.left - m && mouse.x <= hr.right + m && mouse.y >= hr.top - m && mouse.y <= hr.bottom + m) {
             captured = true;
             hit = { t: heldEl, r: hr, d: 0 } as typeof hit;
           }
         }
-        if (!captured) heldEl = null;
+        if (!captured) { heldEl = null; heldRect = null; if (handoff) { handoff = null; if (gooRef.current) gooRef.current.style.opacity = '0'; } }
       }
       lastHitEl = captured && hit ? hit.t : null;
       const nextMode = captured ? 'captured' : 'free';
@@ -402,11 +451,19 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
 
       let tcx = mouse.x, tcy = mouse.y, tw: number, th: number, tr: number;
       if (captured && hit) {
-        const { r } = hit;
+        const r = hit.r;
+        let joining = false;
+        let snapNow = false;
+        if (handoff) {
+          const k = (now - handoff.start) / HANDOFF_MS;
+          if (k >= 1) { handoff = null; snapNow = true; }
+          else { joining = true; drawGoo(k, handoff.a, hit.r); }
+        }
+        if (snapNow) pendingSnap = true;
         const rcx = r.left + r.width / 2;
         const rcy = r.top + r.height / 2;
         // Small things lean a hair toward the pointer. Cards and rows stay dead-centred so the padding is equal on every side.
-        const small = r.width <= 140 && r.height <= 80;
+        const small = !joining && r.width <= 140 && r.height <= 80;
         smallCaptured = small;
         const lean = small ? 0.05 : 0;
         tcx = rcx + (mouse.x - rcx) * lean;
@@ -448,6 +505,14 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
         }
       }
 
+      if (pendingSnap) {
+        // the joined bubble has become the single new one: hand over to the real bubble at exactly the same place
+        pendingSnap = false;
+        S.cx.x = tcx; S.cy.x = tcy; S.w.x = tw; S.h.x = th; S.r.x = tr;
+        S.cx.v = S.cy.v = S.w.v = S.h.v = S.r.v = 0;
+        const g = gooRef.current;
+        if (g) { g.style.transition = 'opacity 0.16s'; g.style.opacity = '0'; }
+      }
       // Capturing is slow and soft, like blowing a bubble over the thing: gentle springs with no bounce for the first moments, firmer afterwards so it still follows a scroll.
       const blow = captured ? clamp((now - capturedAt) / 1400, 0, 1) : 1;
       const posK = captured ? 28 + 142 * blow : 900, posC = captured ? 10 + 10 * blow : 48;
@@ -464,7 +529,7 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
       el.style.width = `${w}px`;
       el.style.height = `${h}px`;
       el.style.borderRadius = `${Math.max(0, S.r.x)}px`;
-      el.style.opacity = `${clamp(S.op.x, 0, 1)}`;
+      el.style.opacity = handoff ? '0' : `${clamp(S.op.x, 0, 1)}`; // while two bubbles are joining, the SVG one is drawn instead
       el.style.transform = `translate3d(${S.cx.x - w / 2}px, ${S.cy.x - h / 2}px, 0) rotate(${rot}deg)`;
       if (IRIDESCENT) ring.style.background = sheen(now * 0.012 + (S.cx.x + S.cy.x) * 0.12, 270 + Math.sin(now * 0.0006 + (S.cx.x + S.cy.x) * 0.002) * 70);
 
@@ -547,6 +612,30 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
         }}
       />
     </div>
+    {/* the joined-bubble shape used while moving to a neighbouring item */}
+    <svg
+      ref={gooRef}
+      aria-hidden
+      style={{ position: 'fixed', left: 0, top: 0, width: '100vw', height: '100vh', pointerEvents: 'none', zIndex: 9999, opacity: 0, overflow: 'visible' }}
+    >
+      <defs>
+        <filter id="bubble-goo" x="-30%" y="-30%" width="160%" height="160%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b" />
+          <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" result="S" />
+          <feMorphology in="S" operator="erode" radius="1.3" result="E" />
+          <feComposite in="S" in2="E" operator="out" result="O" />
+          <feFlood floodColor="#d6d6dc" result="fo" />
+          <feComposite in="fo" in2="O" operator="in" result="OL" />
+          <feFlood floodColor="#8c8c8c" floodOpacity="0.07" result="ff" />
+          <feComposite in="ff" in2="S" operator="in" result="FL" />
+          <feMerge><feMergeNode in="FL" /><feMergeNode in="OL" /></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#bubble-goo)" fill="#000">
+        <rect ref={gooARef} />
+        <rect ref={gooBRef} />
+      </g>
+    </svg>
     {/* invisible patch: only its backdrop is bent, and a soft mask fades the bend out at the edge */}
     <div
       ref={warpRef}
