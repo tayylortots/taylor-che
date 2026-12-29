@@ -2,6 +2,7 @@ import { CustomScrollbar } from "./components/CustomScrollbar";
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BubbleCursor } from './components/BubbleCursor';
+import { useCalmScroll } from './components/useCalmScroll';
 import { Bubble } from './components/Bubble';
 import { WorkSection } from './components/WorkSection';
 import { ContactSection } from './components/ContactSection';
@@ -59,6 +60,7 @@ export default function App() {
   }, [navHidden]);
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  useCalmScroll(scrollContainerRef, !isPopupOpen); // slower, gentler wheel scrolling on desktop
   const bubbleContainerRef = useRef<HTMLDivElement>(null);
   const workSectionRef = useRef<HTMLDivElement>(null);
 
@@ -215,7 +217,7 @@ export default function App() {
     <div
       className="relative w-full h-dvh bg-[#f0f0f0] overflow-hidden flex items-center justify-center cursor-default"
     >
-      <BubbleCursor active={!isPopupOpen} />
+      <BubbleCursor active={!isPopupOpen} gone={footerRevealed} />
 
       {/* Main Card */}
       <motion.div
