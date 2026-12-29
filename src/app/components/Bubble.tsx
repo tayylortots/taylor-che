@@ -53,8 +53,12 @@ export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, hre
       }}
       initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      // pop: swell a little, then vanish
-      exit={{ opacity: [1, 1, 0], scale: [1, 1.18, 0], transition: { duration: 0.28, times: [0, 0.4, 1], ease: 'easeOut' } }}
+      // pop: a quick, soft swell, then shrink and fade out
+      exit={{
+        opacity: [1, 1, 0],
+        scale: [1, 1.1, 0.55],
+        transition: { duration: 0.4, times: [0, 0.3, 1], ease: ['easeOut', 'easeIn'] },
+      }}
       transition={{
         opacity: { duration: 0.8, delay, ease: "easeOut" },
         scale: { duration: 0.8, delay, ease: "backOut" },
