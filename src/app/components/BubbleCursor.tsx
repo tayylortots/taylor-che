@@ -177,6 +177,10 @@ function fullyInView(el: HTMLElement, r: DOMRect, now: number) {
 }
 
 // Greys from the site (#e5e5e5 borders, #afafaf icons). Kept light so it reads as a bubble's edge. No colour, just a soft sheen.
+// Soap-bubble colors, muted: the outline is a soft pastel sheen whose colors keep drifting, and shift more as the pointer moves.
+const IRIDESCENT = true;
+const SHEEN = ['#eab9d0', '#c3b6ea', '#a7cdf2', '#a9e2d0', '#f2d6a3', '#eab9d0'];
+const sheen = (deg: number) => `conic-gradient(from ${deg.toFixed(1)}deg, ${SHEEN.join(', ')})`;
 const RING_GRADIENT = 'linear-gradient(135deg, #efefef 0%, #bdbdbd 48%, #e3e3e3 100%)';
 const FREE_STYLE = {
   background: 'linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(140,140,140,0.08) 100%)',
@@ -370,7 +374,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         el.style.background = st.background;
         el.style.border = st.border;
         el.style.boxShadow = st.boxShadow;
-        ring.style.opacity = captured ? '1' : '0.85';
+        ring.style.opacity = IRIDESCENT ? '1' : captured ? '1' : '0.85';
       }
 
       let tcx = mouse.x, tcy = mouse.y, tw: number, th: number, tr: number;
@@ -434,6 +438,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
       el.style.borderRadius = `${Math.max(0, S.r.x)}px`;
       el.style.opacity = `${clamp(S.op.x, 0, 1)}`;
       el.style.transform = `translate3d(${S.cx.x - w / 2}px, ${S.cy.x - h / 2}px, 0) rotate(${rot}deg)`;
+      if (IRIDESCENT) ring.style.background = sheen(now * 0.022 + (S.cx.x + S.cy.x) * 0.35);
 
       // --- the warp rides with the bubble the whole time, so it is already there when you reach something (no fade-in, no wait).
       // It is small and subtle under the little free bubble, and opens up to a patch the size of the item's bubble when captured.
@@ -503,7 +508,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
           position: 'absolute',
           inset: 0,
           boxSizing: 'border-box',
-          padding: 1.25,
+          padding: IRIDESCENT ? 2 : 1.25,
           borderRadius: 'inherit',
           background: RING_GRADIENT,
           opacity: 0.85,
