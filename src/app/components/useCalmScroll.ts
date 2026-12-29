@@ -35,22 +35,38 @@ export function useCalmScroll(ref: RefObject<HTMLElement | null>, enabled: boole
       return false;
     };
 
+    let lastSet = -1; // where this glide last put the page, to notice when something else moves it
+    const stop = () => {
+      gliding = false;
+      lastSet = -1;
+      el.style.scrollBehavior = '';
+    };
+
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      // let go the moment the glide shouldn't be in charge: a case study opened, the page was moved by something else
+      // (a link, the back-to-top button, a route change), or the page got shorter than where the glide was headed
+      if (!enabledRef.current || (lastSet >= 0 && Math.abs(el.scrollTop - lastSet) > 3)) {
+        target = el.scrollTop;
+        stop();
+        return;
+      }
+      target = Math.max(0, Math.min(max(), target));
       const diff = target - el.scrollTop;
       if (Math.abs(diff) < 0.5) {
         el.scrollTop = target;
-        gliding = false;
-        el.style.scrollBehavior = '';
+        stop();
         return;
       }
       el.scrollTop += diff * (1 - Math.exp(-dt * GLIDE));
+      lastSet = el.scrollTop;
       raf = requestAnimationFrame(tick);
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (!enabledRef.current || e.ctrlKey || e.defaultPrevented) return;
+      if (!enabledRef.current) { if (gliding) { target = el.scrollTop; stop(); } return; }
+      if (e.ctrlKey || e.defaultPrevented) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways swipes are left alone
       if (canScrollInside(e.target as Element | null, e.deltaY)) return;
       e.preventDefault();
@@ -62,6 +78,7 @@ export function useCalmScroll(ref: RefObject<HTMLElement | null>, enabled: boole
       target = Math.max(0, Math.min(max(), target + dy));
       if (!gliding) {
         gliding = true;
+        lastSet = el.scrollTop;
         el.style.scrollBehavior = 'auto'; // the page's own smooth-scroll would fight the glide
         last = performance.now();
         raf = requestAnimationFrame(tick);
