@@ -3,8 +3,8 @@ import { useEffect, useRef, type RefObject } from 'react';
 // Makes mouse-wheel and trackpad scrolling feel slower and calmer: each flick moves the page a bit less than normal,
 // and the page glides to where it is headed instead of jumping. Desktop pointers only, off for anyone who prefers
 // reduced motion, and off while a case study is open (those scroll on their own).
-const SPEED = 0.55; // share of the normal scroll distance
-const MAX_STEP = 90; // a single hard flick can't throw the page further than this many px
+const SPEED = 0.7; // share of the normal scroll distance
+const MAX_STEP = 110; // a single hard flick can't throw the page further than this many px
 const GLIDE = 5.5; // higher = catches up with the target faster (about 0.6s to settle at 5.5)
 
 export function useCalmScroll(ref: RefObject<HTMLElement | null>, enabled: boolean) {
