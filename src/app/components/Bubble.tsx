@@ -1,5 +1,6 @@
-import { motion } from 'motion/react';
-import { useMemo, RefObject, useState } from 'react';
+import { motion, usePresence } from 'motion/react';
+import { useMemo, useEffect, useRef, RefObject, useState } from 'react';
+import { burst, BURST_MS } from './BubbleCursor';
 
 interface BubbleProps {
   text: string;
@@ -14,6 +15,27 @@ interface BubbleProps {
 
 export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, href, slot = 0 }: BubbleProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const [isPresent, safeToRemove] = usePresence();
+  const pillRef = useRef<HTMLDivElement>(null);
+  const [gone, setGone] = useState(false);
+
+  // When the tag is removed it pops like the cursor bubble: a quick swell, then a ring, dashes and droplets burst out
+  useEffect(() => {
+    if (isPresent) return;
+    const reduce = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !pillRef.current) { safeToRemove?.(); return; }
+    const SWELL = 90;
+    const t1 = window.setTimeout(() => {
+      const r = pillRef.current?.getBoundingClientRect();
+      if (r) {
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        burst(cx, cy, r.width, r.height, r.height / 2, cx, cy);
+      }
+      setGone(true);
+    }, SWELL);
+    const t2 = window.setTimeout(() => safeToRemove?.(), SWELL + BURST_MS + 40);
+    return () => { window.clearTimeout(t1); window.clearTimeout(t2); };
+  }, [isPresent, safeToRemove]);
 
   // Scale down initial bubble positions on small screens so they stay within bounds
   // On phones tags are centered on their spot (so they can't run off the right edge) and spread more vertically
@@ -53,21 +75,18 @@ export function Bubble({ text, x, y, delay, hasArrow = false, constraintRef, hre
       }}
       initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      // pop: a quick, soft swell, then shrink and fade out
-      exit={{
-        opacity: [1, 1, 0],
-        scale: [1, 1.1, 0.55],
-        transition: { duration: 0.4, times: [0, 0.3, 1], ease: ['easeOut', 'easeIn'] },
-      }}
+      // pop: a quick swell here; the burst itself is drawn by the effect above
+      exit={{ scale: 1.1, transition: { duration: 0.09, ease: 'easeOut' } }}
       transition={{
         opacity: { duration: 0.8, delay, ease: "easeOut" },
         scale: { duration: 0.8, delay, ease: "backOut" },
         rotate: { duration: 0.8, delay, ease: "backOut" },
       }}
       className="absolute z-20 pointer-events-auto"
-      style={{ left: '50%', top: '50%', marginLeft: scaledX, marginTop: scaledY, ...(isSmall ? { translate: '-50% -50%' } : {}) }}
+      style={{ left: '50%', top: '50%', marginLeft: scaledX, marginTop: scaledY, opacity: gone ? 0 : undefined, ...(isSmall ? { translate: '-50% -50%' } : {}) }}
     >
       <motion.div
+        ref={pillRef}
         animate={{
           y: [0, -floatY, 0],
           x: [0, floatX, 0, -floatX, 0],

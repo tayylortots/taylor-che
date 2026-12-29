@@ -31,8 +31,8 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 
 // The "pop" when you click: the bubble swells, then bursts. A thin ring snaps outward, short dashes fly off the
 // bubble's edge, and (for small bubbles) a few droplets scatter from the pointer.
-const BURST_MS = 400;
-function burst(cx: number, cy: number, w: number, h: number, r: number, px: number, py: number) {
+export const BURST_MS = 400;
+export function burst(cx: number, cy: number, w: number, h: number, r: number, px: number, py: number) {
   const base = 'position:fixed;left:0;top:0;pointer-events:none;z-index:9999;';
   const ease = 'cubic-bezier(0.12, 0.75, 0.25, 1)';
   const done = (a: Animation, n: HTMLElement) => a.finished.then(() => n.remove(), () => n.remove());
