@@ -177,21 +177,21 @@ function fullyInView(el: HTMLElement, r: DOMRect, now: number) {
 }
 
 // Greys from the site (#e5e5e5 borders, #afafaf icons). Kept light so it reads as a bubble's edge. No colour, just a soft sheen.
-// Soap-bubble outline: a thin, mostly clear ring with a soft white highlight on one side and a single faint tint on the other.
+// Soap-bubble outline: a thin, even ring with a single faint tint on one side (no shine or highlights).
 // Only that tint changes hue (slowly, between pink, lilac and blue), and the whole ring turns gently as you move.
 const IRIDESCENT = true;
 const sheen = (deg: number, hue: number) =>
-  `conic-gradient(from ${deg.toFixed(1)}deg, #f7f7f7 0deg, #e2e2e2 80deg, hsl(${hue.toFixed(0)}, 38%, 84%) 150deg, #e2e2e2 220deg, #fbfbfb 290deg, #f7f7f7 360deg)`;
+  `conic-gradient(from ${deg.toFixed(1)}deg, #e2e2e2 0deg, #e2e2e2 80deg, hsl(${hue.toFixed(0)}, 38%, 84%) 150deg, #e2e2e2 220deg, #e2e2e2 360deg)`;
 const RING_GRADIENT = 'linear-gradient(135deg, #efefef 0%, #bdbdbd 48%, #e3e3e3 100%)';
 const FREE_STYLE = {
-  background: 'linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(140,140,140,0.08) 100%)',
+  background: 'rgba(140,140,140,0.05)',
   border: 'none',
-  boxShadow: '0 4px 16px rgba(0,0,0,0.05), inset 0 2px 4px rgba(255,255,255,0.55)',
+  boxShadow: '0 4px 16px rgba(0,0,0,0.05)',
 };
 const CAPTURED_STYLE = {
   background: 'rgba(140,140,140,0.045)',
   border: 'none',
-  boxShadow: '0 6px 24px rgba(0,0,0,0.06), inset 0 0 0 1px rgba(255,255,255,0.55)',
+  boxShadow: '0 6px 24px rgba(0,0,0,0.06)',
 };
 
 export function BubbleCursor({ active = true, gone = false }: { active?: boolean; gone?: boolean }) {
