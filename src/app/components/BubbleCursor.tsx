@@ -153,6 +153,29 @@ const canWarp = () =>
   typeof CSS !== 'undefined' &&
   (CSS.supports?.('backdrop-filter', 'url(#a)') || CSS.supports?.('-webkit-backdrop-filter', 'url(#a)'));
 
+// ---- only react to things that are completely in view: inside the window and inside any scrolling or clipped panel around them
+const VIS_TOL = 2;
+const clipCache = new WeakMap<HTMLElement, { at: number; list: HTMLElement[] }>();
+function clippers(el: HTMLElement, now: number) {
+  const hit = clipCache.get(el);
+  if (hit && now - hit.at < 800) return hit.list;
+  const list: HTMLElement[] = [];
+  for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+    const cs = getComputedStyle(p);
+    if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') list.push(p);
+  }
+  clipCache.set(el, { at: now, list });
+  return list;
+}
+function fullyInView(el: HTMLElement, r: DOMRect, now: number) {
+  let l = 0, t = 0, rt = window.innerWidth, b = window.innerHeight;
+  for (const c of clippers(el, now)) {
+    const cr = c.getBoundingClientRect();
+    l = Math.max(l, cr.left); t = Math.max(t, cr.top); rt = Math.min(rt, cr.right); b = Math.min(b, cr.bottom);
+  }
+  return r.left >= l - VIS_TOL && r.top >= t - VIS_TOL && r.right <= rt + VIS_TOL && r.bottom <= b + VIS_TOL;
+}
+
 // Greys from the site (#e5e5e5 borders, #afafaf icons). Kept light so it reads as a bubble's edge. No colour, just a soft sheen.
 const RING_GRADIENT = 'linear-gradient(135deg, #efefef 0%, #bdbdbd 48%, #e3e3e3 100%)';
 const FREE_STYLE = {
@@ -192,16 +215,17 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
     if (!reduce && warpOk) setWarpUrl(getWarpMap());
 
     const mouse = { x: -100, y: -100, seen: false, inside: true, down: false };
-    const S = { cx: spring(-100), cy: spring(-100), w: spring(MIN_SIZE), h: spring(MIN_SIZE), r: spring(MIN_SIZE / 2), op: spring(0), wx: spring(-100), wy: spring(-100), ws: spring(0) };
+    const S = { cx: spring(-100), cy: spring(-100), w: spring(MIN_SIZE), h: spring(MIN_SIZE), r: spring(MIN_SIZE / 2), op: spring(0), wx: spring(-100), wy: spring(-100), ws: spring(0), wd: spring(30) };
     let list: HTMLElement[] = [];
     let listAt = -1e9;
     let mode: 'free' | 'captured' = 'free';
     let smallCaptured = false;
-    let dwellAt = 0; // when the pointer settled on the current item
     let lastHitEl: Element | null = null; // what the bubble is wrapping right now
     let poppedEl: Element | null = null; // after a pop, the bubble stays gone until the pointer leaves this
     let last = performance.now();
     let raf = 0;
+    let introAt = -1;
+    const INTRO_MS = 1500;
 
     const onMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
@@ -211,6 +235,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         mouse.seen = true;
         S.cx.x = e.clientX;
         S.cy.x = e.clientY;
+        introAt = performance.now(); // the first time the bubble shows up, it gets blown above the cursor
       }
     };
     const onLeave = () => { mouse.inside = false; };
@@ -269,6 +294,7 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         if (r.width < 8 || r.height < 8) continue;
         const area = r.width * r.height;
         if (area > maxArea) continue;
+        if (!fullyInView(t, r, now)) continue; // cut off by the window or a scrolling panel: leave it alone
         const dx = Math.max(r.left - mouse.x, 0, mouse.x - r.right);
         const dy = Math.max(r.top - mouse.y, 0, mouse.y - r.bottom);
         const d = Math.hypot(dx, dy);
@@ -310,7 +336,6 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
           S.h.v += nextMode === 'captured' ? -50 : 30;
         }
         mode = nextMode;
-        dwellAt = now;
         const st = captured ? CAPTURED_STYLE : FREE_STYLE;
         el.style.background = st.background;
         el.style.border = st.border;
@@ -346,6 +371,18 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         const s = MIN_SIZE + (MAX_SIZE - MIN_SIZE) * smooth(t);
         tw = th = mouse.down ? s - 4 : s;
         tr = tw / 2;
+        // Intro: the bubble is blown up just above the cursor, floats there a moment so it's noticed, then drifts down onto the tip.
+        if (!reduce && introAt > 0 && !mouse.down) {
+          const k = (now - introAt) / INTRO_MS;
+          if (k < 1) {
+            const inflate = smooth(clamp(k / 0.35, 0, 1)); // 0..0.35: blown up
+            const settle = smooth(clamp((k - 0.6) / 0.4, 0, 1)); // 0.6..1: drifts down and shrinks to its normal size
+            const big = 52 * inflate * (1 - settle) + s * settle;
+            tw = th = Math.max(tw, big);
+            tr = tw / 2;
+            tcy -= 40 * inflate * (1 - settle);
+          } else introAt = -1;
+        }
       }
 
       const posK = captured ? 260 : 900, posC = captured ? 22 : 48;
@@ -365,18 +402,24 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
       el.style.opacity = `${clamp(S.op.x, 0, 1)}`;
       el.style.transform = `translate3d(${S.cx.x - w / 2}px, ${S.cy.x - h / 2}px, 0) rotate(${rot}deg)`;
 
-      // --- the warp: after a short dwell, a soft patch fades in under the pointer and glides with it
-      const warpOn = captured && !hidden && !reduce && warpOk && now - dwellAt > 350;
-      const D = clamp(Math.min(tw, th) * 1.15, 60, 100);
-      const minX = tcx - tw / 2 + D / 2, maxX = tcx + tw / 2 - D / 2;
-      const minY = tcy - th / 2 + D / 2, maxY = tcy + th / 2 - D / 2;
-      const wtx = minX > maxX ? tcx : clamp(mouse.x, minX, maxX);
-      const wty = minY > maxY ? tcy : clamp(mouse.y, minY, maxY);
-      if (warpOn && S.ws.x < 0.03) { S.wx.x = wtx; S.wy.x = wty; S.wx.v = S.wy.v = 0; } // fade in right where the pointer is
-      stepSpring(S.wx, wtx, 120, 18, dt);
-      stepSpring(S.wy, wty, 120, 18, dt);
-      stepSpring(S.ws, warpOn ? 1 : 0, 70, 14, dt);
+      // --- the warp rides with the bubble the whole time, so it is already there when you reach something (no fade-in, no wait).
+      // It is small and subtle under the little free bubble, and opens up to a patch the size of the item's bubble when captured.
+      const warpShow = mouse.seen && mouse.inside && !hidden && !reduce && warpOk;
+      const dT = captured ? clamp(Math.min(tw, th) * 1.15, 60, 100) : clamp(tw * 1.8, 22, 80);
+      let wtx = S.cx.x, wty = S.cy.x;
+      if (captured) {
+        const minX = tcx - tw / 2 + dT / 2, maxX = tcx + tw / 2 - dT / 2;
+        const minY = tcy - th / 2 + dT / 2, maxY = tcy + th / 2 - dT / 2;
+        wtx = minX > maxX ? tcx : clamp(mouse.x, minX, maxX);
+        wty = minY > maxY ? tcy : clamp(mouse.y, minY, maxY);
+      }
+      if (S.ws.x < 0.03 && warpShow) { S.wx.x = wtx; S.wy.x = wty; S.wx.v = S.wy.v = 0; S.wd.x = dT; S.wd.v = 0; } // start exactly under the pointer
+      stepSpring(S.wx, wtx, 600, 40, dt);
+      stepSpring(S.wy, wty, 600, 40, dt);
+      stepSpring(S.wd, dT, 420, 30, dt);
+      stepSpring(S.ws, warpShow ? 1 : 0, 500, 40, dt);
       const wsv = clamp(S.ws.x, 0, 1);
+      const D = Math.max(2, S.wd.x);
       if (wsv < 0.02) {
         warp.style.visibility = 'hidden';
       } else {
