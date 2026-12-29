@@ -8,9 +8,9 @@ import { createPortal } from 'react-dom';
 
 const TARGETS =
   'a[href], button, summary, [role="button"], label[for], [class*="cursor-pointer"], [class*="cursor-zoom"]';
-const RANGE = 200; // px away from a target at which the bubble starts to react
+const RANGE = 150; // px away from a target at which the bubble starts to react
 const MIN_SIZE = 12;
-const MAX_SIZE = 44;
+const MAX_SIZE = 40;
 const PAD = 8; // how far the captured bubble wraps past the element's edge, the same on every side and for every element
 const RADIUS = 20; // one corner radius for everything that isn't already a pill
 
@@ -225,6 +225,11 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
     let last = performance.now();
     let raf = 0;
     let introAt = -1;
+    let prevX = -100, prevY = -100, speed = 0;
+    let candEl: Element | null = null, candSince = 0;
+    let heldEl: HTMLElement | null = null, heldAt = 0;
+    const CAPTURE_DELAY_MS = 150;
+    const RELEASE_GRACE_MS = 120;
     const INTRO_MS = 3200;
 
     const onMove = (e: MouseEvent) => {
@@ -326,8 +331,32 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
       }
       const hidden = !!poppedEl;
       if (hidden) hit = null;
-      lastHitEl = hit && hit.d === 0 ? hit.t : null;
-      const captured = !!hit && hit.d === 0;
+
+      // Calm mode: sweeping the mouse around shouldn't make the bubble jump from thing to thing.
+      // It only grabs something once the pointer has slowed down and settled on it, and it lets go with a short grace period.
+      const moved = Math.hypot(mouse.x - prevX, mouse.y - prevY);
+      prevX = mouse.x; prevY = mouse.y;
+      speed += (moved / Math.max(1, dt * 1000) - speed) * Math.min(1, dt * 12); // px per ms, smoothed
+      let captured = !!hit && hit.d === 0;
+      if (captured && hit) {
+        if (hit.t !== candEl) { candEl = hit.t; candSince = now; }
+        const settled = now - candSince >= CAPTURE_DELAY_MS && speed < 0.45;
+        if (settled || (mode === 'captured' && hit.t === heldEl)) { heldEl = hit.t; heldAt = now; }
+        else captured = false;
+      } else {
+        candEl = null;
+        // a short grace period before letting go, so brushing past an edge doesn't flicker
+        if (mode === 'captured' && heldEl && heldEl.isConnected && now - heldAt < RELEASE_GRACE_MS && !hidden) {
+          const hr = heldEl.getBoundingClientRect();
+          const m = 14;
+          if (mouse.x >= hr.left - m && mouse.x <= hr.right + m && mouse.y >= hr.top - m && mouse.y <= hr.bottom + m) {
+            captured = true;
+            hit = { t: heldEl, r: hr, d: 0 } as typeof hit;
+          }
+        }
+        if (!captured) heldEl = null;
+      }
+      lastHitEl = captured && hit ? hit.t : null;
       const nextMode = captured ? 'captured' : 'free';
       if (nextMode !== mode) {
         // a small squash as the bubble grabs or lets go
@@ -368,7 +397,8 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         if (now < swellUntil) { tw += 10; th += 10; }
       } else {
         const t = hit ? 1 - clamp(hit.d / RANGE, 0, 1) : 0;
-        const s = MIN_SIZE + (MAX_SIZE - MIN_SIZE) * smooth(t);
+        const calm = 1 - clamp(speed / 1.6, 0, 0.6); // moving fast: stays small and quiet
+        const s = MIN_SIZE + (MAX_SIZE - MIN_SIZE) * smooth(t) * calm;
         tw = th = mouse.down ? s - 4 : s;
         tr = tw / 2;
         // Intro: the bubble is blown up just above the cursor, floats there a moment so it's noticed, then drifts down onto the tip.
@@ -385,8 +415,8 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         }
       }
 
-      const posK = captured ? 260 : 900, posC = captured ? 22 : 48;
-      const sizeK = captured ? 320 : 300, sizeC = reduce ? 36 : captured ? 14 : 18;
+      const posK = captured ? 170 : 900, posC = captured ? 20 : 48;
+      const sizeK = captured ? 220 : 170, sizeC = reduce ? 36 : captured ? 16 : 20;
       stepSpring(S.cx, tcx, posK, posC, dt);
       stepSpring(S.cy, tcy, posK, posC, dt);
       stepSpring(S.w, tw, sizeK, sizeC, dt);
