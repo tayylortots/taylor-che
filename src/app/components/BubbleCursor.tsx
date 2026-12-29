@@ -194,7 +194,9 @@ const CAPTURED_STYLE = {
   boxShadow: '0 6px 24px rgba(0,0,0,0.06), inset 0 0 0 1px rgba(255,255,255,0.55)',
 };
 
-export function BubbleCursor({ active = true }: { active?: boolean }) {
+export function BubbleCursor({ active = true, gone = false }: { active?: boolean; gone?: boolean }) {
+  const goneRef = useRef(gone); // true while the visitor is in the footer: the bubble pops and the normal cursor shows
+  goneRef.current = gone;
   const ref = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const warpRef = useRef<HTMLDivElement>(null);
@@ -230,6 +232,10 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
     let last = performance.now();
     let raf = 0;
     let introAt = -1;
+    let wasGone = false;
+    let inflateAt = -1, goneDone = false, inflating = false;
+    const INFLATE_MS = 1100;
+    const POP_SIZE = 76;
     let capturedAt = 0;
     let prevX = -100, prevY = -100, speed = 0;
     let candEl: Element | null = null, candSince = 0;
@@ -335,8 +341,24 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
         const stillOn = !!pr && mouse.x >= pr.left && mouse.x <= pr.right && mouse.y >= pr.top && mouse.y <= pr.bottom;
         if (!stillOn) poppedEl = null;
       }
-      const hidden = !!poppedEl;
-      if (hidden) hit = null;
+      // Reaching the footer: the bubble slowly swells bigger, then pops for good (until they leave), leaving only the normal cursor.
+      if (goneRef.current && !wasGone) {
+        const visible = mouse.seen && mouse.inside && S.op.x > 0.3 && !poppedEl && !reduce;
+        if (visible) { inflateAt = now; goneDone = false; } else { inflateAt = -1; goneDone = true; }
+      }
+      if (!goneRef.current) {
+        if (wasGone && !reduce) { introAt = now; S.cx.x = mouse.x; S.cy.x = mouse.y; } // back on the white: it's blown again, just above the cursor
+        inflateAt = -1; goneDone = false;
+      }
+      wasGone = goneRef.current;
+      inflating = goneRef.current && inflateAt > 0 && !goneDone;
+      if (inflating && now - inflateAt >= INFLATE_MS) {
+        burst(S.cx.x, S.cy.x, Math.max(2, S.w.x), Math.max(2, S.h.x), Math.max(0, S.r.x), S.cx.x, S.cy.x);
+        S.op.x = 0; S.op.v = 0; S.ws.x = 0; S.ws.v = 0;
+        goneDone = true; inflating = false;
+      }
+      const hidden = !!poppedEl || (goneRef.current && goneDone);
+      if (hidden || inflating) hit = null; // no capturing while it swells
 
       // Calm mode: sweeping the mouse around shouldn't make the bubble jump from thing to thing.
       // It only grabs something once the pointer has slowed down and settled on it, and it lets go with a short grace period.
@@ -419,12 +441,17 @@ export function BubbleCursor({ active = true }: { active?: boolean }) {
             tcy -= 40 * inflate * (1 - settle);
           } else introAt = -1;
         }
+        if (inflating) {
+          const kk = clamp((now - inflateAt) / INFLATE_MS, 0, 1);
+          tw = th = Math.max(tw, 12 + (POP_SIZE - 12) * smooth(kk));
+          tr = tw / 2;
+        }
       }
 
       // Capturing is slow and soft, like blowing a bubble over the thing: gentle springs with no bounce for the first moments, firmer afterwards so it still follows a scroll.
       const blow = captured ? clamp((now - capturedAt) / 1400, 0, 1) : 1;
       const posK = captured ? 28 + 142 * blow : 900, posC = captured ? 10 + 10 * blow : 48;
-      const sizeK = captured ? 20 + 200 * blow : 170, sizeC = reduce ? 36 : captured ? 8.5 + 7.5 * blow : 20;
+      const sizeK = inflating ? 90 : captured ? 20 + 200 * blow : 170, sizeC = reduce ? 36 : captured ? 8.5 + 7.5 * blow : 20;
       stepSpring(S.cx, tcx, posK, posC, dt);
       stepSpring(S.cy, tcy, posK, posC, dt);
       stepSpring(S.w, tw, sizeK, sizeC, dt);
