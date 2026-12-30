@@ -28,6 +28,8 @@ function loadHero(): { stage: HeroStage; bubbles: any[] } {
 
 export default function App() {
   const [stage, setStage] = useState<HeroStage>(() => loadHero().stage);
+  // the bubble is only blown up on the first screen: if a refresh lands past "click me", it just appears
+  const [introOnLoad] = useState(() => loadHero().stage === 'initial' && !window.location.pathname.startsWith('/work'));
   const [isHoveringChar, setIsHoveringChar] = useState(false);
   const [visibleBubbles, setVisibleBubbles] = useState<any[]>(() => loadHero().bubbles);
 
@@ -217,7 +219,7 @@ export default function App() {
     <div
       className="relative w-full h-dvh bg-[#f0f0f0] overflow-hidden flex items-center justify-center cursor-default"
     >
-      <BubbleCursor active={!isPopupOpen} gone={footerRevealed} />
+      <BubbleCursor active={!isPopupOpen} gone={footerRevealed} intro={introOnLoad} />
 
       {/* Main Card */}
       <motion.div
