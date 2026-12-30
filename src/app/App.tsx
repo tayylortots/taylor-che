@@ -176,7 +176,7 @@ export default function App() {
           }
           return prev.slice(0, -1);
         });
-      }, 90);
+      }, 220);
       return;
     }
     setStage('generating');
