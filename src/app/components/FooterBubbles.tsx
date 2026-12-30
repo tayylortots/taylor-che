@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // Slow, flat bubbles that drift in from the left and across the footer and pop one at a time.
-// Drawn on a canvas in a flat style, flat translucent white, like the clouds.
+// Drawn on a canvas in a flat style, thin white outlines only.
 // Click or tap a bubble to pop it. It stays still for anyone who prefers reduced motion.
 
 type Bubble = {
@@ -111,10 +111,12 @@ export function FooterBubbles({ active }: { active: boolean }) {
         const r = b.r * (1 + sw * 0.1);
         if (fade > 0.002) {
           ctx.globalAlpha = fade;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+          // just a thin white outline, like the rings in the pop
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.stroke();
         }
       } else if (b.pop) {
         const bt = Math.min(1, (since - SWELL) / BURST);
