@@ -17,6 +17,7 @@ const BURST = 0.4; // seconds the burst takes
 const BURST_START = SWELL;
 const POP_SECONDS = SWELL + BURST;
 const FADE_IN = 1.6;
+const FOOTER_BEND = 1.8; // the footer is mostly flat color, so the lens is stronger here to read at all
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -282,7 +283,7 @@ export function FooterBubbles({ active }: { active: boolean }) {
           <defs>
             <filter id="footer-warp" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
               <feImage href={warpUrl} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
-              <feDisplacementMap in="SourceGraphic" in2="map" scale={WARP_MAX * 2} xChannelSelector="R" yChannelSelector="G" result="bent" />
+              <feDisplacementMap in="SourceGraphic" in2="map" scale={WARP_MAX * 2 * FOOTER_BEND} xChannelSelector="R" yChannelSelector="G" result="bent" />
               <feGaussianBlur in="bent" stdDeviation="0.0075" />
             </filter>
           </defs>
