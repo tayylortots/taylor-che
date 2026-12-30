@@ -194,7 +194,9 @@ const CAPTURED_STYLE = {
   boxShadow: '0 6px 24px rgba(0,0,0,0.06)',
 };
 
-export function BubbleCursor({ active = true, gone = false }: { active?: boolean; gone?: boolean }) {
+export function BubbleCursor({ active = true, gone = false, intro = true }: { active?: boolean; gone?: boolean; intro?: boolean }) {
+  const introRef = useRef(intro); // false after a refresh once the click-me screen is past: the bubble just appears, no blow-up
+  introRef.current = intro;
   const goneRef = useRef(gone); // true while the visitor is in the footer: the bubble pops and the normal cursor shows
   goneRef.current = gone;
   const ref = useRef<HTMLDivElement>(null);
@@ -252,7 +254,7 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
         mouse.seen = true;
         S.cx.x = e.clientX;
         S.cy.x = e.clientY;
-        introAt = performance.now(); // the first time the bubble shows up, it gets blown above the cursor
+        if (introRef.current) introAt = performance.now(); // the first time the bubble shows up, it gets blown above the cursor
       }
     };
     const onLeave = () => { mouse.inside = false; };
