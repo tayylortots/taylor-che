@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { getWarpMap, canWarp, WARP_MAX } from './BubbleCursor';
 
 // Slow, flat bubbles that drift in from the left and across the footer and pop one at a time.
 // Drawn on a canvas in a flat style, thin white outlines only.
@@ -7,6 +8,7 @@ import { useEffect, useRef } from 'react';
 type Bubble = {
   x: number; y: number; vy: number; r: number; speed: number; sway: number; swayHz: number; phase: number; popX: number; cy: number;
   pop?: { px: number; py: number; off: number; dashes: { len: number; travel: number }[]; drops: { a: number; dist: number; size: number }[] };
+  wy?: number;
   born: number; popAt: number; poppedAt: number; // seconds on the loop clock; poppedAt < 0 while alive
 };
 
@@ -22,6 +24,9 @@ const burstEase = (t: number) => 1 - (1 - t) ** 3.2;
 
 export function FooterBubbles({ active }: { active: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const warpRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [warpUrl, setWarpUrl] = useState('');
+  const [warpOk] = useState(() => canWarp());
   const activeRef = useRef(active);
   const kickRef = useRef<() => void>(() => {});
   activeRef.current = active;
@@ -36,6 +41,7 @@ export function FooterBubbles({ active }: { active: boolean }) {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    if (warpOk) setWarpUrl(getWarpMap());
 
     let W = 0, H = 0, dpr = 1;
     const resize = () => {
@@ -102,6 +108,7 @@ export function FooterBubbles({ active }: { active: boolean }) {
       const x = b.x;
       const y = b.y + Math.sin(clock * b.swayHz * Math.PI * 2 + b.phase) * b.sway;
       b.cy = y; // where it is on screen right now, for clicks
+      b.wy = y;
       const fade = Math.min(1, age / FADE_IN);
       const since = b.poppedAt < 0 ? -1 : clock - b.poppedAt;
       ctx.save();
@@ -188,9 +195,28 @@ export function FooterBubbles({ active }: { active: boolean }) {
         drawBubble(b);
       }
 
+      // each live bubble bends what is behind it, in proportion to its own size
+      const pool = warpRefs.current;
+      let slot = 0;
+      for (const b of bubbles) {
+        const el = pool[slot];
+        if (!el || b.wy === undefined) continue;
+        slot++;
+        const since = b.poppedAt < 0 ? -1 : clock - b.poppedAt;
+        const fade = Math.min(1, (clock - b.born) / FADE_IN);
+        const out = since < 0 ? 1 : Math.max(0, 1 - since / SWELL);
+        const D = b.r * 2 * 1.15;
+        el.style.visibility = fade * out > 0.02 ? 'visible' : 'hidden';
+        el.style.width = el.style.height = `${D}px`;
+        el.style.opacity = `${fade * out}`;
+        el.style.transform = `translate3d(${b.x - D / 2}px, ${b.wy - D / 2}px, 0)`;
+      }
+      for (; slot < pool.length; slot++) if (pool[slot]) pool[slot]!.style.visibility = 'hidden';
+
       if (bubbles.length === 0 && !activeRef.current) {
         running = false; // nothing left to draw, so stop the loop until the footer is calm again
         ctx.clearRect(0, 0, W, H);
+        warpRefs.current.forEach((el) => { if (el) el.style.visibility = 'hidden'; });
         return;
       }
       raf = requestAnimationFrame(frame);
@@ -232,5 +258,37 @@ export function FooterBubbles({ active }: { active: boolean }) {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 w-full h-full pointer-events-none z-[12]" />;
+  return (
+    <>
+      {/* invisible patches under each bubble: only what is behind them is bent, feathered to nothing at the edge */}
+      {warpOk && warpUrl && [0, 1, 2].map((i) => (
+        <div
+          key={i}
+          ref={(el) => { warpRefs.current[i] = el; }}
+          aria-hidden
+          className="absolute top-0 left-0 pointer-events-none z-[11]"
+          style={{
+            width: 0, height: 0, borderRadius: '50%', visibility: 'hidden',
+            backdropFilter: 'url(#footer-warp)',
+            WebkitBackdropFilter: 'url(#footer-warp)',
+            maskImage: 'radial-gradient(circle closest-side, #000 55%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(circle closest-side, #000 55%, transparent 100%)',
+            willChange: 'transform, width, height, opacity',
+          }}
+        />
+      ))}
+      {warpOk && warpUrl && (
+        <svg width="0" height="0" style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
+          <defs>
+            <filter id="footer-warp" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+              <feImage href={warpUrl} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
+              <feDisplacementMap in="SourceGraphic" in2="map" scale={WARP_MAX * 2} xChannelSelector="R" yChannelSelector="G" result="bent" />
+              <feGaussianBlur in="bent" stdDeviation="0.0075" />
+            </filter>
+          </defs>
+        </svg>
+      )}
+      <canvas ref={canvasRef} aria-hidden className="absolute inset-0 w-full h-full pointer-events-none z-[12]" />
+    </>
+  );
 }

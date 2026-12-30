@@ -113,9 +113,9 @@ export function burst(cx: number, cy: number, w: number, h: number, r: number, p
 
 // ---- the warp: an invisible, feathered patch under the pointer that very gently bends what's behind it (no disc, no rim)
 const WARP_STRENGTH = 0.17; // how much the middle is magnified
-const WARP_MAX = 0.07;      // largest pull of any pixel, as a fraction of the patch width (matches the map below)
+export const WARP_MAX = 0.07;      // largest pull of any pixel, as a fraction of the patch width (matches the map below)
 let warpMapUrl = '';
-function getWarpMap() {
+export function getWarpMap() {
   if (warpMapUrl || typeof document === 'undefined') return warpMapUrl;
   // Displacement map: red = x pull, green = y pull (128 = none). The middle reads from slightly nearer the centre
   // (a soft magnify) and the pull eases to nothing at the edge so there is no visible seam.
@@ -149,7 +149,7 @@ function getWarpMap() {
   warpMapUrl = c.toDataURL('image/png');
   return warpMapUrl;
 }
-const canWarp = () =>
+export const canWarp = () =>
   typeof CSS !== 'undefined' &&
   (CSS.supports?.('backdrop-filter', 'url(#a)') || CSS.supports?.('-webkit-backdrop-filter', 'url(#a)'));
 
@@ -471,7 +471,7 @@ export function BubbleCursor({ active = true, gone = false }: { active?: boolean
       // --- the warp rides with the bubble the whole time, so it is already there when you reach something (no fade-in, no wait).
       // It is small and subtle under the little free bubble, and opens up to a patch the size of the item's bubble when captured.
       const warpShow = mouse.seen && mouse.inside && !hidden && !reduce && warpOk;
-      const dT = captured ? clamp(Math.min(tw, th) * 1.15, 60, 100) : clamp(tw * 1.8, 22, 80);
+      const dT = captured ? clamp(Math.min(tw, th) * 0.75, 60, 240) : clamp(tw * 1.8, 22, 80); // the bend grows with the item: small buttons get a small patch, big cards a big one
       let wtx = S.cx.x, wty = S.cy.x;
       if (captured) {
         const minX = tcx - tw / 2 + dT / 2, maxX = tcx + tw / 2 - dT / 2;
