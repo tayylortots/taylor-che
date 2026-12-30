@@ -246,10 +246,57 @@ function Gaps() {
       const total = r.height - h;
       p.set(total > 0 ? Math.min(1, Math.max(0, (top - r.top) / total)) : 0);
     };
+    // Snap: when scrolling stops partway through a move, finish it in the direction you were heading,
+    // so the screenshot always rests on a clear view (overview, tabs, close control, taskbar) and never mid-zoom.
+    const STOPS = [0, 0.3, 0.55, 0.72]; // rest views; past the last one nothing moves, so scrolling on is free
+    let last = p.get(), dir = 0, idle = 0, anim = 0, animating = false;
+    const cancelAnim = () => { if (animating) { cancelAnimationFrame(anim); animating = false; } };
+    const settle = () => {
+      const cur = p.get();
+      if (cur >= STOPS[STOPS.length - 1] - 0.004) return;
+      let target = dir >= 0 ? STOPS.find((v) => v >= cur - 0.004) : [...STOPS].reverse().find((v) => v <= cur + 0.004);
+      if (target === undefined) return;
+      if (Math.abs(target - cur) < 0.004) return;
+      const h = sp === window ? window.innerHeight : (sp as HTMLElement).clientHeight;
+      const total = el.getBoundingClientRect().height - h;
+      if (total <= 0) return;
+      const from = sp === window ? window.scrollY : (sp as HTMLElement).scrollTop;
+      const to = from + (target - cur) * total;
+      const t0 = performance.now(), dur = 380;
+      const node = sp === window ? null : (sp as HTMLElement);
+      if (node) node.style.scrollBehavior = 'auto';
+      animating = true;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur);
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const y = from + (to - from) * e;
+        if (node) node.scrollTop = y; else window.scrollTo(0, y);
+        if (t < 1) anim = requestAnimationFrame(step); else { animating = false; if (node) node.style.scrollBehavior = ''; }
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const onScroll = () => {
+      update();
+      const cur = p.get();
+      if (!animating) {
+        if (Math.abs(cur - last) > 0.0005) dir = cur > last ? 1 : -1;
+        clearTimeout(idle);
+        idle = window.setTimeout(settle, 140);
+      }
+      last = cur;
+    };
+    const stop = () => { clearTimeout(idle); cancelAnim(); const n2 = sp === window ? null : (sp as HTMLElement); if (n2) n2.style.scrollBehavior = ''; };
     update();
-    sp.addEventListener('scroll', update, { passive: true });
+    sp.addEventListener('scroll', onScroll, { passive: true });
+    sp.addEventListener('wheel', stop, { passive: true });
+    sp.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('keydown', stop);
     window.addEventListener('resize', update);
-    return () => { sp.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+    return () => {
+      clearTimeout(idle); cancelAnim();
+      sp.removeEventListener('scroll', onScroll); sp.removeEventListener('wheel', stop); sp.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop); window.removeEventListener('resize', update);
+    };
   }, [reduce, p]);
 
   // Camera path (image fractions): overview, tabs, close control, taskbar and desktops
