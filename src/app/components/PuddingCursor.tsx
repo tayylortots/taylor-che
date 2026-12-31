@@ -170,7 +170,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     let popped: Element | null = null, pending = false, swell = 0, mid = [0, 0, 1];
     let target: HTMLElement | null = null, since = 0, held: HTMLElement | null = null, cap = 0, hold = 0, holdV = 0, jolt = 0, cw = TILE, ch = TILE; const box = { w: 0, h: 0, r: 0, x: 0, y: 0 };
     const tip = { x: 0, y: 0, vx: 0, vy: 0 }; let sizeV = 0, hush = intro.on ? 1 : 0, joinedAt = -1e4; // hush: during the opening it only bends what is really there
-    let placed = false, T = Math.random() * 60, stir = 0, turn = 0;
+    let wasFree = bubbleCursor.on, placed = false, T = Math.random() * 60, stir = 0, turn = 0;
     // the masses, measured from the core in units of the pudding's radius; speeds are real speeds, not relative ones
     const home6 = RING.map(([d], j) => ({ a: (j / N) * Math.PI * 2 + (j % 2 ? 0.14 : -0.1), d }));
     const mass = home6.map(({ a, d }) => ({ x: Math.cos(a) * d, y: Math.sin(a) * d, vx: 0, vy: 0 }));
@@ -314,6 +314,11 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       else if (has && has.isConnected) { const c = seen(has).cut; if (c > slack + SCROLL_BUFFER) { pop(has); scrolled = true; } else slack = Math.min(slack, c); }
       // Switched off: nothing follows the pointer. Pointing at a word still makes its bubble jiggle, and its picture opens from the word itself.
       const free = bubbleCursor.on;
+      if (wasFree && !free && size > 0.1 && !popped && !calm) { // however it was switched off, it goes with a pop (a normal click has popped it already)
+        if (held && cap > 0.4) burst(box.x, box.y, box.w * 2, box.h * 2, box.r, mx, my); else burst(mid[0], mid[1], mid[2] * 2, mid[2] * 2, mid[2], mid[0], mid[1]);
+        size = 0; hold = holdV = cap = 0; held = grip = null;
+      }
+      wasFree = free;
       if (!free && looking && !aim && over && !touch && !popped && target?.dataset.word === looking) {
         if (!deep) { deep = t; const b = rests.find((r2) => r2.key === looking); if (b) b.j = 0.045; }
         if (t - deep > OPEN_MS) aim = target;
