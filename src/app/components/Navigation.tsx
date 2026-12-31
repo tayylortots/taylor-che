@@ -44,7 +44,7 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
 }
 
 // The cursor bubble in miniature. Its outline keeps drifting in place, and when the pointer comes near it leans over and swells
-// a little on that side, on a soft spring. Switched off, it lies still with a line through it.
+// a little on that side, on a soft spring. Switched off, a plain rounded pointer takes its place.
 const POINTS = 8, REST = 7.1, NEAR = 130; // NEAR: px at which it starts to notice the pointer
 function outline(t: number, lx: number, ly: number) { // t: time; lx, ly: which way it leans, up to about 1
   const pull = Math.hypot(lx, ly), to = Math.atan2(ly, lx);
@@ -83,8 +83,9 @@ function SmallBubble({ on }: { on: boolean }) {
           <stop offset="0" stopColor="hsl(330 38% 74%)" /><stop offset=".5" stopColor="hsl(270 38% 74%)" /><stop offset="1" stopColor="hsl(210 38% 72%)" />
         </linearGradient>
       </defs>
-      <path ref={path} d={STILL} stroke={on ? 'url(#switch-sheen)' : '#a8a8a8'} strokeWidth="1.25" />
-      {!on && <path d="M3 17L17 3" stroke="#a8a8a8" strokeWidth="1.25" strokeLinecap="round" />}
+      {on
+        ? <path ref={path} d={STILL} stroke="url(#switch-sheen)" strokeWidth="1.25" />
+        : <path d="M3.63 6.80C2.56 3.76 3.76 2.56 6.80 3.63L14.86 6.47C17.55 7.42 17.62 8.75 15.04 9.97L13.95 10.49C12.49 11.18 11.18 12.49 10.49 13.95L9.97 15.04C8.75 17.62 7.42 17.55 6.47 14.86Z" stroke="#949494" strokeWidth="1.25" strokeLinejoin="round" />}
     </svg>
   );
 }
