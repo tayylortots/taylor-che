@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { burst } from './BubbleCursor';
 import { HEADLINE, INK } from './headline';
+import { SHEEN } from './sheen';
 
 // The footer: white, with the links in the hero's typeface and grays, set large. The cursor bubble breaks into a few clear drops here:
 // they wander while nothing is happening, follow the pointer, and run over to whichever link it is on, bending its letters.
@@ -16,7 +17,7 @@ const LINKS = [
 ];
 const BLOB = 1.06; // the drops, in letter heights: well larger than the words, so they read as one big soft shape
 const PADDING = 130;    // room around the words for the drops, px
-const OUTLINE = 1.2;
+const OUTLINE = 1.25;
 
 // each drop: size (in letter heights), place along the word (-1 to 1), stiffness, bounce
 const DROPS = [
@@ -37,6 +38,7 @@ float field(vec2 p){float d=length(p-D[0].xy)-D[0].z;for(int i=1;i<5;i++)d=smin(
   // a slow swell along the skin, so no stretch of it is ever a plain arc
   return d+H*.045*(sin(p.x/H*1.9+T*.8)+sin(p.y/H*2.4-T*.65)+.7*sin((p.x-p.y)/H*1.3+T*.5));}
 float word(vec2 p){vec2 u=p/R;return (u.x<0.||u.x>1.||u.y<0.||u.y>1.)?0.:texture2D(S,u).a;}
+${SHEEN}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
   float d=field(p);
@@ -50,10 +52,8 @@ void main(){
   vec3 lav=vec3(.62,.56,.80),warm=vec3(.93,.80,.66);
   vec3 col=ink3(p.x+o.x)*a;float al=a,skin=in1*min(1.,ON*2.);
   float fr=max(r-a,0.)*.55,fb=max(b-a,0.)*.55;col+=lav*fr+warm*fb*(1.-fr);al=min(1.,al+fr+fb*(1.-fr)); // the faintest color where the light splits
-  vec2 m=(D[0].xy+D[2].xy+D[4].xy)/3.;float an=atan(p.y-m.y,p.x-m.x)-T*.5;
-  float g1=.5+.5*cos(an),g2=.5+.5*cos(an-2.2),g3=.5+.5*cos(an-4.3);g1*=g1;g2*=g2;g3*=g3*g3;float gs=g1+g2+g3+.001;
-  vec3 ink=(vec3(.67,.67,.68)*g1+vec3(.745,.69,.875)*g2+vec3(.86,.855,.89)*g3)/gs;
-  float ln=smoothstep(-(${OUTLINE.toFixed(1)}+.8)*DP,-(${OUTLINE.toFixed(1)}-.3)*DP,d)*in1*ON*(g1*.9+g2*.95+g3*.75)/gs;
+  vec2 m=(D[0].xy+D[2].xy+D[4].xy)/3.;vec3 ink=sheen(atan(p.y-m.y,p.x-m.x),T);
+  float ln=smoothstep(-(${OUTLINE.toFixed(2)}+.8)*DP,-(${OUTLINE.toFixed(2)}-.3)*DP,d)*in1*ON;
   col+=vec3(1.-al); // the footer's own white, so the plain words underneath don't show through
   gl_FragColor=vec4(mix(col,ink,ln)*skin,skin);
 }`;
