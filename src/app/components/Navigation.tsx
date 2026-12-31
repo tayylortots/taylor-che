@@ -16,6 +16,7 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
       className="absolute top-[40px] left-0 right-0 flex justify-center z-50 pointer-events-auto"
     >
       <div
+        data-menu
         className="flex gap-[10px] items-center justify-center p-[8px] relative rounded-[60px] border border-[#e5e5e5] bg-white/50 backdrop-blur-sm"
         style={{
           backgroundImage: "linear-gradient(100.227deg, rgba(255, 255, 255, 0.2) 8.6627%, rgba(255, 255, 255, 0) 105.84%)"

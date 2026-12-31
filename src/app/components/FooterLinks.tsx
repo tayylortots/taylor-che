@@ -1,0 +1,172 @@
+import { useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
+import { burst } from './BubbleCursor';
+import { HEADLINE, INK } from './headline';
+
+// The footer: white, with the links in the hero's typeface and grays, set large. The cursor bubble breaks into a few clear drops here:
+// they wander while nothing is happening, follow the pointer, and run over to whichever link it is on, bending its letters.
+// The words are real links. A canvas on top draws just the blob and what is bent inside it.
+
+const LINKS = [
+  { title: 'Email', url: 'mailto:taylorjche@gmail.com' },
+  { title: 'Resume', url: '/TaylorChe_Resume.pdf' },
+  { title: 'LinkedIn', url: 'https://www.linkedin.com/in/taylor-che/' },
+  { title: 'Instagram', url: 'https://www.instagram.com/tayylor.tots/' },
+  { title: 'Behance', url: 'https://www.behance.net/taylorche' },
+];
+const BLOB = 1.06; // the drops, in letter heights: well larger than the words, so they read as one big soft shape
+const PADDING = 130;    // room around the words for the drops, px
+const OUTLINE = 1.2;
+
+// each drop: size (in letter heights), place along the word (-1 to 1), stiffness, bounce
+const DROPS = [
+  { r: 0.74, x: -0.88, k: 52, c: 7.6 },
+  { r: 0.50, x: -0.40, k: 84, c: 9.4 },
+  { r: 0.94, x: 0.14, k: 38, c: 6.6 },
+  { r: 0.54, x: 0.56, k: 70, c: 8.6 },
+  { r: 0.70, x: 0.94, k: 46, c: 7.2 },
+];
+
+const rgb = (i: number) => `vec3(${[1, 3, 5].map((k) => (parseInt(INK[i][1].slice(k, k + 2), 16) / 255).toFixed(4)).join(',')})`;
+const FRAG = `
+precision highp float;
+uniform vec2 R; uniform float DP, T, H, ON; uniform vec3 D[5]; uniform vec2 GX; uniform sampler2D S;
+vec3 ink3(float x){float g=clamp((x-GX.x)/(GX.y-GX.x),0.,1.);return g<.5?mix(${rgb(0)},${rgb(1)},g*2.):mix(${rgb(1)},${rgb(2)},g*2.-1.);} // the headline's grays
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float field(vec2 p){float d=length(p-D[0].xy)-D[0].z;for(int i=1;i<5;i++)d=smin(d,length(p-D[i].xy)-D[i].z,H*.95);
+  // a slow swell along the skin, so no stretch of it is ever a plain arc
+  return d+H*.045*(sin(p.x/H*1.9+T*.8)+sin(p.y/H*2.4-T*.65)+.7*sin((p.x-p.y)/H*1.3+T*.5));}
+float word(vec2 p){vec2 u=p/R;return (u.x<0.||u.x>1.||u.y<0.||u.y>1.)?0.:texture2D(S,u).a;}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
+  float d=field(p);
+  if(d>1.||ON<.01){gl_FragColor=vec4(0.);return;}
+  vec2 h=vec2(1.5*DP,0.),g=vec2(field(p+h.xy)-field(p-h.xy),field(p+h.yx)-field(p-h.yx))/(2.*h.x);
+  // thick glass: hardly bends in the middle, folds the letters over near its edge
+  float s=max(-d,0.),e=exp(-s/(H*.20)),in1=smoothstep(1.,-1.,d);
+  vec2 o=-g*e*H*.30*ON+vec2(sin(p.y/H*2.1+T*.9),cos(p.x/H*1.7-T*.7))*H*.045*(1.-e)*ON;
+  o*=in1;
+  float a=word(p+o),r=word(p+o*1.10),b=word(p+o*.90);
+  vec3 lav=vec3(.62,.56,.80),warm=vec3(.93,.80,.66);
+  vec3 col=ink3(p.x+o.x)*a;float al=a,skin=in1*min(1.,ON*2.);
+  float fr=max(r-a,0.)*.55,fb=max(b-a,0.)*.55;col+=lav*fr+warm*fb*(1.-fr);al=min(1.,al+fr+fb*(1.-fr)); // the faintest color where the light splits
+  vec2 m=(D[0].xy+D[2].xy+D[4].xy)/3.;float an=atan(p.y-m.y,p.x-m.x)-T*.5;
+  float g1=.5+.5*cos(an),g2=.5+.5*cos(an-2.2),g3=.5+.5*cos(an-4.3);g1*=g1;g2*=g2;g3*=g3*g3;float gs=g1+g2+g3+.001;
+  vec3 ink=(vec3(.67,.67,.68)*g1+vec3(.745,.69,.875)*g2+vec3(.86,.855,.89)*g3)/gs;
+  float ln=smoothstep(-(${OUTLINE.toFixed(1)}+.8)*DP,-(${OUTLINE.toFixed(1)}-.3)*DP,d)*in1*ON*(g1*.9+g2*.95+g3*.75)/gs;
+  col+=vec3(1.-al); // the footer's own white, so the plain words underneath don't show through
+  gl_FragColor=vec4(mix(col,ink,ln)*skin,skin);
+}`;
+
+export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop: () => void }) {
+  const zone = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null);
+  const on = useRef(isRevealed); on.current = isRevealed;
+  const wake = useRef(() => {});
+  useEffect(() => { if (isRevealed) wake.current(); }, [isRevealed]);
+
+  useEffect(() => {
+    const cv = canvas.current!, el = zone.current!, gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return;
+    const make = (t: number, s: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.warn('footer shader', gl.getShaderInfoLog(x)); return x; };
+    const p = gl.createProgram()!; gl.attachShader(p, make(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(p, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
+    gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const v = gl.getAttribLocation(p, 'v'); gl.enableVertexAttribArray(v); gl.vertexAttribPointer(v, 2, gl.FLOAT, false, 0, 0);
+    const u = (n: string) => gl.getUniformLocation(p, n), U = { R: u('R'), DP: u('DP'), T: u('T'), H: u('H'), ON: u('ON'), D: u('D'), GX: u('GX') };
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const f of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, f, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, q = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 1, HH = 1, fs = 60, raf = 0, last = 0, T = Math.random() * 40, grow = 0;
+    let at: { x: number; y: number } | null = null, link: HTMLElement | null = null;
+    const drops = DROPS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0 })); let placed = false;
+    const words = Array.from(el.querySelectorAll<HTMLElement>('a'));
+    const label = (a: HTMLElement) => { const r = a.firstElementChild!.getBoundingClientRect(), c = cv.getBoundingClientRect(); return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2, w: r.width, h: r.height, top: r.top - c.top, left: r.left - c.left }; };
+
+    const paint = () => {
+      const r = cv.getBoundingClientRect(); if (r.width < 4) return; W = r.width; HH = r.height; cv.width = Math.round(W * q); cv.height = Math.round(HH * q);
+      const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const x = c.getContext('2d')!; x.scale(q, q);
+      const cs = getComputedStyle(words[0]); fs = parseFloat(cs.fontSize); x.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`; if ('letterSpacing' in x) (x as any).letterSpacing = cs.letterSpacing;
+      const m = x.measureText('x'), asc = m.fontBoundingBoxAscent ?? fs * 0.95, desc = m.fontBoundingBoxDescent ?? fs * 0.25; x.fillStyle = '#000';
+      words.forEach((a) => { const b = label(a); x.fillText(a.textContent!, b.left, b.top + (b.h - asc - desc) / 2 + asc); });
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(U.GX, (W / 2 - fs * 2.1) * q, (W / 2 + fs * 2.1) * q);
+    };
+
+    const buf = new Float32Array(15);
+    const frame = (t: number) => {
+      const dt = Math.min(0.033, Math.max(0, (t - last) / 1000)); last = t; T += calm ? 0 : dt;
+      grow += ((on.current ? 1 : 0) - grow) * Math.min(1, dt * 3.5);
+      const w = link ? label(link) : null, idle = !w && !at;
+      const cx = W / 2 + W * 0.25 * Math.cos(T * 0.26), cy = HH / 2 + HH * 0.25 * Math.sin(T * 0.37);
+      const S = fs * BLOB;
+      DROPS.forEach((d, i) => {
+        const o = drops[i], a = (i / 5) * Math.PI * 2 + T * 0.3; let x: number, y: number, r = d.r * S;
+        if (w) { // spread along the word, never quite still; the drop nearest the pointer leans to it
+          x = w.x + d.x * (w.w / 2) + Math.sin(T * 0.7 + i * 1.7) * S * 0.12; y = w.y + Math.sin(T * 0.85 + i * 2.3) * S * 0.24; r *= 0.92 + 0.14 * Math.sin(T * 0.6 + i * 2.9);
+          if (at) { const near = Math.exp(-(((at.x - x) / (S * 0.9)) ** 2)); y += (at.y - w.y) * 0.5 * near; r *= 1 + near * 0.2; }
+        } else if (at) { const e = S * (0.62 + 0.2 * Math.sin(T * 0.7 + i * 2)); x = at.x + Math.cos(a) * e; y = at.y + Math.sin(a) * e * 0.85; }
+        else { x = cx + Math.cos(a) * S * (0.86 + 0.3 * Math.sin(T * 0.6 + i * 1.8)); y = cy + Math.sin(a) * S * (0.6 + 0.26 * Math.cos(T * 0.5 + i * 2.4)); r *= 0.95; }
+        if (!placed || calm) { o.x = x; o.y = y; o.r = r; o.vx = o.vy = 0; }
+        else { const k = idle ? 14 : d.k, c = idle ? 6 : d.c; for (let n = 0; n < 2; n++) { const h = dt / 2; o.vx += ((x - o.x) * k - o.vx * c) * h; o.vy += ((y - o.y) * k - o.vy * c) * h; o.x += o.vx * h; o.y += o.vy * h; } o.r += (r - o.r) * Math.min(1, dt * 7); }
+        buf[i * 3] = o.x * q; buf[i * 3 + 1] = o.y * q; buf[i * 3 + 2] = o.r * grow * q;
+      });
+      placed = true;
+      gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.DP, q); gl.uniform1f(U.T, T); gl.uniform1f(U.H, fs * BLOB * q); gl.uniform1f(U.ON, Math.min(1, grow * 1.2)); gl.uniform3fv(U.D, buf);
+      gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); // only the part with the blob in it is drawn
+      let l = 1e5, r0 = -1e5, tp = 1e5, bt = -1e5; drops.forEach((o) => { l = Math.min(l, o.x - o.r); r0 = Math.max(r0, o.x + o.r); tp = Math.min(tp, o.y - o.r); bt = Math.max(bt, o.y + o.r); }); const e = S * 0.35;
+      gl.scissor(Math.floor((l - e) * q), Math.floor((HH - bt - e) * q), Math.max(0, Math.ceil((r0 - l + e * 2) * q)), Math.max(0, Math.ceil((bt - tp + e * 2) * q)));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      raf = on.current || grow > 0.02 ? requestAnimationFrame(frame) : 0;
+    };
+    wake.current = () => { if (!raf) { paint(); last = performance.now(); raf = requestAnimationFrame(frame); } };
+
+    const spot = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); at = { x: e.clientX - r.left, y: e.clientY - r.top }; link = (e.target as Element).closest('a'); };
+    const enter = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; spot(e); drops.forEach((o) => { o.vx *= 0.3; o.vy *= 0.3; if (at && !calm) { o.x += (at.x - o.x) * 0.85; o.y += (at.y - o.y) * 0.85; } }); }; // they arrive with the cursor
+    const leave = () => { at = null; link = null; };
+    const down = (e: PointerEvent) => { if (e.pointerType !== 'mouse') spot(e); };
+    const focus = (e: FocusEvent) => { if ((e.target as Element).matches(':focus-visible')) { at = null; link = e.target as HTMLElement; } };
+    el.addEventListener('pointerenter', enter); el.addEventListener('pointermove', spot); el.addEventListener('pointerleave', leave); el.addEventListener('pointerdown', down); el.addEventListener('focusin', focus); el.addEventListener('focusout', leave);
+    const ro = new ResizeObserver(paint); ro.observe(el);
+    let gone = false; const settle = () => { if (!gone) { paint(); if (on.current) wake.current(); } };
+    document.fonts.load("400 40px 'Instrument Sans'").then(() => document.fonts.ready).then(settle);
+    const lost = (e: Event) => { e.preventDefault(); }; cv.addEventListener('webglcontextlost', lost);
+    return () => { gone = true; cancelAnimationFrame(raf); raf = 0; wake.current = () => {}; ro.disconnect(); cv.removeEventListener('webglcontextlost', lost); el.removeEventListener('pointerenter', enter); el.removeEventListener('pointermove', spot); el.removeEventListener('pointerleave', leave); el.removeEventListener('pointerdown', down); el.removeEventListener('focusin', focus); el.removeEventListener('focusout', leave); };
+  }, []);
+
+  const pop = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = e.currentTarget.firstElementChild!.getBoundingClientRect(), w = r.width + 40, h = r.height + 14;
+    burst(r.left + r.width / 2, r.top + r.height / 2, w, h, h / 2, r.left + r.width / 2, r.top + r.height / 2);
+  };
+
+  const small = "font-['Work_Sans'] text-[#767676] text-[13px] sm:text-[16px] leading-normal";
+  const rise = (delay: number) => ({ initial: false as const, animate: { opacity: isRevealed ? 1 : 0, y: isRevealed ? 0 : 14 }, transition: { duration: isRevealed ? 0.8 : 0.3, delay: isRevealed ? delay : 0, ease: 'easeOut' as const } });
+  return (
+    <footer className="absolute inset-0 z-20 overflow-hidden pointer-events-none" style={{ containerType: 'size', visibility: isRevealed ? 'visible' : 'hidden', transition: `visibility 0s ${isRevealed ? '0s' : '.4s'}` }}>
+      <style>{HEADLINE}</style>
+      <div className="absolute inset-x-0 top-0 bottom-[64px] sm:bottom-[72px] flex flex-col items-center justify-center">
+        <motion.p {...rise(0.1)} className="m-0 font-['Work_Sans'] text-[#767676] text-[15px] sm:text-[18px] leading-normal mb-[10px] sm:mb-[14px]">Come say hi! :)</motion.p>
+        <motion.nav
+          ref={zone} aria-label="Links" data-glass="" {...rise(0.25)}
+          className="headline relative w-[min(92cqw,6.4em)] pointer-events-auto flex flex-col items-center"
+          style={{ fontSize: 'min(16.5cqw, 11.8cqh, 116px)', lineHeight: 1.14, letterSpacing: '-.035em', color: INK[1][1], WebkitTextFillColor: 'transparent', WebkitBackgroundClip: 'text', backgroundClip: 'text', backgroundImage: `linear-gradient(90deg, ${INK[0][1]} calc(50% - 2.1em), ${INK[1][1]} 50%, ${INK[2][1]} calc(50% + 2.1em))` }}
+        >
+          {LINKS.map((l) => (
+            <a key={l.title} href={l.url} {...(l.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} onClick={pop} className="block w-full text-center rounded-[20px] outline-offset-[-4px] focus-visible:outline-2 focus-visible:outline-[#767676] [-webkit-tap-highlight-color:transparent]">
+              <span>{l.title}</span>
+            </a>
+          ))}
+          <canvas ref={canvas} aria-hidden="true" className="absolute pointer-events-none max-w-none" style={{ left: -PADDING, top: -PADDING, width: `calc(100% + ${PADDING * 2}px)`, height: `calc(100% + ${PADDING * 2}px)` }} />
+        </motion.nav>
+      </div>
+      <motion.div {...rise(0.4)} className="absolute inset-x-0 bottom-[22px] sm:bottom-[32px] flex justify-center">
+        <button type="button" onClick={onTop} className={`${small} inline-flex items-center gap-[8px] px-[14px] py-[8px] rounded-[60px] bg-transparent border-0 cursor-pointer pointer-events-auto focus-visible:outline-2 focus-visible:outline-[#767676]`}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="#8c8c8c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          back to top
+        </button>
+      </motion.div>
+    </footer>
+  );
+}
