@@ -9,9 +9,12 @@ const HEIGHT = 88;   // px; shorter on small screens
 const FOLD = 2.55;   // how far the glass curls: above about 1.6 the picture turns back on itself near the edge
 const RIPPLE = 0.30; // how uneven the curl is from left to right
 
+// Safari (and every browser on an iPhone) says it can bend what is behind an element, but draws nothing
+const safari = () => /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
+
 export function GlassEdge({ scroller }: { scroller: RefObject<HTMLElement | null> }) {
   const edge = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
-  const [bends] = useState(() => canWarp());
+  const [bends] = useState(() => canWarp() && !safari());
 
   useEffect(() => {
     const el = edge.current!, sc = scroller.current; if (!sc) return;

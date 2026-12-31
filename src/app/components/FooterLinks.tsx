@@ -65,6 +65,7 @@ export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop:
   useEffect(() => { if (isRevealed) wake.current(); }, [isRevealed]);
 
   useEffect(() => {
+    if (window.matchMedia('(hover: none)').matches) return; // touch screens: just the links
     const cv = canvas.current!, el = zone.current!, gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return;
     const make = (t: number, s: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.warn('footer shader', gl.getShaderInfoLog(x)); return x; };

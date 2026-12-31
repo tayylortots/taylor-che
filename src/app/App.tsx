@@ -57,16 +57,15 @@ export default function App() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   useCalmScroll(scrollContainerRef, !isPopupOpen); // slower, gentler wheel scrolling on desktop
   const bubbleContainerRef = useRef<HTMLDivElement>(null);
-  const workSectionRef = useRef<HTMLDivElement>(null);
 
 
-  // One page: the menu scrolls to the work or down to the links in the footer (closing an open case study first)
+  // One page: the menu scrolls to the top or down to the links in the footer (closing an open case study first)
   const glideRef = useRef(0);
   const goTo = (where: 'work' | 'contact', smooth = true) => {
     const el = scrollContainerRef.current;
     if (!el) return;
     // worked out again on every frame, so it still lands right if the page grows on the way (images loading, for one)
-    const goal = () => where === 'contact' ? el.scrollHeight - el.clientHeight : Math.max(0, el.scrollTop + (workSectionRef.current?.getBoundingClientRect().top ?? 0) - el.getBoundingClientRect().top);
+    const goal = () => where === 'contact' ? el.scrollHeight - el.clientHeight : 0;
     cancelAnimationFrame(glideRef.current);
     el.style.scrollBehavior = 'auto';
     const done = () => { cancelAnimationFrame(glideRef.current); el.style.scrollBehavior = ''; el.removeEventListener('wheel', done); el.removeEventListener('touchstart', done); };
@@ -269,7 +268,7 @@ export default function App() {
                 )}
 
                 {/* Section 2 — Work list */}
-                <div ref={workSectionRef} className="relative bg-white min-h-[90vh] z-20">
+                <div className="relative bg-white min-h-[90vh] z-20">
                   <WorkSection isVisible={workSectionRevealed} onPopupChange={setIsPopupOpen} />
                 </div>
 
