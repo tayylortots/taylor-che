@@ -110,11 +110,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleScrollToTop = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  // back to the top of whichever page this is: the home page, or the case study being read
+  const handleScrollToTop = () => goTo('work');
 
   const handleScroll = () => {
     if (!scrollContainerRef.current) return;

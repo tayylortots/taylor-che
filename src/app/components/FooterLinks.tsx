@@ -169,7 +169,7 @@ export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop:
       <motion.div {...rise(0.3 + LINKS.length * 0.16)} className="absolute inset-x-0 bottom-[22px] sm:bottom-[32px] flex justify-center">
         <button type="button" onClick={onTop} className={`${small} inline-flex items-center gap-[8px] px-[14px] py-[8px] rounded-[60px] bg-transparent border-0 cursor-pointer pointer-events-auto focus-visible:outline-2 focus-visible:outline-[#767676]`}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="#8c8c8c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          back to top
+          Back to top
         </button>
       </motion.div>
     </footer>
