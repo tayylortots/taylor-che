@@ -312,8 +312,8 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       const big = !!looking && !!o && !popped && (!!aim || opened); // by mouse it merges with the word's bubble first; keyboard and touch go straight to the picture
       document.documentElement.classList.toggle('has-pudding', ok && !popped); // the normal pointer shows while there is no bubble
       if (big) drift(t);
-      // most pictures open right on top of their word, large enough to cover it; Taylor's floats above, so the name stays readable
-      if (looking) at2 = looking === 'Taylor' ? null : rests.find((r2) => r2.key === looking) || null;
+      // pictures open right on top of their word, large enough to cover it
+      if (looking) at2 = rests.find((r2) => r2.key === looking) || null;
       const cover = at2 ? (at2.w + 22) / RAD : 0;
       const show = !live.current || popped || inGlass ? 0 : (t < swell ? 1.07 : 1) * (big ? Math.max(cover, W < 640 ? 1.8 : looking === 'Taylor' ? 1.78 : 1.66) : over ? 1 : 0) || (hovers && !used && live.current && !popped && !inGlass && HY > -H * 0.35 && (!opening || since0 >= 0) ? 1 : 0);
       if (opening && since0 < 1500 && !big) { if (since0 >= 0) { for (let n = 0; n < 3; n++) { sizeV += ((show - size) * 46 - sizeV * 8.6) * dt / 3; size = Math.max(0, size + sizeV * dt / 3); } } } // blown up: slow at first, a touch too big, then settles
