@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { burst, canWarp, getWarpMap, WARP_MAX } from './BubbleCursor';
 import { INK } from './headline';
+import { SHEEN } from './sheen';
 import photo from 'figma:asset/6cdd6409ae10b18f67dab84eac20a197e8d5b501.png';
 import settings from '../../assets/settings_family.webp';
 import mahjong from '../../assets/mj_game.webp';
@@ -74,12 +75,9 @@ float around(vec2 v,vec4 w,float g,float n){
   d+=.020*(sin(p.x*2.7+T*.55+n*2.1)+sin(p.x*1.4-p.y*3.6-T*.42+n*1.3)+.6*sin(p.x*4.3-T*.7+n));
   return d+(1.-g)*(b.y+.12);
 }
-// the outline: gray, muted lavender, and a stretch of almost clear white, travelling slowly round the edge
-vec4 ring(vec2 w,float n,float low){
-  float a=atan(w.y,w.x)-T*.42+n+.35*sin(T*.31+n),g1=.5+.5*cos(a),g2=.5+.5*cos(a-2.2),g3=.5+.5*cos(a-4.3);
-  g1*=g1;g2*=g2;g3*=g3*g3;float gs=g1+g2+g3+.001;
-  return vec4((vec3(.690,.690,.700)*g1+vec3(.765,.715,.885)*g2+mix(vec3(.985,.980,1.),vec3(.86,.855,.89),low)*g3)/gs,(g1*.95+g2*.98+g3*mix(.30,.85,low))/gs);
-}
+// the outline, in the colors of the site's first bubble cursor
+${SHEEN}
+vec4 ring(vec2 w,float n,float a){return vec4(sheen(atan(w.y,w.x),T+n*4.),a);}
 void main(){
   vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),q=(px-C)/max(RAD,2.),v=O+px;
   float aa=1.2/UN,here=step(2.,RAD),dc=here>.5?field(q)*RAD/UN:9.,dw=9.,wn=0.;vec4 wb=vec4(0.,0.,1.,1.);
@@ -101,7 +99,7 @@ void main(){
   if(see<1.&&mine>0.)for(int i=0;i<5;i++){float a=float(i)*2.4;vec2 u=(v+o+vec2(cos(a),sin(a))*float(i)*.0012*RAD*(1.-CAP)*soft)/HR;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)t+=texture2D(S0,u)*.2;}
   vec3 col=vec3(1.-t.a)+t.rgb;float body=(1.-see)*mine;
   if(PIC>.002){vec2 g=.5+lv/2.12;float k=PIC*mine;col=mix(col,texture2D(S2,g).rgb,k);body=mix(body,1.,k);}
-  vec4 ink=ring(mix(lv,q/max(BOX.xy,.01),CAP),0.,0.);
+  vec4 ink=ring(mix(lv,q/max(BOX.xy,.01),CAP),0.,mix(.9,1.,CAP));
   if(WN>.5)ink=mix(ink,ring((v-wb.xy)/wb.zw,wn*2.1,1.),clamp(.5+.5*(dc-dw)/.3,0.,1.));
   float line=smoothstep(-(LINE+.9*DP)/UN,-(LINE-.5*DP)/UN,d)*ink.a;
   col=mix(col*body,ink.rgb,line);body=line+body*(1.-line);
@@ -115,7 +113,7 @@ const OPEN_MS = 240; // how long the pointer rests in the middle of a word, merg
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const snug = (h: number) => Math.max(0, (h - 36) * 0.08); // room between a word and its bubble: none on small type, a little on large
 const TILE = 360; // the canvas is this big and travels with the cursor; it grows when it wraps something larger
-const OUTLINE = 1.2; // px
+const OUTLINE = 1.25; // px, as on the first one
 const PAD = 10;   // how far it reaches past what it wraps
 const CLICKABLE = 'a[href], button, summary, [role="button"], label[for], [class*="cursor-pointer"], [class*="cursor-zoom"]';
 
