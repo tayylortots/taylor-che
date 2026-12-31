@@ -2,8 +2,10 @@
 // around each special word, then the emoticons, the menu and "Scroll down". Times are ms after the font is ready.
 // Any scroll, tap, click or key skips to the end. It never plays for reduced motion, or when landing on a case study or the footer.
 
+import { bubbleCursor } from './cursorSwitch';
+
 const fine = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const lead = typeof window !== 'undefined' && fine() ? 950 : 150; // touch screens have no cursor bubble, so the words start right away
+const lead = typeof window !== 'undefined' && fine() && bubbleCursor.on ? 950 : 150; // without a cursor bubble (touch screens, or switched off) the words start right away
 
 export const STEP = { word: 62, bubble: 170 };
 export const AT = { words: lead, bubbles: lead + 1700, fizz: lead + 2650, menu: lead + 3050, scroll: lead + 3450, end: lead + 4150 };
