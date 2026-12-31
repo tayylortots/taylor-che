@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { intro } from './intro';
 
 type Tab = 'work' | 'contact';
 
@@ -10,10 +11,10 @@ interface NavigationProps {
 export function Navigation({ activeTab, onTabChange }: NavigationProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: -20 }}
+      initial={intro.on ? false : { opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 0.5 }}
-      className="absolute top-[40px] left-0 right-0 flex justify-center z-50 pointer-events-auto"
+      className="absolute top-[40px] left-0 right-0 flex justify-center z-50 pointer-events-auto intro-menu"
     >
       <div
         data-menu

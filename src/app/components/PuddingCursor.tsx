@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { burst, canWarp, getWarpMap, WARP_MAX } from './BubbleCursor';
 import { INK } from './headline';
+import { AT, STEP, intro } from './intro';
 import { SHEEN } from './sheen';
 import photo from 'figma:asset/6cdd6409ae10b18f67dab84eac20a197e8d5b501.png';
 import settings from '../../assets/settings_family.webp';
@@ -47,6 +48,7 @@ uniform vec2 R, C;               // canvas size, middle of the bubble inside it
 uniform vec2 O, HR;              // where the canvas sits over the hero, and the hero's size
 uniform vec4 NAV;                // the menu: the page shows through there
 uniform float UN, WN, KM;         // one unit in px, are the word bubbles here?, how far bubbles reach for each other
+uniform vec4 WJ; // how much each is still jiggling
 uniform vec4 WB[4]; uniform vec4 WG; // the bubbles resting around words: middle and half size; how grown each is
 uniform float LINE, DP;          // thickness of the outline, screen density
 uniform float SEE, RAD, T, PIC;  // outside the hero?, size, time, how much of the picture shows
@@ -69,10 +71,10 @@ float field(vec2 q){
   return d;
 }
 // a bubble resting around a word: a loose pill whose edge keeps drifting
-float around(vec2 v,vec4 w,float g,float n){
+float around(vec2 v,vec4 w,float g,float n,float j){
   vec2 p=(v-w.xy)/UN,b=w.zw/UN,a=abs(p)-b+b.y;
   float d=length(max(a,0.))+min(max(a.x,a.y),0.)-b.y;
-  d+=.020*(sin(p.x*2.7+T*.55+n*2.1)+sin(p.x*1.4-p.y*3.6-T*.42+n*1.3)+.6*sin(p.x*4.3-T*.7+n));
+  d+=.020*(sin(p.x*2.7+T*.55+n*2.1)+sin(p.x*1.4-p.y*3.6-T*.42+n*1.3)+.6*sin(p.x*4.3-T*.7+n))+j*(sin(p.x*3.1-T*9.+n)+.8*sin(p.x*1.7+p.y*3.+T*7.5));
   return d+(1.-g)*(b.y+.12);
 }
 // the outline, in the colors of the site's first bubble cursor
@@ -82,7 +84,7 @@ void main(){
   vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),q=(px-C)/max(RAD,2.),v=O+px;
   float aa=1.2/UN,here=step(2.,RAD),dc=here>.5?field(q)*RAD/UN:9.,dw=9.,wn=0.;vec4 wb=vec4(0.,0.,1.,1.);
   if(WN>.5){
-    float d0=around(v,WB[0],WG.x,0.),d1=around(v,WB[1],WG.y,1.),d2=around(v,WB[2],WG.z,2.),d3=around(v,WB[3],WG.w,3.);
+    float d0=around(v,WB[0],WG.x,0.,WJ.x),d1=around(v,WB[1],WG.y,1.,WJ.y),d2=around(v,WB[2],WG.z,2.,WJ.z),d3=around(v,WB[3],WG.w,3.,WJ.w);
     dw=d0;wb=WB[0];if(d1<dw){dw=d1;wb=WB[1];wn=1.;}if(d2<dw){dw=d2;wb=WB[2];wn=2.;}if(d3<dw){dw=d3;wb=WB[3];wn=3.;}
   }
   float d=WN>.5?smin(dc,dw,KM):dc;
@@ -138,7 +140,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
       gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const v = gl.getAttribLocation(p, 'v'); gl.enableVertexAttribArray(v); gl.vertexAttribPointer(v, 2, gl.FLOAT, false, 0, 0);
-      for (const k of ['R', 'C', 'O', 'HR', 'NAV', 'SEE', 'RAD', 'T', 'PIC', 'B', 'MID', 'BOX', 'CAP', 'JOLT', 'LINE', 'DP', 'PTR', 'S0', 'S2', 'UN', 'WN', 'KM', 'WB', 'WG']) U[k] = gl.getUniformLocation(p, k);
+      for (const k of ['R', 'C', 'O', 'HR', 'NAV', 'SEE', 'RAD', 'T', 'PIC', 'B', 'MID', 'BOX', 'CAP', 'JOLT', 'LINE', 'DP', 'PTR', 'S0', 'S2', 'UN', 'WN', 'KM', 'WB', 'WG', 'WJ']) U[k] = gl.getUniformLocation(p, k);
       for (const k of [0, 2]) {
         gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
         for (const f of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, f, gl.CLAMP_TO_EDGE);
@@ -148,6 +150,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     };
     const hv = document.createElement('canvas'); hv.setAttribute('aria-hidden', 'true'); hv.dataset.words = ''; hv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none';
     const page = boot(cv), inside = boot(hv); let ok = !!page && !!inside;
+    const hovers = !!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
     const plain = () => { ok = false; cv.style.display = hv.style.display = 'none'; document.documentElement.classList.remove('has-pudding'); };
     if (!ok) plain();
     const lost = (e: Event) => { e.preventDefault(); plain(); };
@@ -158,12 +161,13 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     let poke = 0; // a click squeezes it
     let looking: string | null = null, aim: HTMLElement | null = null, pic = 0, lift = 0, see = 0, touch = false, opened = false, deep = 0; // opened: the picture is showing; deep: since when the pointer has been in the middle of a word
     type Spot = { x: number; y: number; w: number; h: number }; const sheet = { w: 0, h: 0 }, spot: { head: Spot | null; fizz: Spot | null } = { head: null, fizz: null }; let at2: { x: number; y: number; w: number } | null = null, stale = false, movedAt = 0, drawnAt = 0, menuAt = -1e4, nr: DOMRect | undefined;
-    const rests = Object.keys(PEEKS).map((key) => ({ key, g: 0, x: 0, y: 0, w: 1, h: 1 })), born = performance.now() + 500, WB = new Float32Array(16);
+    const rests = Object.keys(PEEKS).map((key) => ({ key, g: 0, v: 0, j: 0, x: 0, y: 0, w: 1, h: 1 })), order = ['Taylor', 'good puzzle', 'messy systems', 'slow crafts'], WB = new Float32Array(16);
     let mx = 0, my = 0, over = false, used = false, size = 0, inHero = false, inGlass = false, lookedAt = 0; // inGlass: over the footer's links, where drops take over from the bubble
     let scrolled = false, grip: HTMLElement | null = null, slack = 0; // popped by scrolling; what it holds, and how much of that was hidden when it took hold
     let popped: Element | null = null, pending = false, swell = 0, mid = [0, 0, 1];
     let target: HTMLElement | null = null, since = 0, held: HTMLElement | null = null, cap = 0, hold = 0, holdV = 0, jolt = 0, cw = TILE, ch = TILE; const box = { w: 0, h: 0, r: 0, x: 0, y: 0 };
-    const tip = { x: 0, y: 0, vx: 0, vy: 0 }; let placed = false, T = Math.random() * 60, stir = 0, turn = 0;
+    const tip = { x: 0, y: 0, vx: 0, vy: 0 }; let sizeV = 0, hush = intro.on ? 1 : 0, joinedAt = -1e4; // hush: during the opening it only bends what is really there
+    let placed = false, T = Math.random() * 60, stir = 0, turn = 0;
     // the masses, measured from the core in units of the pudding's radius; speeds are real speeds, not relative ones
     const home6 = RING.map(([d], j) => ({ a: (j / N) * Math.PI * 2 + (j % 2 ? 0.14 : -0.1), d }));
     const mass = home6.map(({ a, d }) => ({ x: Math.cos(a) * d, y: Math.sin(a) * d, vx: 0, vy: 0 }));
@@ -264,7 +268,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     };
     const place = (e: PointerEvent) => { movedAt = performance.now(); mx = e.clientX; my = e.clientY; touch = e.pointerType !== 'mouse'; if (!touch) { used = true; aim = null; } };
     // touch screens: nothing follows the finger, so it never looks draggable; a tap on a word opens its picture and that is all
-    const onMove = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; if (!used && !touch && e.pointerType === 'mouse' && size < 0.1) { tip.x = e.clientX; tip.y = e.clientY; } place(e); over = true; };
+    const onMove = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; if (!used) { if (size < 0.1) { tip.x = e.clientX; tip.y = e.clientY; } else joinedAt = performance.now(); } place(e); over = true; };
     const onDown = (e: PointerEvent) => { place(e); under(); if (touch) over = false; else { poke = 1; over = true; } };
     const onUp = (e: PointerEvent) => { if (e.pointerType !== 'mouse') over = false; };
     const pop = (what: Element) => {
@@ -298,7 +302,8 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       if (o) { W = o.width; H = o.height; HX = o.left; HY = o.top; } else W = window.innerWidth * (window.innerWidth < 640 ? 0.95 : 0.9);
       if (over && t - lookedAt > 80) { lookedAt = t; under(); } // also catches what scrolls past a still mouse
 
-      const hx = HX + W * (W < 640 ? 0.72 : 0.775), hy = HY + H * (W < 640 ? 0.78 : 0.655), RAD = clamp(W * 0.056, 46, 82);
+      const opening = intro.on, since0 = intro.t0 ? t - intro.t0 : -1; // the opening: blown up in the middle of the card, then it floats down to wait under the sentence
+      const hx = HX + W / 2, hy = HY + H * (opening && since0 < AT.words - 100 ? 0.48 : 0.745), RAD = clamp(W * 0.056, 46, 82);
       if (!placed && o) { placed = true; tip.x = hx; tip.y = hy; }
       // Scrolling what it holds past the edge of the frame: a little give, then it pops. It comes back once that is fully in view, or the pointer moves off.
       const has = popped || pending || touch || calm || !live.current ? null : held && cap > 0.4 ? held : looking && pic > 0.4 && target?.dataset.word ? target : null;
@@ -310,8 +315,10 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       // most pictures open right on top of their word, large enough to cover it; Taylor's floats above, so the name stays readable
       if (looking) at2 = looking === 'Taylor' ? null : rests.find((r2) => r2.key === looking) || null;
       const cover = at2 ? (at2.w + 22) / RAD : 0;
-      const show = !live.current || popped || inGlass ? 0 : (t < swell ? 1.07 : 1) * (big ? Math.max(cover, W < 640 ? 1.8 : looking === 'Taylor' ? 1.78 : 1.66) : over ? 1 : 0);
-      size += (show - size) * Math.min(1, dt * (show ? 8 : 14)); see += ((big || inHero || !used ? 0 : 1) - see) * Math.min(1, dt * 9);
+      const show = !live.current || popped || inGlass ? 0 : (t < swell ? 1.07 : 1) * (big ? Math.max(cover, W < 640 ? 1.8 : looking === 'Taylor' ? 1.78 : 1.66) : over ? 1 : 0) || (hovers && !used && live.current && !popped && !inGlass && HY > -H * 0.35 && (!opening || since0 >= 0) ? 1 : 0);
+      if (opening && since0 < 1500 && !big) { if (since0 >= 0) { for (let n = 0; n < 3; n++) { sizeV += ((show - size) * 46 - sizeV * 8.6) * dt / 3; size = Math.max(0, size + sizeV * dt / 3); } } } // blown up: slow at first, a touch too big, then settles
+      else size += (show - size) * Math.min(1, dt * (show ? 8 : 14));
+      hush += ((opening && (since0 < 0 || since0 < AT.words + 21 * STEP.word + 500) ? 1 : 0) - hush) * Math.min(1, dt * 8); see += ((big || inHero || !used ? 0 : 1) - see) * Math.min(1, dt * 9);
       pic += ((big && cap < 0.3 ? 1 : 0) - pic) * Math.min(1, dt * (big ? 6 : 11)); lift += ((big ? 1 : 0) - lift) * Math.min(1, dt * 8);
       // opening around something: after a beat on it, the bubble flows out to its edges and jiggles into place
       const want = popped ? null : live.current && over && !touch && !big && target?.isConnected && t - since > (target.dataset.word ? 0 : 90) ? target : live.current && over && !big && held?.isConnected && t - since < 160 ? held : null;
@@ -339,7 +346,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       const least = !at2 && !aside && Math.abs(gx - W / 2) < full + 120 ? (W < 640 ? 104 : 112) + full : full + 8, gy = HY + gy0 + (Math.min(Math.max(toY, least), H - full - 10) - gy0) * lift;
       if (aim && size < 0.12) { tip.x = gx2; tip.y = gy; tip.vx = tip.vy = 0; } // opened by a tap or a key: it grows where the word is
       const ox = tip.x, oy = tip.y;
-      if (over && !touch && !aim) { tip.x = gx2 + (box.x - gx2) * cap; tip.y = gy + (box.y - gy) * cap; tip.vx = tip.vy = 0; } // the pointer itself: same speed, no lag
+      if (over && !touch && !aim) { const join = clamp((t - joinedAt) / 420, 0, 1), f = join < 1 ? 1 - Math.exp(-dt * (6 + 60 * join * join)) : 1, ax2 = gx2 + (box.x - gx2) * cap, ay2 = gy + (box.y - gy) * cap; tip.x += (ax2 - tip.x) * f; tip.y += (ay2 - tip.y) * f; tip.vx = tip.vy = 0; } // the pointer itself: same speed, no lag
       else if (calm) { tip.x = aim || over ? gx2 : hx; tip.y = aim || over ? gy : hy; }
       else if (!used || aim) { const tx = aim || over ? gx2 : hx, ty = aim || over ? gy : hy, k = aim || over ? 70 : 40, c = 2 * Math.sqrt(k) * 0.8; tip.vx += ((tx - tip.x) * k - tip.vx * c) * dt; tip.vy += ((ty - tip.y) * k - tip.vy * c) * dt; tip.x += tip.vx * dt; tip.y += tip.vy * dt; }
       // ---- physics
@@ -403,22 +410,26 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
         const own = !!o && !!hr && live.current && (big || pic > 0.03 || lift > 0.03 || (inHero && !(held && !word) && tip.x > hr.left - m && tip.x < hr.right + m && tip.y > hr.top - m && tip.y < hr.bottom + m));
         const draw = ({ gl, U }: NonNullable<ReturnType<typeof boot>>, L: number, Tp: number, w: number, h: number, words: boolean, cursor: boolean) => {
           gl.viewport(0, 0, w, h); gl.uniform2f(U.R, w, h); gl.uniform2f(U.C, (tip.x - L) * q, (tip.y - Tp) * q); gl.uniform1f(U.RAD, cursor ? full * q : 0); gl.uniform3fv(U.B, B);
-          gl.uniform2f(U.O, (L - HX) * q, (Tp - HY) * q); gl.uniform2f(U.HR, o ? W * q : -1, o ? H * q : -1); gl.uniform1f(U.SEE, words ? 0 : see);
+          gl.uniform2f(U.O, (L - HX) * q, (Tp - HY) * q); gl.uniform2f(U.HR, o ? W * q : -1, o ? H * q : -1); gl.uniform1f(U.SEE, words ? hush : Math.max(see, hush));
           gl.uniform4f(U.NAV, ((nr?.left ?? -9) - HX) * q, ((nr?.top ?? -9) - HY) * q, ((nr?.right ?? -9) - HX) * q, ((nr?.bottom ?? -9) - HY) * q);
           const f1 = Math.max(full, 1); gl.uniform2f(U.PTR, (mx - tip.x) / f1, (my - tip.y) / f1); gl.uniform1f(U.T, T); gl.uniform1f(U.LINE, OUTLINE * q); gl.uniform1f(U.DP, q); gl.uniform3f(U.BOX, box.w / f1, box.h / f1, box.r / f1); gl.uniform1f(U.CAP, cap); gl.uniform1f(U.JOLT, calm ? 0 : (word ? 0.02 : jolt * 0.12 + 0.008)); gl.uniform1f(U.PIC, pic); gl.uniform2f(U.MID, ax, ay);
           gl.uniform1f(U.UN, RAD * q); gl.uniform1f(U.WN, words ? 1 : 0); gl.uniform1f(U.KM, 0.62 - 0.5 * lift);
-          if (words) { gl.uniform4fv(U.WB, WB); gl.uniform4f(U.WG, rests[0].g, rests[1].g, rests[2].g, rests[3].g); }
+          if (words) { gl.uniform4fv(U.WB, WB); gl.uniform4f(U.WG, rests[0].g, rests[1].g, rests[2].g, rests[3].g); gl.uniform4f(U.WJ, rests[0].j, rests[1].j, rests[2].j, rests[3].j); }
           gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
         if (stale && spot.fizz && own && Math.abs(tip.x - HX - spot.fizz.x - spot.fizz.w / 2) < spot.fizz.w / 2 + full * 1.8 && Math.abs(tip.y - HY - spot.fizz.y - spot.fizz.h / 2) < spot.fizz.h / 2 + full * 1.8) { stale = false; patch(); } // only matters while the bubble is over them
         if (t - menuAt > 300) { menuAt = t; nr = document.querySelector('[data-menu]')?.getBoundingClientRect(); }
         // nobody is moving anything: the slow drift looks the same at half the frames
-        const quiet = t - movedAt > 700 && !pending && Math.abs((big ? 1 : 0) - pic) < 0.02 && Math.abs(holdV) < 0.02 && jolt < 0.05 && t > born + 1600; if (quiet && t - drawnAt < 30) { raf = requestAnimationFrame(frame); return; } drawnAt = t;
+        const quiet = t - movedAt > 700 && !pending && Math.abs((big ? 1 : 0) - pic) < 0.02 && Math.abs(holdV) < 0.02 && jolt < 0.05 && !opening && rests.every((r2) => r2.j < 0.004); if (quiet && t - drawnAt < 30) { raf = requestAnimationFrame(frame); return; } drawnAt = t;
         if (o && hero && hr && HY + H > 0) {
           const w = Math.round(W * q), h = Math.round(H * q); if (hv.width !== w || hv.height !== h) { hv.width = w; hv.height = h; }
           let l = 1e5, tp = 1e5, rt = -1e5, bt = -1e5;
           rests.forEach((s2, i) => {
-            const up = popped && (popped as HTMLElement).dataset?.word === s2.key || (big && at2 && s2.key === looking) ? 0 : t > born + i * 220 ? 1 : 0; s2.g = calm ? up : s2.g + (up - s2.g) * Math.min(1, dt * (up ? 4 : 30)); WB.set([s2.x * q, s2.y * q, s2.w * q, s2.h * q], i * 4);
+            const up = popped && (popped as HTMLElement).dataset?.word === s2.key || (big && at2 && s2.key === looking) ? 0 : !opening || since0 > AT.bubbles + order.indexOf(s2.key) * STEP.bubble ? 1 : 0;
+            if (calm) s2.g = up; else if (!up) { s2.g += -s2.g * Math.min(1, dt * 30); s2.v = 0; } // gone at once
+            else { if (s2.g < 0.02 && s2.v === 0) s2.j = 0.05; for (let n = 0; n < 3; n++) { s2.v += ((1 - s2.g) * 105 - s2.v * 10.5) * dt / 3; s2.g += s2.v * dt / 3; } } // springs open, a little past its size, and jiggles to rest
+            s2.j *= Math.exp(-dt * 2.4);
+            WB.set([s2.x * q, s2.y * q, s2.w * q, s2.h * q], i * 4);
             l = Math.min(l, s2.x - s2.w); rt = Math.max(rt, s2.x + s2.w); tp = Math.min(tp, s2.y - s2.h); bt = Math.max(bt, s2.y + s2.h);
           });
           l -= 16; rt += 16; tp -= 16; bt += 16;

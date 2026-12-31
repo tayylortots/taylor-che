@@ -8,6 +8,9 @@ import { SHEEN } from './sheen';
 // they wander while nothing is happening, follow the pointer, and run over to whichever link it is on, bending its letters.
 // The words are real links. A canvas on top draws just the blob and what is bent inside it.
 
+// the gradient sits on every link itself, so each can fade in on its own (Safari loses the words if only their parent has it)
+const GRAY = { color: INK[1][1], WebkitTextFillColor: 'transparent', WebkitBackgroundClip: 'text', backgroundClip: 'text', backgroundImage: `linear-gradient(90deg, ${INK[0][1]} calc(50% - 2.1em), ${INK[1][1]} 50%, ${INK[2][1]} calc(50% + 2.1em))` } as const;
+
 const LINKS = [
   { title: 'Email', url: 'mailto:taylorjche@gmail.com' },
   { title: 'Resume', url: '/TaylorChe_Resume.pdf' },
@@ -60,9 +63,10 @@ void main(){
 
 export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop: () => void }) {
   const zone = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null);
-  const on = useRef(isRevealed); on.current = isRevealed;
+  const on = useRef(false);
   const wake = useRef(() => {});
-  useEffect(() => { if (isRevealed) wake.current(); }, [isRevealed]);
+  // the drops wait until every line is in
+  useEffect(() => { if (!isRevealed) { on.current = false; return; } const t = window.setTimeout(() => { on.current = true; wake.current(); }, 300 + LINKS.length * 160 + 500); return () => window.clearTimeout(t); }, [isRevealed]);
 
   useEffect(() => {
     if (window.matchMedia('(hover: none)').matches) return; // touch screens: just the links
@@ -143,26 +147,26 @@ export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop:
   };
 
   const small = "font-['Work_Sans'] text-[#767676] text-[13px] sm:text-[16px] leading-normal";
-  const rise = (delay: number) => ({ initial: false as const, animate: { opacity: isRevealed ? 1 : 0, y: isRevealed ? 0 : 14 }, transition: { duration: isRevealed ? 0.8 : 0.3, delay: isRevealed ? delay : 0, ease: 'easeOut' as const } });
+  const rise = (delay: number) => ({ initial: false as const, animate: { opacity: isRevealed ? 1 : 0, y: isRevealed ? 0 : 14 }, transition: { duration: isRevealed ? 0.7 : 0.3, delay: isRevealed ? delay : 0, ease: 'easeOut' as const } });
   return (
     <footer className="absolute inset-0 z-20 overflow-hidden pointer-events-none" style={{ containerType: 'size', visibility: isRevealed ? 'visible' : 'hidden', transition: `visibility 0s ${isRevealed ? '0s' : '.4s'}` }}>
       <style>{HEADLINE}</style>
       <div className="absolute inset-x-0 top-0 bottom-[64px] sm:bottom-[72px] flex flex-col items-center justify-center">
         <motion.p {...rise(0.1)} className="m-0 font-['Work_Sans'] text-[#767676] text-[15px] sm:text-[18px] leading-normal mb-[10px] sm:mb-[14px]">Come say hi! :)</motion.p>
         <motion.nav
-          ref={zone} aria-label="Links" data-glass="" {...rise(0.25)}
+          ref={zone} aria-label="Links" data-glass=""
           className="headline relative w-[min(92cqw,6.4em)] pointer-events-auto flex flex-col items-center"
-          style={{ fontSize: 'min(16.5cqw, 11.8cqh, 116px)', lineHeight: 1.14, letterSpacing: '-.035em', color: INK[1][1], WebkitTextFillColor: 'transparent', WebkitBackgroundClip: 'text', backgroundClip: 'text', backgroundImage: `linear-gradient(90deg, ${INK[0][1]} calc(50% - 2.1em), ${INK[1][1]} 50%, ${INK[2][1]} calc(50% + 2.1em))` }}
+          style={{ fontSize: 'min(16.5cqw, 11.8cqh, 116px)', lineHeight: 1.14, letterSpacing: '-.035em' }}
         >
-          {LINKS.map((l) => (
-            <a key={l.title} href={l.url} {...(l.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} onClick={pop} className="block w-full text-center rounded-[20px] outline-offset-[-4px] focus-visible:outline-2 focus-visible:outline-[#767676] [-webkit-tap-highlight-color:transparent]">
+          {LINKS.map((l, i) => (
+            <motion.a {...rise(0.3 + i * 0.16)} style={GRAY} key={l.title} href={l.url} {...(l.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} onClick={pop} className="block w-full text-center rounded-[20px] outline-offset-[-4px] focus-visible:outline-2 focus-visible:outline-[#767676] [-webkit-tap-highlight-color:transparent]">
               <span>{l.title}</span>
-            </a>
+            </motion.a>
           ))}
           <canvas ref={canvas} aria-hidden="true" className="absolute pointer-events-none max-w-none" style={{ left: -PADDING, top: -PADDING, width: `calc(100% + ${PADDING * 2}px)`, height: `calc(100% + ${PADDING * 2}px)` }} />
         </motion.nav>
       </div>
-      <motion.div {...rise(0.4)} className="absolute inset-x-0 bottom-[22px] sm:bottom-[32px] flex justify-center">
+      <motion.div {...rise(0.3 + LINKS.length * 0.16)} className="absolute inset-x-0 bottom-[22px] sm:bottom-[32px] flex justify-center">
         <button type="button" onClick={onTop} className={`${small} inline-flex items-center gap-[8px] px-[14px] py-[8px] rounded-[60px] bg-transparent border-0 cursor-pointer pointer-events-auto focus-visible:outline-2 focus-visible:outline-[#767676]`}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="#8c8c8c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           back to top
