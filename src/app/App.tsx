@@ -120,8 +120,8 @@ export default function App() {
     if (!scrollContainerRef.current) return;
     const { scrollTop, scrollHeight, clientHeight } = scrollContainerRef.current;
     const left = (scrollHeight - scrollTop - clientHeight) / clientHeight; // how much of the footer is still below, in screens
-    if (left < 0.8) setFooterRevealed(true);
-    if (left > 0.95) setFooterRevealed(false);
+    if (left < 0.35) setFooterRevealed(true);
+    if (left > 0.9) setFooterRevealed(false);
     if (scrollTop > clientHeight * 0.5 && !workSectionRevealed) setWorkSectionRevealed(true);
 
     // Fade the nav out when scrolling down, back in when scrolling up
