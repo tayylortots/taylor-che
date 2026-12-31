@@ -64,8 +64,8 @@ export function BubbleHero() {
         /* one phrase per line, set in the middle two thirds of the card, centred in the space between the menu and scroll down */
         .hero-say{position:absolute;inset:102px 0 71px;display:grid;place-items:center;padding:0 32px;text-align:center;text-wrap:balance;}
         .hero-say h1{margin:0;font:inherit;line-height:inherit;letter-spacing:inherit;color:#6f6f6f;background:linear-gradient(90deg,${INK.map(([a, c]) => `${c} ${a * 100}%`).join(',')});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;padding-bottom:.1em}
-        .hero-say .hot{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;padding:0 .24em;margin:0 .03em;border-radius:99px}
-        .hero-say .hot::after{content:'';position:absolute;inset:-5px 0} /* a taller area to tap */
+        /* never position these: Safari then leaves them out of the headline's gradient and they vanish */
+        .hero-say .hot{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;padding:0 .24em;margin:0 .03em;border-radius:99px}
         .hero-say .hot:focus-visible{outline:2px solid #767676;outline-offset:6px;border-radius:8px}
         /* not see-through like the rest of the headline, or the emoji would vanish with it */
         .hero-say .fizz{display:inline;white-space:nowrap;font-size:.72em;letter-spacing:0;color:#8c8c8c;-webkit-text-fill-color:#8c8c8c}
