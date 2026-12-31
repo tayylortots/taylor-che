@@ -5,7 +5,8 @@ import { HEADLINE, INK } from './headline';
 import { SHEEN } from './sheen';
 
 // The footer: white, with the links in the hero's typeface and grays, set large. The cursor bubble breaks into a few clear drops here:
-// they wander while nothing is happening, follow the pointer, and run over to whichever link it is on, bending its letters.
+// they wander while nothing is happening, and lie along whichever link the pointer is on, bending its letters. One drop is always
+// right under the pointer and joined to the rest, so moving up or down pours the whole shape from one link into the next.
 // The words are real links. A canvas on top draws just the blob and what is bent inside it.
 
 // the gradient sits on every link itself, so each can fade in on its own (Safari loses the words if only their parent has it)
@@ -34,10 +35,10 @@ const DROPS = [
 const rgb = (i: number) => `vec3(${[1, 3, 5].map((k) => (parseInt(INK[i][1].slice(k, k + 2), 16) / 255).toFixed(4)).join(',')})`;
 const FRAG = `
 precision highp float;
-uniform vec2 R; uniform float DP, T, H, ON; uniform vec3 D[5]; uniform vec2 GX; uniform sampler2D S;
+uniform vec2 R; uniform float DP, T, H, ON; uniform vec3 D[8]; uniform vec2 GX; uniform sampler2D S;
 vec3 ink3(float x){float g=clamp((x-GX.x)/(GX.y-GX.x),0.,1.);return g<.5?mix(${rgb(0)},${rgb(1)},g*2.):mix(${rgb(1)},${rgb(2)},g*2.-1.);} // the headline's grays
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
-float field(vec2 p){float d=length(p-D[0].xy)-D[0].z;for(int i=1;i<5;i++)d=smin(d,length(p-D[i].xy)-D[i].z,H*.95);
+float field(vec2 p){float d=length(p-D[0].xy)-D[0].z;for(int i=1;i<8;i++)d=smin(d,length(p-D[i].xy)-D[i].z,H*.95);
   // a slow swell along the skin, so no stretch of it is ever a plain arc
   return d+H*.045*(sin(p.x/H*1.9+T*.8)+sin(p.y/H*2.4-T*.65)+.7*sin((p.x-p.y)/H*1.3+T*.5));}
 float word(vec2 p){vec2 u=p/R;return (u.x<0.||u.x>1.||u.y<0.||u.y>1.)?0.:texture2D(S,u).a;}
@@ -85,7 +86,8 @@ export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop:
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, q = Math.min(window.devicePixelRatio || 1, 2);
     let W = 1, HH = 1, fs = 60, raf = 0, last = 0, T = Math.random() * 40, grow = 0;
     let at: { x: number; y: number } | null = null, link: HTMLElement | null = null;
-    const drops = DROPS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0 })); let placed = false;
+    const drop = () => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0 }), drops = DROPS.map(drop), links = [drop(), drop()], tip = drop(); // links: two small drops that keep the tip, under the pointer, joined to the others
+    let rows: ReturnType<typeof label>[] = []; let placed = false;
     const words = Array.from(el.querySelectorAll<HTMLElement>('a'));
     const label = (a: HTMLElement) => { const r = a.firstElementChild!.getBoundingClientRect(), c = cv.getBoundingClientRect(); return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2, w: r.width, h: r.height, top: r.top - c.top, left: r.left - c.left }; };
 
@@ -94,33 +96,44 @@ export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop:
       const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const x = c.getContext('2d')!; x.scale(q, q);
       const cs = getComputedStyle(words[0]); fs = parseFloat(cs.fontSize); x.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`; if ('letterSpacing' in x) (x as any).letterSpacing = cs.letterSpacing;
       const m = x.measureText('x'), asc = m.fontBoundingBoxAscent ?? fs * 0.95, desc = m.fontBoundingBoxDescent ?? fs * 0.25; x.fillStyle = '#000';
-      words.forEach((a) => { const b = label(a); x.fillText(a.textContent!, b.left, b.top + (b.h - asc - desc) / 2 + asc); });
+      rows = words.map(label); words.forEach((a, i) => { const b = rows[i]; x.fillText(a.textContent!, b.left, b.top + (b.h - asc - desc) / 2 + asc); });
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform2f(U.GX, (W / 2 - fs * 2.1) * q, (W / 2 + fs * 2.1) * q);
     };
 
-    const buf = new Float32Array(15);
+    const buf = new Float32Array(24), smooth = (a: number) => { const n = Math.min(1, Math.max(0, a)); return n * n * (3 - 2 * n); };
+    const pull = (o: ReturnType<typeof drop>, x: number, y: number, k: number, c: number, dt: number) => { for (let n = 0; n < 2; n++) { const h = dt / 2; o.vx += ((x - o.x) * k - o.vx * c) * h; o.vy += ((y - o.y) * k - o.vy * c) * h; o.x += o.vx * h; o.y += o.vy * h; } };
+    // the word at this height; between two links it is partly both, so the shape can lie across them
+    const wordAt = (y: number) => {
+      let i = 0; while (i < rows.length - 2 && y > rows[i + 1].y) i++; const a = rows[i], b = rows[i + 1], f = smooth(((y - a.y) / (b.y - a.y) - 0.22) / 0.56);
+      return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, w: a.w + (b.w - a.w) * f };
+    };
     const frame = (t: number) => {
       const dt = Math.min(0.033, Math.max(0, (t - last) / 1000)); last = t; T += calm ? 0 : dt;
       grow += ((on.current ? 1 : 0) - grow) * Math.min(1, dt * 3.5);
-      const w = link ? label(link) : null, idle = !w && !at;
+      const w = at && rows.length > 1 ? wordAt(at.y) : link ? rows[words.indexOf(link)] || null : null, idle = !w && !at;
       const cx = W / 2 + W * 0.25 * Math.cos(T * 0.26), cy = HH / 2 + HH * 0.25 * Math.sin(T * 0.37);
       const S = fs * BLOB;
       DROPS.forEach((d, i) => {
-        const o = drops[i], a = (i / 5) * Math.PI * 2 + T * 0.3; let x: number, y: number, r = d.r * S;
+        const o = drops[i], a = (i / 5) * Math.PI * 2 + T * 0.3; let x: number, y: number, r = d.r * S, near = 1;
         if (w) { // spread along the word, never quite still; the drop nearest the pointer leans to it
           x = w.x + d.x * (w.w / 2) + Math.sin(T * 0.7 + i * 1.7) * S * 0.12; y = w.y + Math.sin(T * 0.85 + i * 2.3) * S * 0.24; r *= 0.92 + 0.14 * Math.sin(T * 0.6 + i * 2.9);
-          if (at) { const near = Math.exp(-(((at.x - x) / (S * 0.9)) ** 2)); y += (at.y - w.y) * 0.5 * near; r *= 1 + near * 0.2; }
-        } else if (at) { const e = S * (0.62 + 0.2 * Math.sin(T * 0.7 + i * 2)); x = at.x + Math.cos(a) * e; y = at.y + Math.sin(a) * e * 0.85; }
+          if (at) { near = Math.exp(-(((at.x - x) / (S * 1.05)) ** 2)); y += (at.y - w.y) * 0.62 * near; r *= 0.94 + near * 0.16; } // the part by the pointer goes with it
+        }
         else { x = cx + Math.cos(a) * S * (0.86 + 0.3 * Math.sin(T * 0.6 + i * 1.8)); y = cy + Math.sin(a) * S * (0.6 + 0.26 * Math.cos(T * 0.5 + i * 2.4)); r *= 0.95; }
         if (!placed || calm) { o.x = x; o.y = y; o.r = r; o.vx = o.vy = 0; }
-        else { const k = idle ? 14 : d.k, c = idle ? 6 : d.c; for (let n = 0; n < 2; n++) { const h = dt / 2; o.vx += ((x - o.x) * k - o.vx * c) * h; o.vy += ((y - o.y) * k - o.vy * c) * h; o.x += o.vx * h; o.y += o.vy * h; } o.r += (r - o.r) * Math.min(1, dt * 7); }
-        buf[i * 3] = o.x * q; buf[i * 3 + 1] = o.y * q; buf[i * 3 + 2] = o.r * grow * q;
+        else { const lead = idle ? 1 : 0.6 + 0.9 * near; pull(o, x, y, (idle ? 14 : d.k) * lead, (idle ? 6 : d.c * 1.15) * Math.sqrt(lead), dt); o.r += (r - o.r) * Math.min(1, dt * 7); } // and the ends trail behind
       });
+      // the tip, and what joins it to the nearest part of the shape
+      const c = drops[2]; let mate = c, best = 1e9; if (at) drops.forEach((o) => { const g = Math.hypot(o.x - at!.x, o.y - at!.y) - o.r; if (g < best) { best = g; mate = o; } });
+      if (at) { tip.x = at.x; tip.y = at.y; } else if (!placed || calm) { tip.x = c.x; tip.y = c.y; } else pull(tip, c.x, c.y, 60, 12, dt);
+      tip.r += ((at ? 0.34 : 0.12) * S - tip.r) * Math.min(1, dt * 9);
+      links.forEach((o, i) => { const f = (i + 1) / 3, x = tip.x + (mate.x - tip.x) * f, y = tip.y + (mate.y - tip.y) * f; if (!placed || calm) { o.x = x; o.y = y; o.vx = o.vy = 0; } else pull(o, x, y, 210, 24, dt); o.r += ((at ? 0.33 + 0.08 * i : 0.12) * S - o.r) * Math.min(1, dt * 9); });
+      const all = [...drops, tip, ...links]; all.forEach((o, i) => { buf[i * 3] = o.x * q; buf[i * 3 + 1] = o.y * q; buf[i * 3 + 2] = o.r * grow * q; });
       placed = true;
       gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.DP, q); gl.uniform1f(U.T, T); gl.uniform1f(U.H, fs * BLOB * q); gl.uniform1f(U.ON, Math.min(1, grow * 1.2)); gl.uniform3fv(U.D, buf);
       gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); // only the part with the blob in it is drawn
-      let l = 1e5, r0 = -1e5, tp = 1e5, bt = -1e5; drops.forEach((o) => { l = Math.min(l, o.x - o.r); r0 = Math.max(r0, o.x + o.r); tp = Math.min(tp, o.y - o.r); bt = Math.max(bt, o.y + o.r); }); const e = S * 0.35;
+      let l = 1e5, r0 = -1e5, tp = 1e5, bt = -1e5; all.forEach((o) => { l = Math.min(l, o.x - o.r); r0 = Math.max(r0, o.x + o.r); tp = Math.min(tp, o.y - o.r); bt = Math.max(bt, o.y + o.r); }); const e = S * 0.35;
       gl.scissor(Math.floor((l - e) * q), Math.floor((HH - bt - e) * q), Math.max(0, Math.ceil((r0 - l + e * 2) * q)), Math.max(0, Math.ceil((bt - tp + e * 2) * q)));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       raf = on.current || grow > 0.02 ? requestAnimationFrame(frame) : 0;
