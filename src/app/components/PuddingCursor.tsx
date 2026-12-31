@@ -209,7 +209,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       const x = c.getContext('2d')!; x.scale(q, q);
       const write = (root: HTMLElement, fill: string | CanvasGradient) => {
         let f = ready(x, root), from: Element = root; const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), rg = document.createRange(); x.fillStyle = fill;
-        for (let n = walk.nextNode(); n; n = walk.nextNode()) { const pe = n.parentElement!; if (pe.closest('.fizz')) continue; if (pe !== from) { from = pe; f = ready(x, pe); x.fillStyle = fill; } for (const g of (n.textContent || '').matchAll(/\S+/g)) {
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { const pe = n.parentElement!; if (pe.closest('.fizz')) continue; if (pe !== from) { from = pe; f = ready(x, pe); x.fillStyle = fill || getComputedStyle(pe).color; } for (const g of (n.textContent || '').matchAll(/\S+/g)) {
           rg.setStart(n, g.index!); rg.setEnd(n, g.index! + g[0].length);
           const r = rg.getBoundingClientRect(); x.fillText(g[0], r.left - o.left, r.top - o.top + (r.height - f.asc - f.desc) / 2 + f.asc);
         } }
@@ -218,7 +218,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       write(head, gr); bubbles(x, o.left, o.top); measure();
       // small things too, such as "scroll down" and its arrow
       el.querySelectorAll<HTMLElement>('[data-ink]').forEach((n) => {
-        if (n.textContent?.trim()) write(n, getComputedStyle(n).color);
+        if (n.textContent?.trim()) write(n, '');
         n.querySelectorAll('path').forEach((pa) => {
           const sv = pa.ownerSVGElement!, r = sv.getBoundingClientRect(), k = r.width / (sv.viewBox.baseVal.width || r.width);
           x.save(); x.translate(r.left - o.left, r.top - o.top); x.scale(k, k); x.strokeStyle = pa.getAttribute('stroke') || '#afafaf'; x.lineWidth = parseFloat(pa.getAttribute('stroke-width') || '1.5'); x.lineCap = x.lineJoin = 'round'; x.stroke(new Path2D(pa.getAttribute('d')!)); x.restore();
@@ -246,7 +246,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     pudding.look = (key, word) => { if (key !== looking) { looking = key; opened = false; deep = 0; openAt = 0; } aim = key && word ? word : null; if (key && art[key]) send(2, art[key]); };
 
     const under = () => { const n = document.elementFromPoint(mx, my); inHero = !!n && !!pudding.hero?.contains(n); inGlass = !!n?.closest('[data-glass]');
-      const hit = n?.closest<HTMLElement>(CLICKABLE) || null, ok2 = hit && !inGlass && !hit.closest('[data-no-wrap]') && fits(hit) ? hit : null;
+      const hit = n?.closest<HTMLElement>(CLICKABLE) || null, ok2 = hit && !inGlass && fits(hit) ? hit : null;
       if (popped && (!popped.isConnected || !n || !popped.contains(n) || (scrolled && seen(popped as HTMLElement).cut < 2))) { popped = null; scrolled = false; tip.x = mx; tip.y = my; } // off what was clicked: a new bubble
       if (ok2 !== target) { target = ok2; since = performance.now(); }
     };
