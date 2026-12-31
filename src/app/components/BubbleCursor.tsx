@@ -167,13 +167,14 @@ function clippers(el: HTMLElement, now: number) {
   clipCache.set(el, { at: now, list });
   return list;
 }
-function fullyInView(el: HTMLElement, r: DOMRect, now: number) {
+const SCROLL_BUFFER = 36; // px an item can slide out of view before its bubble pops
+function fullyInView(el: HTMLElement, r: DOMRect, now: number, tol = VIS_TOL) {
   let l = 0, t = 0, rt = window.innerWidth, b = window.innerHeight;
   for (const c of clippers(el, now)) {
     const cr = c.getBoundingClientRect();
     l = Math.max(l, cr.left); t = Math.max(t, cr.top); rt = Math.min(rt, cr.right); b = Math.min(b, cr.bottom);
   }
-  return r.left >= l - VIS_TOL && r.top >= t - VIS_TOL && r.right <= rt + VIS_TOL && r.bottom <= b + VIS_TOL;
+  return r.left >= l - tol && r.top >= t - tol && r.right <= rt + tol && r.bottom <= b + tol;
 }
 
 // Greys from the site (#e5e5e5 borders, #afafaf icons). Kept light so it reads as a bubble's edge. No colour, just a soft sheen.
@@ -230,6 +231,7 @@ export function BubbleCursor({ active = true, gone = false, intro = true }: { ac
     let mode: 'free' | 'captured' = 'free';
     let smallCaptured = false;
     let lastHitEl: Element | null = null; // what the bubble is wrapping right now
+    let scrollPopped = false; // popped because its item scrolled out of full view (it comes back if the item does)
     let poppedEl: Element | null = null; // after a pop, the bubble stays gone until the pointer leaves this
     let last = performance.now();
     let raf = 0;
@@ -287,7 +289,7 @@ export function BubbleCursor({ active = true, gone = false, intro = true }: { ac
         burst(S.cx.x, S.cy.x, w, h, Math.max(0, S.r.x), mouse.x, mouse.y);
         S.op.x = 0; S.op.v = 0; // gone
         S.w.x = MIN_SIZE; S.h.x = MIN_SIZE; S.r.x = MIN_SIZE / 2; S.w.v = S.h.v = 0;
-        poppedEl = popTarget; // and it stays gone until the pointer leaves what was clicked
+        poppedEl = popTarget; scrollPopped = false; // and it stays gone until the pointer leaves what was clicked
         S.ws.x = 0; S.ws.v = 0;
       }, SWELL_MS);
       window.setTimeout(() => {
@@ -342,6 +344,8 @@ export function BubbleCursor({ active = true, gone = false, intro = true }: { ac
         const pr = poppedEl.isConnected ? poppedEl.getBoundingClientRect() : null;
         const stillOn = !!pr && mouse.x >= pr.left && mouse.x <= pr.right && mouse.y >= pr.top && mouse.y <= pr.bottom;
         if (!stillOn) poppedEl = null;
+        else if (scrollPopped && poppedEl instanceof HTMLElement && pr && fullyInView(poppedEl, pr, now)) poppedEl = null; // scrolled back into full view
+        if (!poppedEl) scrollPopped = false;
       }
       // Reaching the footer: the bubble slowly swells bigger, then pops for good (until they leave), leaving only the normal cursor.
       if (goneRef.current && !wasGone) {
@@ -359,7 +363,19 @@ export function BubbleCursor({ active = true, gone = false, intro = true }: { ac
         S.op.x = 0; S.op.v = 0; S.ws.x = 0; S.ws.v = 0;
         goneDone = true; inflating = false;
       }
-      const hidden = !!poppedEl || (goneRef.current && goneDone);
+      let hidden = !!poppedEl || (goneRef.current && goneDone);
+      // Scrolling the item it holds out of full view pops the bubble (instead of just shrinking away).
+      if (mode === 'captured' && heldEl && heldEl.isConnected && !hidden && !inflating && !reduce) {
+        const hr = heldEl.getBoundingClientRect();
+        const m = 14;
+        const over = mouse.x >= hr.left - m && mouse.x <= hr.right + m && mouse.y >= hr.top - m && mouse.y <= hr.bottom + m;
+        if (over && !fullyInView(heldEl, hr, now, SCROLL_BUFFER)) {
+          burst(S.cx.x, S.cy.x, Math.max(2, S.w.x), Math.max(2, S.h.x), Math.max(0, S.r.x), mouse.x, mouse.y);
+          S.op.x = 0; S.op.v = 0; S.ws.x = 0; S.ws.v = 0;
+          S.w.x = MIN_SIZE; S.h.x = MIN_SIZE; S.r.x = MIN_SIZE / 2; S.w.v = S.h.v = 0;
+          poppedEl = heldEl; scrollPopped = true; heldEl = null; hidden = true;
+        }
+      }
       if (hidden || inflating) hit = null; // no capturing while it swells
 
       // Calm mode: sweeping the mouse around shouldn't make the bubble jump from thing to thing.
@@ -376,7 +392,7 @@ export function BubbleCursor({ active = true, gone = false, intro = true }: { ac
       } else {
         candEl = null;
         // a short grace period before letting go, so brushing past an edge doesn't flicker
-        if (mode === 'captured' && heldEl && heldEl.isConnected && now - heldAt < RELEASE_GRACE_MS && !hidden) {
+        if (mode === 'captured' && heldEl && heldEl.isConnected && !hidden && (now - heldAt < RELEASE_GRACE_MS || fullyInView(heldEl, heldEl.getBoundingClientRect(), now, SCROLL_BUFFER))) {
           const hr = heldEl.getBoundingClientRect();
           const m = 14;
           if (mouse.x >= hr.left - m && mouse.x <= hr.right + m && mouse.y >= hr.top - m && mouse.y <= hr.bottom + m) {
