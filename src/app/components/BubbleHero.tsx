@@ -48,7 +48,7 @@ export function BubbleHero() {
   };
 
   return (
-    <section ref={root} aria-label="Introduction" className="pudding-hero relative h-[90vh] max-h-[972px] w-full bg-white overflow-hidden" style={{ containerType: 'inline-size' }}>
+    <section ref={root} aria-label="Introduction" className="pudding-hero relative h-[95dvh] sm:h-[90dvh] max-h-[972px] w-full bg-white overflow-hidden" style={{ containerType: 'inline-size' }}>
       <div className="hero-say headline">
         <h1 ref={head}>
           <span>{hot('Taylor')} is a designer based in San Francisco,</span> <span>who finds a {hot('good puzzle')} in {hot('messy systems', ',')}</span> <span>and calm in {hot('slow crafts')} <Fizz /></span>
@@ -56,22 +56,22 @@ export function BubbleHero() {
       </div>
 
 
-      <button type="button" data-ink data-no-wrap="" style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="absolute bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-[12px] bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-[#767676]">
+      <button type="button" data-ink data-no-wrap="" style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="absolute bottom-[48px] sm:bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-[12px] bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-[#767676]">
         <span className="font-['Work_Sans'] text-[#767676] text-[14px] tracking-wide">Scroll down</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M4 11l6 6 6-6" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <style>{`${HEADLINE}
         /* one phrase per line, set in the middle two thirds of the card, centred in the space between the menu and scroll down */
-        .hero-say{position:absolute;inset:102px 0 71px;display:grid;place-items:center;padding:0 32px;text-align:center;text-wrap:balance;}
+        .hero-say{position:absolute;inset:102px 0 88px;display:grid;place-items:center;padding:0 32px;text-align:center;text-wrap:balance;}
         .hero-say h1{margin:0;font:inherit;line-height:inherit;letter-spacing:inherit;color:#6f6f6f;background:linear-gradient(90deg,${INK.map(([a, c]) => `${c} ${a * 100}%`).join(',')});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;padding-bottom:.1em}
         /* never position these: Safari then leaves them out of the headline's gradient and they vanish */
         .hero-say .hot{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;padding:0 .24em;margin:0 .03em;border-radius:99px}
         .hero-say .hot:focus-visible{outline:2px solid #767676;outline-offset:6px;border-radius:8px}
         /* not see-through like the rest of the headline, or the emoji would vanish with it */
-        .hero-say .fizz{display:inline;white-space:nowrap;font-size:.72em;letter-spacing:0;color:#8c8c8c;-webkit-text-fill-color:#8c8c8c}
+        .hero-say .fizz{display:inline;white-space:nowrap;font-size:.58em;letter-spacing:0;color:#8c8c8c;-webkit-text-fill-color:#8c8c8c}
         .hero-say .fizz>span{display:inline-block;text-align:center}.hero-say .fizz i{display:inline-block;font-style:normal;white-space:pre;margin:0 -2em}
         @media(hover:hover) and (pointer:fine){.has-pudding .pudding-hero{cursor:none}}
-        @media(min-width:640px){.hero-say h1>span{display:block}}
+        @media(min-width:640px){.hero-say{bottom:71px}.hero-say h1>span{display:block}}
       `}</style>
     </section>
   );

@@ -6,6 +6,7 @@ import { pudding } from './PuddingCursor';
 
 const ROW = ['₊', '°', '🫧', '•', '˚', '‧'];
 const FRAME = 1000;   // ms each frame is held
+const MOST = 2;       // the same bubble never shows more often than this at once
 const CHANGES = 3;    // how many bubbles are different in the next frame
 
 export function Fizz() {
@@ -19,7 +20,7 @@ export function Fizz() {
     const next = () => {
       const left = ROW.map((_, i) => i), turn: number[] = [];
       while (turn.length < CHANGES) turn.push(left.splice(Math.floor(Math.random() * left.length), 1)[0]);
-      turn.forEach((i) => { now[i] = pick(ROW.filter((g) => g !== now[i] && !(g === '🫧' && now.filter((x) => x === '🫧').length > 1))); });
+      turn.forEach((i) => { now[i] = pick(ROW.filter((g) => g !== now[i] && now.filter((x) => x === g).length < MOST)); });
       if (!now.includes('🫧')) now[pick(turn)] = '🫧'; // always at least one real bubble
       turn.forEach((i) => { slots[i].textContent = now[i]; slots[i].style.transform = `scale(${scale(now[i], i)})`; });
       pudding.fizz();

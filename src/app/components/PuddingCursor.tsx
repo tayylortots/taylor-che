@@ -265,8 +265,9 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       let see2 = 1; for (let p: HTMLElement | null = n; p && see2 > 0.5; p = p.parentElement) see2 *= parseFloat(getComputedStyle(p).opacity); return see2 > 0.5; // and not before it has faded in
     };
     const place = (e: PointerEvent) => { movedAt = performance.now(); mx = e.clientX; my = e.clientY; touch = e.pointerType !== 'mouse'; if (!touch) { used = true; aim = null; } };
-    const onMove = (e: PointerEvent) => { if (e.pointerType !== 'mouse' && !over) return; if (!used && !touch && e.pointerType === 'mouse' && size < 0.1) { tip.x = e.clientX; tip.y = e.clientY; } place(e); over = true; };
-    const onDown = (e: PointerEvent) => { place(e); under(); poke = 1; if (!touch || inHero) over = true; };
+    // touch screens: nothing follows the finger, so it never looks draggable; a tap on a word opens its picture and that is all
+    const onMove = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; if (!used && !touch && e.pointerType === 'mouse' && size < 0.1) { tip.x = e.clientX; tip.y = e.clientY; } place(e); over = true; };
+    const onDown = (e: PointerEvent) => { place(e); under(); if (touch) over = false; else { poke = 1; over = true; } };
     const onUp = (e: PointerEvent) => { if (e.pointerType !== 'mouse') over = false; };
     const pop = (what: Element) => {
       if (looking && !(held && cap > 0.4)) burst(mid[0], mid[1], mid[2] * 2, mid[2] * 2, mid[2], mid[0], mid[1]); else burst(box.x, box.y, box.w * 2, box.h * 2, box.r, mx, my);
@@ -338,6 +339,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       const toX = at2 ? at2.x : gx, toY = at2 ? at2.y : gy0; // where the open picture sits, inside the hero
       const gx2 = px + (clamp(Math.max(toX, aside), full + 8, W - full - 8) - gx) * lift;
       const least = !at2 && !aside && Math.abs(gx - W / 2) < full + 120 ? (W < 640 ? 104 : 112) + full : full + 8, gy = HY + gy0 + (Math.min(Math.max(toY, least), H - full - 10) - gy0) * lift;
+      if (aim && size < 0.12) { tip.x = gx2; tip.y = gy; tip.vx = tip.vy = 0; } // opened by a tap or a key: it grows where the word is
       const ox = tip.x, oy = tip.y;
       if (over && !touch && !aim) { tip.x = gx2 + (box.x - gx2) * cap; tip.y = gy + (box.y - gy) * cap; tip.vx = tip.vy = 0; } // the pointer itself: same speed, no lag
       else if (calm) { tip.x = aim || over ? gx2 : hx; tip.y = aim || over ? gy : hy; }
