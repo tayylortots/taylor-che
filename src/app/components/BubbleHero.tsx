@@ -57,7 +57,7 @@ export function BubbleHero() {
 
 
       <button type="button" data-ink data-no-wrap="" style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="absolute bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-[12px] bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-[#767676]">
-        <span className="font-['Work_Sans'] text-[#767676] text-[14px] tracking-wide">scroll down</span>
+        <span className="font-['Work_Sans'] text-[#767676] text-[14px] tracking-wide">Scroll down</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M4 11l6 6 6-6" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <style>{`${HEADLINE}

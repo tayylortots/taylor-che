@@ -23,12 +23,12 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
         }}
       >
         <NavItem
-          label="work"
+          label="Work"
           isActive={activeTab === 'work'}
           onClick={() => onTabChange('work')}
         />
         <NavItem
-          label="contact"
+          label="Contact"
           isActive={activeTab === 'contact'}
           onClick={() => onTabChange('contact')}
         />
