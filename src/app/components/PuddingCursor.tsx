@@ -25,7 +25,7 @@ export const pudding = {
 // zoom 1 = the picture's short side fills the pudding; y: which part shows (0 top, 1 bottom)
 type Peek = { img: string; zoom: number; y: number; bg: string; note: string; href?: string; more?: { img: string; note: string }[] }; // more: further pictures it drifts through while open
 export const PEEKS: Record<string, Peek> = {
-  Taylor: { img: photo, zoom: 1, y: 0.14, bg: '#eef0ea', note: 'it’s tay! :D' },
+  Taylor: { img: photo, zoom: 1, y: 0.14, bg: '#eef0ea', note: 'bubbles :D' },
   'messy systems': { img: settings, zoom: 0.45, y: 0.5, bg: '#f1f4f3', note: 'Xbox Settings', href: '/work/settings-redesign' },
   'good puzzle': { img: mahjong, zoom: 0.74, y: 0.5, bg: '#f5efe2', note: 'Mahjong coach', href: '/work/mahjong-coach' },
   'slow crafts': { img: frogs, zoom: 1, y: 0.5, bg: '#cfcdc6', note: 'felt frogs', more: [{ img: necklace, note: 'chainmail' }, { img: sewing, note: 'sewing' }] },
