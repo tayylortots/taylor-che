@@ -170,6 +170,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     let popped: Element | null = null, pending = false, swell = 0, mid = [0, 0, 1];
     let target: HTMLElement | null = null, since = 0, held: HTMLElement | null = null, cap = 0, hold = 0, holdV = 0, jolt = 0, cw = TILE, ch = TILE; const box = { w: 0, h: 0, r: 0, x: 0, y: 0 };
     const tip = { x: 0, y: 0, vx: 0, vy: 0 }; let sizeV = 0, hush = intro.on ? 1 : 0, joinedAt = -1e4; // hush: during the opening it only bends what is really there
+    let clear = false, bend = 1; // clear: over the case studies, where it wraps but bends nothing, so the pictures stay as they are
     let wasFree = bubbleCursor.on, placed = false, T = Math.random() * 60, stir = 0, turn = 0;
     // the masses, measured from the core in units of the pudding's radius; speeds are real speeds, not relative ones
     const home6 = RING.map(([d], j) => ({ a: (j / N) * Math.PI * 2 + (j % 2 ? 0.14 : -0.1), d }));
@@ -249,6 +250,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     pudding.look = (key, word) => { if (key !== looking) { looking = key; opened = false; deep = 0; openAt = 0; } aim = key && word ? word : null; if (key && art[key]) send(2, art[key]); };
 
     const under = () => { const n = document.elementFromPoint(mx, my); inHero = !!n && !!pudding.hero?.contains(n); inGlass = !!n?.closest('[data-glass]');
+      const cl = document.querySelector('[data-clear]')?.getBoundingClientRect(), near = 75; clear = !!cl && mx > cl.left - near && mx < cl.right + near && my > cl.top - near && my < cl.bottom + near; // wherever the bubble could touch a case study
       const hit = n?.closest<HTMLElement>(CLICKABLE) || null, ok2 = hit && !inGlass && fits(hit) ? hit : null;
       if (popped && (!popped.isConnected || !n || !popped.contains(n) || (scrolled && seen(popped as HTMLElement).cut < 2))) { popped = null; scrolled = false; tip.x = mx; tip.y = my; } // off what was clicked: a new bubble
       if (ok2 !== target) { target = ok2; since = performance.now(); }
@@ -406,13 +408,13 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       if (nw !== cw || nh !== ch) { cw = nw; ch = nh; cv.style.width = `${cw}px`; cv.style.height = `${ch}px`; cv.width = Math.round(cw * q); cv.height = Math.round(ch * q); }
       const left = Math.round(tip.x - cw / 2), top = Math.round(tip.y - ch / 2);
       // the lens over the rest of the page: as large as the blob, or a patch that follows the pointer across whatever it wraps
-      const ln = lens.current;
+      const ln = lens.current; bend += ((clear ? 0 : 1) - bend) * Math.min(1, dt * 20);
       if (ln) {
         let lx = 0, hx2 = 0, ly = 0, hy2 = 0; mass.forEach((m, j) => { const z = RING[j][1]; lx = Math.min(lx, m.x - z); hx2 = Math.max(hx2, m.x + z); ly = Math.min(ly, m.y - z); hy2 = Math.max(hy2, m.y + z); });
         const bw = (hx2 - lx) * full, bh = (hy2 - ly) * full, pd = clamp(Math.min(box.w, box.h) * 1.7, 64, 300);
         const lw = bw + (Math.min(pd, box.w * 2) - bw) * cap, lh = bh + (Math.min(pd, box.h * 2) - bh) * cap;
         const inx = clamp(mx, box.x - box.w + lw / 2, box.x + box.w - lw / 2), iny = clamp(my, box.y - box.h + lh / 2, box.y + box.h - lh / 2);
-        const cx = tip.x + ((lx + hx2) / 2) * full, cy = tip.y + ((ly + hy2) / 2) * full, on = merged ? 0 : see * (size < 0.5 ? 0 : 1) * (1 - pic);
+        const cx = tip.x + ((lx + hx2) / 2) * full, cy = tip.y + ((ly + hy2) / 2) * full, on = merged ? 0 : bend * see * (size < 0.5 ? 0 : 1) * (1 - pic);
         ln.style.visibility = on > 0.05 ? 'visible' : 'hidden'; ln.style.opacity = `${on}`; ln.style.width = `${lw}px`; ln.style.height = `${lh}px`;
         ln.style.transform = `translate3d(${cx + (inx - cx) * cap - lw / 2}px, ${cy + (iny - cy) * cap - lh / 2}px, 0)`;
       }

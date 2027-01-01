@@ -429,7 +429,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
       </motion.div>
 
       {/* Projects: each card fades in as it scrolls into view */}
-      <div className="flex flex-col gap-[36px] sm:gap-[12px] w-full">
+      <div data-clear="" className="flex flex-col gap-[36px] sm:gap-[12px] w-full">
         {projects.slice(0, FEATURED).map((project, index) => {
           const slug = CASE_SLUGS[project.title];
           return (
