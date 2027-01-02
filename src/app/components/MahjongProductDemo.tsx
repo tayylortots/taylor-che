@@ -104,16 +104,17 @@ export function PromptDemo({ c }: { c: PromptCase }) {
 
   return (
     <div ref={ref} className={`${PANEL} p-[12px] sm:p-[16px] md:p-[20px] flex flex-col gap-[12px] sm:gap-[16px] ${FONT}`}>
-      <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal]">{c.area}</p>
+      <p className="text-[#6f6f6f] text-[11px] sm:text-[12px] uppercase tracking-[0.08em] leading-[normal]">{c.area}</p>
 
       {/* composer */}
       <div className="rounded-[12px] sm:rounded-[14px] bg-white border border-[#e6e6e6] p-[12px] sm:p-[14px] flex flex-col gap-[10px]" onClick={() => { if (!done && phase !== 'idle') finish(); }}>
-        <p className="text-[#555] text-[13px] sm:text-[14px] md:text-[15px] leading-[20px] sm:leading-[22px] md:leading-[24px] min-h-[96px] sm:min-h-[72px] m-0" aria-label={`Prompt: ${c.prompt}`}>
+        <p className="text-[#555] text-[13px] sm:text-[14px] md:text-[15px] leading-[20px] sm:leading-[22px] md:leading-[24px] min-h-[96px] sm:min-h-[72px] m-0">
+          <span className="sr-only">{`Prompt: ${c.prompt}`}</span>
           <span aria-hidden>{shown}</span>
           {typing && <span aria-hidden className="inline-block w-[2px] h-[1.1em] align-[-0.15em] bg-[#3b82f6] ml-[1px] animate-pulse" />}
         </p>
         <div className="flex items-center justify-between gap-[8px]">
-          <span className="text-[#a0a0a0] text-[11px] sm:text-[12px]">
+          <span className="text-[#6f6f6f] text-[11px] sm:text-[12px]">
             {phase === 'working' ? 'Claude is working…' : phase === 'sending' ? 'Sending…' : done ? 'Shipped' : typing ? 'Typing…' : 'Prompt'}
           </span>
           <span aria-hidden className={`inline-flex size-[28px] items-center justify-center rounded-full text-white transition-all duration-300 ${phase === 'sending' ? 'bg-[#3b82f6] scale-110' : n > 0 ? 'bg-[#3b82f6]' : 'bg-[#d4d4d4]'} ${phase === 'working' || done ? 'opacity-40' : ''}`}>
@@ -124,7 +125,7 @@ export function PromptDemo({ c }: { c: PromptCase }) {
 
       {/* result */}
       <div className="relative w-full" style={{ aspectRatio: '1600 / 1000' }}>
-        <div className={`absolute inset-0 rounded-[10px] sm:rounded-[14px] overflow-hidden bg-[#ececec] transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`} aria-hidden={!done}>
+        <div className={`absolute inset-0 rounded-[10px] sm:rounded-[14px] overflow-hidden bg-[#ececec] transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`} aria-hidden={!done} {...(done ? {} : { inert: '' })}>
           <img src={c.after} alt={done ? c.alt : ''} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
           <img src={c.before} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} loading="lazy" />
           <span className="absolute top-[8px] left-[8px] rounded-full bg-black/65 text-white text-[10px] sm:text-[11px] px-[8px] py-[3px] leading-none">{c.beforeLabel}</span>
@@ -136,7 +137,7 @@ export function PromptDemo({ c }: { c: PromptCase }) {
             aria-label={`Compare before and after: ${c.area}`} className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" style={{ touchAction: 'pan-y' }} />
         </div>
         {!done && (
-          <div className="absolute inset-0 rounded-[10px] sm:rounded-[14px] border border-dashed border-[#d6d6d6] flex items-center justify-center text-[#b0b0b0] text-[12px] sm:text-[13px]">
+          <div className="absolute inset-0 rounded-[10px] sm:rounded-[14px] border border-dashed border-[#d6d6d6] flex items-center justify-center text-[#6f6f6f] text-[12px] sm:text-[13px]">
             {phase === 'working' ? <span className="animate-pulse">Building the change…</span> : 'Before and after appears here'}
           </div>
         )}
@@ -145,7 +146,7 @@ export function PromptDemo({ c }: { c: PromptCase }) {
       <div className="flex items-start justify-between gap-[12px]">
         <p className={`text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[21px] m-0 transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>{c.caption}</p>
         <button type="button" onClick={() => { clear(); setRun((r) => r + 1); setPhase('idle'); setN(0); setPos(100); }}
-          aria-label="Replay this prompt" className={`shrink-0 inline-flex items-center gap-[6px] text-[#8c8c8c] hover:text-[#555] text-[11px] sm:text-[12px] transition-opacity ${done ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          aria-label="Replay this prompt" className={`shrink-0 inline-flex items-center gap-[6px] text-[#6f6f6f] hover:text-[#555] text-[11px] sm:text-[12px] transition-opacity ${done ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
           <RotateCcw className="size-[13px]" strokeWidth={1.8} />Replay
         </button>
       </div>
@@ -168,7 +169,7 @@ export function SocialProof({ posts, cols = 3 }: { posts: Post[]; cols?: 2 | 3 }
               <span>Screenshot slot {i + 1}</span><span className="text-[11px]">Blur usernames before adding</span>
             </div>
           )}
-          <figcaption className="text-[#767676] text-[11px] sm:text-[12px] px-[2px]"><span className="text-[#8c8c8c] uppercase tracking-[0.08em] text-[10px] sm:text-[11px]">{p.source}</span><br />{p.caption}</figcaption>
+          <figcaption className="text-[#767676] text-[11px] sm:text-[12px] px-[2px]"><span className="text-[#6f6f6f] uppercase tracking-[0.08em] text-[10px] sm:text-[11px]">{p.source}</span><br />{p.caption}</figcaption>
         </figure>
       ))}
     </div>

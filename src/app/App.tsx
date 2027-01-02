@@ -9,6 +9,7 @@ import { WorkSection } from './components/WorkSection';
 import { GlassEdge } from './components/GlassEdge';
 import { FooterLinks } from './components/FooterLinks';
 import { Navigation } from './components/Navigation';
+import { quietFocus } from './components/quietFocus';
 import characterOverlay from 'figma:asset/6cdd6409ae10b18f67dab84eac20a197e8d5b501.png';
 
 // The hero keeps its stage across a refresh (sessionStorage); the tags always start over.
@@ -80,13 +81,15 @@ export default function App() {
     glideRef.current = requestAnimationFrame(step);
   };
   const handleTabChange = (tab: 'work' | 'contact') => {
+    // the keyboard and screen readers go along, to the first of the links
+    const go = () => { if (tab === 'contact') quietFocus(document.querySelector('footer a')); goTo(tab); };
     setNavHidden(false);
     if (window.location.pathname !== '/' && window.location.pathname.startsWith('/work/')) {
       window.history.pushState({}, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate')); // closes the case study
       setIsPopupOpen(false);
-      window.setTimeout(() => goTo(tab), 450);
-    } else goTo(tab);
+      window.setTimeout(() => go(), 450);
+    } else go();
   };
   // old /contact links land on the footer
   useEffect(() => {
@@ -111,7 +114,7 @@ export default function App() {
   }, []);
 
   // back to the top of whichever page this is: the home page, or the case study being read
-  const handleScrollToTop = () => goTo('work');
+  const handleScrollToTop = () => { quietFocus(document.querySelector('[data-page-title]')); goTo('work'); };
 
   const handleScroll = () => {
     if (!scrollContainerRef.current) return;
@@ -225,6 +228,14 @@ export default function App() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
+        {/* First stop for the keyboard; only shows while it has the focus */}
+        <button
+          type="button"
+          onClick={() => { const to = document.querySelector<HTMLElement>(isPopupOpen ? '[data-page-title]' : '[data-projects]'); to?.scrollIntoView({ block: isPopupOpen ? 'nearest' : 'center', behavior: 'instant' as ScrollBehavior }); quietFocus(to); }}
+          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-[60] focus-visible:top-[40px] focus-visible:left-[24px] focus-visible:px-[16px] focus-visible:py-[11px] rounded-[60px] border border-[#e5e5e5] bg-white font-['Work_Sans'] text-[#686868] text-[14px] tracking-wide focus-visible:outline-2 focus-visible:outline-[#767676]"
+        >
+          {isPopupOpen ? 'Skip to case study' : 'Skip to projects'}
+        </button>
         <AnimatePresence>
           {true && (
             <motion.div
@@ -258,6 +269,7 @@ export default function App() {
                 transition={{ duration: 0.25 }}
                 className="w-full"
               >
+                <main>
                 {!isPopupOpen && (
                 <>
                 <BubbleHero />
@@ -268,10 +280,11 @@ export default function App() {
                 <div className="relative bg-white min-h-[90vh] z-20">
                   <WorkSection isVisible={workSectionRevealed} onPopupChange={setIsPopupOpen} />
                 </div>
+                </main>
 
                 {/* Footer: just the end of the page */}
                 <div className="relative bg-white w-full h-[95dvh] sm:h-[90dvh] max-h-[972px]">
-                  <FooterLinks onTop={handleScrollToTop} isRevealed={footerRevealed} />
+                  <FooterLinks onTop={handleScrollToTop} isRevealed={footerRevealed} onReach={() => goTo('contact')} />
                 </div>
               </motion.div>
 

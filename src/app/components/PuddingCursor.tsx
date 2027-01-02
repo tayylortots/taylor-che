@@ -27,12 +27,12 @@ export const pudding = {
 
 // Words that fill the pudding with a picture when you point at them (or tab to them, or tap).
 // zoom 1 = the picture's short side fills the pudding; y: which part shows (0 top, 1 bottom)
-type Peek = { img: string; zoom: number; y: number; bg: string; note: string; href?: string; more?: { img: string; note: string }[] }; // more: further pictures it drifts through while open
+type Peek = { img: string; zoom: number; y: number; bg: string; note: string; about?: string; href?: string; more?: { img: string; note: string }[] }; // more: further pictures it drifts through while open
 export const PEEKS: Record<string, Peek> = {
-  Taylor: { img: photo, zoom: 1, y: 0.14, bg: '#eef0ea', note: 'bubbles :D' },
+  Taylor: { img: photo, zoom: 1, y: 0.14, bg: '#eef0ea', note: 'bubbles :D', about: 'Photo: Taylor laughing, with soap bubbles floating all around her' },
   'messy systems': { img: settings, zoom: 0.45, y: 0.5, bg: '#f1f4f3', note: 'Xbox Settings', href: '/work/settings-redesign' },
   'good puzzle': { img: mahjong, zoom: 0.74, y: 0.5, bg: '#f5efe2', note: 'Mahjong coach', href: '/work/mahjong-coach' },
-  'slow crafts': { img: frogs, zoom: 1, y: 0.5, bg: '#cfcdc6', note: 'felt frogs', more: [{ img: necklace, note: 'chainmail' }, { img: sewing, note: 'sewing' }] },
+  'slow crafts': { img: frogs, zoom: 1, y: 0.5, bg: '#cfcdc6', note: 'felt frogs', about: 'Photos of things Taylor made: three felt frogs holding chainmail charms, a chainmail necklace with a bow, and a white linen top being sewn on a sewing machine', more: [{ img: necklace, note: 'chainmail' }, { img: sewing, note: 'sewing' }] },
 };
 
 // The body: a core, then six masses in a ring [distance from the core, size]. Uneven on purpose, so it is never a circle.

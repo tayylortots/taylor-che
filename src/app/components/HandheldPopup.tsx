@@ -24,7 +24,7 @@ function Head({ label, title }: { label: string; title: string }) {
   return (
     <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className={LABEL}>{label}</p>
-      <p className={BIG}>{title}</p>
+      <p role="heading" aria-level={2} className={BIG}>{title}</p>
     </div>
   );
 }
@@ -47,12 +47,12 @@ function Frame() {
       <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Shipped</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 681 1">
+          <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 681 1">
             <line stroke="#989898" x2="681" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Handheld Compatibility Program</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Handheld Compatibility Program</p>
     </div>
   );
 }
@@ -65,8 +65,9 @@ function ExternalLink() {
       rel="noopener noreferrer"
       className="relative shrink-0 size-[24px] cursor-pointer hover:opacity-70 transition-opacity" 
       data-name="external-link"
+      aria-label="View the Handheld Compatibility page on xbox.com (opens in a new tab)"
     >
-      <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+      <svg aria-hidden="true" className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
         <g>
           <path d={svgPaths.p1f4c3d00} stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
           <path d="M15 3H21V9" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
@@ -89,7 +90,7 @@ function OverviewGroup() {
     <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
       <div className="content-stretch flex flex-col sm:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
         <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full sm:flex-[1_0_0]">
-          <p className={LABEL}>Overview</p>
+          <p role="heading" aria-level={2} className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>I designed how handheld compatibility shows up in the Xbox app: the ratings and icons, a quick modal, and a details panel. Players can tell whether a game will work before they play it.</p>
         </div>
         <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
@@ -114,7 +115,7 @@ function OverviewGroup() {
           <div key={i.h} className="flex sm:flex-col gap-[12px] sm:gap-[14px] items-start">
             <Icon icon={i.icon} />
             <div className="flex flex-col gap-[4px]">
-              <p className={LABEL}>{i.h}</p>
+              <p role="heading" aria-level={3} className={LABEL}>{i.h}</p>
               <p className={BODY}>{i.t}</p>
             </div>
           </div>
@@ -174,7 +175,7 @@ function Design() {
           <div key={p.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[14px] sm:gap-[26px]`}>
             <Icon icon={p.icon} tone="white" />
             <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.42px]">
-              <p className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[1.2]">{p.h}</p>
+              <p role="heading" aria-level={3} className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[1.2]">{p.h}</p>
               <p className="text-[#767676] text-[12px] sm:text-[12px] md:text-[14px] leading-[1.35]">{p.t}</p>
             </div>
           </div>
@@ -219,8 +220,8 @@ function RatingStates() {
             className="absolute bg-black overflow-hidden"
             style={{ left: pct(screen.x - pad, w), top: pct(screen.y - pad, h), width: pct(screen.w + pad * 2, w), height: pct(screen.h + pad * 2, h) }}
           >
-            {STATES.flatMap((st) => [{ id: `${st.key}-page`, src: st.page, on: key === st.key && activeView === 'page' }, ...(st.modal ? [{ id: `${st.key}-modal`, src: st.modal, on: key === st.key && activeView === 'modal' }] : [])]).map((im) => (
-              <img key={im.id} src={im.src} alt="" aria-hidden={!im.on} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 motion-reduce:transition-none ${im.on ? 'opacity-100' : 'opacity-0'}`} />
+            {STATES.flatMap((st) => [{ id: `${st.key}-page`, alt: `A game's page in the Xbox app, rated ${st.label}`, src: st.page, on: key === st.key && activeView === 'page' }, ...(st.modal ? [{ id: `${st.key}-modal`, alt: `The details panel for a game rated ${st.label}`, src: st.modal, on: key === st.key && activeView === 'modal' }] : [])]).map((im) => (
+              <img key={im.id} src={im.src} alt={im.on ? im.alt : ''} aria-hidden={!im.on || undefined} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 motion-reduce:transition-none ${im.on ? 'opacity-100' : 'opacity-0'}`} />
             ))}
           </div>
           <img src={frame} alt="" width={w} height={h} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full pointer-events-none" />

@@ -12,12 +12,12 @@ function Frame() {
       <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Exhibit piece</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 734 1">
+          <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 734 1">
             <line stroke="#989898" x2="734" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Bobs Entertainment</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Bobs Entertainment</p>
     </div>
   );
 }
@@ -30,8 +30,9 @@ function ExternalLink() {
       rel="noopener noreferrer"
       className="relative shrink-0 size-[24px] cursor-pointer hover:opacity-70 transition-opacity" 
       data-name="external-link"
+      aria-label="Visit the Bobs Entertainment website (opens in a new tab)"
     >
-      <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+      <svg aria-hidden="true" className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
         <g>
           <path d={svgPaths.p1f4c3d00} stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
           <path d="M15 3H21V9" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />

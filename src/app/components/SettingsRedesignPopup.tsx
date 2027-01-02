@@ -31,7 +31,7 @@ function Head({ label, title }: { label: string; title: string }) {
   return (
     <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className={LABEL}>{label}</p>
-      <p className={BIG}>{title}</p>
+      <p role="heading" aria-level={2} className={BIG}>{title}</p>
     </div>
   );
 }
@@ -56,7 +56,7 @@ function Header() {
       <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 675 1">
+          <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 675 1">
             <line stroke="#989898" x2="675" y1="0.5" y2="0.5" />
           </svg>
         </div>
@@ -82,7 +82,7 @@ function Overview() {
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
       <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full sm:flex-[1_0_0]">
-        <p className={LABEL}>Overview</p>
+        <p role="heading" aria-level={2} className={LABEL}>Overview</p>
         <p className={`${BODY} w-full`}>I redesigned Xbox Settings for the PC app, Smart TV and web app, with handheld and mobile breakpoints in mind. With product and engineering partners, I defined one structure and navigation pattern that scales across devices and inputs, then refined it in working code.</p>
       </div>
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
@@ -117,7 +117,7 @@ function Summary() {
         <div key={i.h} className="flex sm:flex-col gap-[12px] sm:gap-[14px] items-start">
           <Icon icon={i.icon} />
           <div className="flex flex-col gap-[4px]">
-            <p className={LABEL}>{i.h}</p>
+            <p role="heading" aria-level={3} className={LABEL}>{i.h}</p>
             <p className={BODY}>{i.t}</p>
           </div>
         </div>
@@ -176,7 +176,7 @@ function Research() {
           <div key={w.h} className={`${PANEL} p-[14px] sm:p-[18px] md:p-[22px] flex flex-col gap-[14px] sm:gap-[22px]`}>
             <Icon icon={w.icon} tone="white" />
             <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.42px]">
-              <p className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px] leading-[1.25]">{w.h}</p>
+              <p role="heading" aria-level={3} className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px] leading-[1.25]">{w.h}</p>
               <p className="text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] leading-[1.35]">{w.t}</p>
             </div>
           </div>
@@ -216,7 +216,7 @@ function Design() {
           <div key={c.h} className={`${PANEL} p-[14px] sm:p-[20px] md:p-[24px] flex flex-col gap-[14px] sm:gap-[26px]`}>
             <Icon icon={c.icon} tone="white" />
             <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.42px]">
-              <p className="text-[#666] text-[12px] sm:text-[16px] md:text-[18px] leading-[1.2]">{c.h}</p>
+              <p role="heading" aria-level={3} className="text-[#666] text-[12px] sm:text-[16px] md:text-[18px] leading-[1.2]">{c.h}</p>
               <p className="text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] leading-[1.35]">{c.t}</p>
             </div>
           </div>
@@ -228,7 +228,7 @@ function Design() {
           <div key={p.h} className="flex gap-[12px] items-start">
             <Icon icon={p.icon} />
             <div className="flex flex-col gap-[4px]">
-              <p className={LABEL}>{p.h}</p>
+              <p role="heading" aria-level={3} className={LABEL}>{p.h}</p>
               <p className={BODY}>{p.t}</p>
             </div>
           </div>
@@ -396,7 +396,7 @@ function Scenarios() {
 function Workflow() {
   const Flow = ({ title, steps, accent }: { title: string; steps: string[]; accent?: boolean }) => (
     <div className="flex flex-col gap-[10px] sm:gap-[12px] w-full">
-      <p className={LABEL}>{title}</p>
+      <p role="heading" aria-level={2} className={LABEL}>{title}</p>
       <div className="flex flex-wrap items-center gap-x-[6px] gap-y-[8px]">
         {steps.map((st, i) => (
           <div key={st} className="flex items-center gap-[6px]">
@@ -449,7 +449,7 @@ function Learnings() {
         {learn.map((l) => (
           <div key={l.h} className="flex flex-col gap-[12px] sm:gap-[16px] border-t border-[#ebebeb] pt-[16px] sm:pt-[20px]">
             <Icon icon={l.icon} />
-            <p className="leading-[1.25] text-[#666] text-[14px] sm:text-[16px] md:text-[18px]">{l.h}</p>
+            <p role="heading" aria-level={3} className="leading-[1.25] text-[#666] text-[14px] sm:text-[16px] md:text-[18px]">{l.h}</p>
             <p className={BODY}>{l.t}</p>
           </div>
         ))}
@@ -502,7 +502,7 @@ function Reception() {
     <div className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-start relative shrink-0 w-full">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
         <p className={LABEL}>The reception</p>
-        <p className={BIG}>Coverage of the redesigned Xbox app</p>
+        <p role="heading" aria-level={2} className={BIG}>Coverage of the redesigned Xbox app</p>
         <p className={`${BODY} min-w-full w-[min-content] whitespace-pre-wrap`}>The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign, and the reorganized Settings was described as an improvement in their write-ups.</p>
       </div>
       <div className="w-full border-t border-[#ebebeb]">
@@ -526,7 +526,7 @@ export function SettingsRedesignPopup({ isOpen }: SettingsRedesignPopupProps) {
     <motion.div className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]">
       <Reveal><Header /></Reveal>
 
-      <p className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Redesigning Xbox Settings across every device</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Redesigning Xbox Settings across every device</p>
 
       <Reveal><Hero /></Reveal>
 

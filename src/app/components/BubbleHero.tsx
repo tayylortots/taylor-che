@@ -55,21 +55,24 @@ export function BubbleHero() {
         const touch = (e.nativeEvent as PointerEvent).pointerType === 'touch';
         if (touch && peek !== key) { open(key, e.currentTarget); return; } // first tap opens it, the second follows it
         if (touch && !k.href) { shut(); return; }
+        if (!k.href && (e.nativeEvent as PointerEvent).pointerType !== 'mouse') { if (peek === key) shut(); else open(key, e.currentTarget); return; } // pressed by a screen reader
         go(k.href);
       },
     };
     // a span, not a button, so the gradient runs through it in every browser
-    return <span role="button" tabIndex={0} className="hot" aria-label={k.href ? `${key}: open the ${k.note} case study` : key} {...on}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (k.href) go(k.href); } }}>{words(key + after, at)}</span>;
+    return <span role={k.href ? 'link' : 'button'} aria-expanded={k.href ? undefined : peek === key} tabIndex={0} className="hot" aria-describedby={`about-${at}`} {...on}
+      onKeyDown={(e) => { if (e.key === 'Enter' || (e.key === ' ' && !k.href)) { e.preventDefault(); if (k.href) go(k.href); else if (peek === key) shut(); else open(key, e.currentTarget); } else if (e.key === 'Escape') shut(); }}>{words(key + after, at)}</span>;
   };
 
   return (
     <section ref={root} aria-label="Introduction" className="pudding-hero relative h-[95dvh] sm:h-[90dvh] max-h-[972px] w-full bg-white overflow-hidden" style={{ containerType: 'inline-size' }}>
       <div className="hero-say headline">
-        <h1 ref={head}>
+        <h1 ref={head} tabIndex={-1} data-page-title="">
           <span>{hot('Taylor', 0)} {words('is a designer based in San Francisco,', 1)}</span> <span>{words('who finds a', 8)} {hot('good puzzle', 11)} {words('in', 13)} {hot('messy systems', 14, ',')}</span> <span>{words('and calm in', 16)} {hot('slow crafts', 19)} <Fizz /></span>
         </h1>
       </div>
+      {/* said after each word by screen readers, in place of the pictures */}
+      <div hidden>{[['Taylor', 0], ['good puzzle', 11], ['messy systems', 14], ['slow crafts', 19]].map(([key, at]) => <span key={at} id={`about-${at}`}>{PEEKS[key].about || `Opens the ${PEEKS[key].note} case study`}</span>)}</div>
 
 
       <button type="button" data-ink style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="intro-scroll absolute bottom-[48px] sm:bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-[12px] bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-[#767676]">
