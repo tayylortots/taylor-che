@@ -5,7 +5,7 @@ import { Eyebrow } from './SectionHead';
 // Same icon tile the summary rows use, so "The result" looks the same everywhere.
 export function ResultIcon() {
   return (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md bg-surface-strong text-text-soft">
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md bg-bg text-text-soft">
       <BadgeCheck className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
     </span>
   );
@@ -78,7 +78,7 @@ export function ResultPanel({
         )}
         {reviews && (
           <div className="flex flex-col gap-space-2 border-t border-border pt-space-3 sm:pt-space-4">
-            <p className="text-text text-caption md:text-small">What reviewers said</p>
+            <p className="text-text text-small">What reviewers said</p>
             <p className="leading-body text-text-muted text-small md:text-body">{reviews}</p>
           </div>
         )}

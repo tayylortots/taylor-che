@@ -104,7 +104,7 @@ export function PromptDemo({ c }: { c: PromptCase }) {
 
   return (
     <div ref={ref} className={`${PANEL} p-space-3 sm:p-space-4 flex flex-col gap-space-3 sm:gap-space-4 ${FONT}`}>
-      <p className="text-text text-caption uppercase tracking-[0.08em] leading-heading">{c.area}</p>
+      <p className="text-text text-caption tracking-body leading-heading">{c.area}</p>
 
       {/* composer */}
       <div className="rounded-sm bg-bg border border-border p-space-3 sm:p-space-4 flex flex-col gap-space-2">
@@ -170,7 +170,7 @@ export function SocialProof({ posts, cols = 3 }: { posts: Post[]; cols?: 2 | 3 }
               <span>Screenshot slot {i + 1}</span><span className="text-caption">Blur usernames before adding</span>
             </div>
           )}
-          <figcaption className="text-text-muted text-caption px-space-1"><span className="text-text uppercase tracking-[0.08em] text-caption ">{p.source}</span><br />{p.caption}</figcaption>
+          <figcaption className="text-text-muted text-caption px-space-1"><span className="text-text tracking-body text-caption ">{p.source}</span><br />{p.caption}</figcaption>
         </figure>
       ))}
     </div>

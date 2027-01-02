@@ -67,6 +67,13 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - `--color-text-soft` is for text of 24px and up, and for icons. Smaller text uses `--color-text-muted`, or `--color-text` on `--color-surface-strong`.
 - `--color-text-faint` #767676 is for the small labels above section titles. It's the lightest gray that passes, and only on white. On gray panels use `--color-text-muted`.
 - **Section headers** use `SectionHead` (label, title, and the paragraph as its children), so the paragraph sits close to its title. Use `Eyebrow` alone when the layout is different.
+- **One style per role** lives in `CaseParts.tsx`. Use these in case studies instead of picking sizes and gaps again:
+  - Gray card: `CARD`, with `<Item card title="…">` inside (title 18, text 14, 8px apart). Statements and quotes use `CARD_TITLE`.
+  - Items on the white page, under a line: `PLAIN_LIST` with `<Item title="…">` (title 16, text 16, 8px apart).
+  - Grids of cards: `CARD_GRID`. Panels with several blocks: `BIG_PANEL`. Question pills: `CHIP`.
+  - Paragraphs `BODY`, small headings `LABEL`, picture captions and quote sources `CAPTION`.
+  - Large statement on a gray panel: `Callout`. Press links: `Coverage`. Icon tiles: `Icon`, with `onPanel` on gray.
+  - Title and paragraph side by side: `<SectionHead split>`.
 
 - Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.4, `--leading-heading` 1.25.
 - Weights: regular and bold only. Medium isn't loaded.
