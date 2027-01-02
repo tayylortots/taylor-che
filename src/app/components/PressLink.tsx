@@ -1,3 +1,5 @@
+import { CARD_TEXT } from './CaseParts';
+
 // A link to an article or video about the work
 export function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
   return (
@@ -10,7 +12,7 @@ export function PressLink({ outlet, title, snippet, url }: { outlet: string; tit
           </svg>
         </div>
         <p className="font-['Work_Sans'] text-text-muted group-hover:text-text-strong transition-colors text-small sm:text-body md:text-lead not-italic leading-body">{title}<span className="sr-only"> (opens in a new tab)</span></p>
-        <p className="font-['Work_Sans'] text-text-muted text-small not-italic leading-body ">{snippet}</p>
+        <p className={CARD_TEXT}>{snippet}</p>
       </div>
     </a>
   );

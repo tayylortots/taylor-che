@@ -1,3 +1,4 @@
+import { LABEL } from './CaseParts';
 import { useEffect, useRef, useState } from 'react';
 import { RotateCcw, SkipForward, ArrowUp } from 'lucide-react';
 
@@ -104,7 +105,7 @@ export function PromptDemo({ c }: { c: PromptCase }) {
 
   return (
     <div ref={ref} className={`${PANEL} p-space-3 sm:p-space-4 flex flex-col gap-space-3 sm:gap-space-4 ${FONT}`}>
-      <p className="text-text text-caption tracking-body leading-heading">{c.area}</p>
+      <p className={LABEL}>{c.area}</p>
 
       {/* composer */}
       <div className="rounded-sm bg-bg border border-border p-space-3 sm:p-space-4 flex flex-col gap-space-2">

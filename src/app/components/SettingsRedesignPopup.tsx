@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
-import { ResultPanel, ResultHighlight } from './ResultPanel';
+import { ResultPanel, Summary } from './ResultPanel';
 import { Shuffle, Compass, Rocket, Scale, Users, Repeat, User, Bluetooth, Gamepad2, Monitor, Settings2, LayoutGrid, Accessibility, Tv, Smartphone, Globe, MousePointer2, Keyboard, Hand, Layers, Expand, Brain, Network } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import laptopImg from "../../assets/settings_laptop.webp";
@@ -20,7 +20,7 @@ import designImg from "../../assets/settings_design.webp";
 import phoneFrame from "../../assets/phone_frame.webp";
 import mobileVideo from "../../assets/settings_mobile.mp4";
 import mobilePoster from "../../assets/settings_mobile_poster.webp";
-import { BODY, LABEL, CARD_TITLE, CARD, BIG_PANEL, CHIP, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD, BIG_PANEL, CHIP, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -62,17 +62,17 @@ function Overview() {
         <p role="heading" aria-level={2} className={LABEL}>Overview</p>
         <p className={`${BODY} w-full`}>I redesigned Xbox Settings for the PC app, Smart TV and web app, with handheld and mobile breakpoints in mind. With product and engineering partners, I defined one structure and navigation pattern that scales across devices and inputs, then refined it in working code.</p>
       </div>
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
         <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className="text-text">Role</p>
+          <p className={LABEL}>Role</p>
           <p className="text-text-muted">Product Designer, Xbox</p>
         </div>
         <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className="text-text">Platforms</p>
+          <p className={LABEL}>Platforms</p>
           <p className="text-text-muted">PC app, Smart TV, web app</p>
         </div>
         <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className="text-text">Year</p>
+          <p className={LABEL}>Year</p>
           <p className="text-text-muted">2026</p>
         </div>
       </div>
@@ -80,31 +80,18 @@ function Overview() {
   );
 }
 
-function Summary() {
-  const items: { icon: LucideIcon; h: string; t: string; lead?: string }[] = [
-    { icon: Shuffle, h: "The problem", t: "Settings was organized differently on every device." },
-    { icon: Compass, h: "What I did", t: "Designed one structure that scales across devices and inputs." },
-    { icon: Rocket, h: "The result", lead: "Shipped to millions of players", t: "On PC, web and Smart TV, with one structure that scales across devices. NoobFeed and Geeky Gadgets called the reorganized Settings an improvement." },
-  ];
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
-      {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
-        ) : (
-        <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
-          <Icon icon={i.icon} />
-            <Item title={i.h}>{i.t}</Item>
-        </div>
-      ))}
-    </div>
-  );
-}
+// Three-line summary
+const SUMMARY: { icon: LucideIcon; h: string; t: string; lead?: string }[] = [
+  { icon: Shuffle, h: "The problem", t: "Settings was organized differently on every device." },
+  { icon: Compass, h: "What I did", t: "Designed one structure that scales across devices and inputs." },
+  { icon: Rocket, h: "The result", lead: "Shipped to millions of players", t: "On PC, web and Smart TV, with one structure that scales across devices. NoobFeed and Geeky Gadgets called the reorganized Settings an improvement." },
+];
 
 function OverviewGroup() {
   return (
     <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
       <Overview />
-      <Summary />
+      <Summary items={SUMMARY} />
     </div>
   );
 }
@@ -154,12 +141,14 @@ function Research() {
           </div>
         ))}
       </div>
+      <Group>
       <div className="flex flex-wrap gap-space-2 ">
         {questions.map((q) => (
           <span key={q} className={CHIP}>{q}</span>
         ))}
       </div>
       <p className={`${BODY} w-full`}>The real question wasn't how Settings should look on one device. It was what the underlying model should be, wherever it appears.</p>
+      </Group>
     </Section>
   );
 }

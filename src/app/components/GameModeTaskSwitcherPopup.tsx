@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
+import { Gamepad2, Scaling, Users } from 'lucide-react';
 import { Reveal } from './Reveal';
-import { ResultPanel, ResultHighlight, ResultIcon } from './ResultPanel';
+import { ResultPanel, Summary } from './ResultPanel';
 import { useState, useRef, useEffect } from 'react';
 import heroImage from "../../assets/hero_task_switcher.webp";
 import beforeImage from "../../assets/before_task_Switcher.webp";
@@ -11,7 +12,7 @@ import switcherImg from "../../assets/ts_switcher.webp";
 import redditImg from "../../assets/ts_reddit_post.webp";
 import similarImg from "../../assets/ts_similar.webp";
 import { HEIGHT as EDGE } from './GlassEdge';
-import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Item, Callout, Coverage } from './CaseParts';
+import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group } from './CaseParts';
 import { Eyebrow, SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -49,13 +50,13 @@ function OverviewOutcome() {
           <p className={BODY}>As the first designer to bridge the Xbox and Windows teams, I drove product vision for how players switch apps on Windows handheld devices over 4 months. I audited the existing Task Switcher hands-on with a controller, then designed and iterated a controller-first experience and handed the full design spec to the Windows team. It closely informed what was ultimately shipped. A huge shoutout to Christian Valencia, senior designer who took ownership and brought it across the finish line.</p>
         </div>
       </div>
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
         <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-          <p className="relative shrink-0 text-text">Role</p>
+          <p className={LABEL}>Role</p>
           <p className="relative shrink-0 text-text-muted">Product Designer, Xbox × Windows</p>
         </div>
         <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0">
-          <p className="relative shrink-0 text-text">Year</p>
+          <p className={LABEL}>Year</p>
           <p className="relative shrink-0 text-text-muted">2025</p>
         </div>
       </div>
@@ -82,28 +83,17 @@ function OverviewGroup() {
   return (
     <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
       <OverviewOutcome />
-      <Summary />
+      <Summary items={SUMMARY} />
     </div>
   );
 }
 
 // Three-line summary
-function Summary() {
-  const items = [
-    { h: "The problem", t: "Windows' Task Switcher was built for a mouse. On handhelds, the D-pad and buttons did nothing in it." },
-    { h: "What I did", t: "Audited it hands-on with a controller, benchmarked other devices, then designed and iterated a controller-first experience." },
-    { h: "The result", lead: "Called \"a literal godsend\" by reviewers", t: "Shipped in the Xbox Full Screen Experience and has reached 800,000+ players." },
-  ];
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
-      {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<ResultIcon />} h={i.h} lead={(i as any).lead} t={i.t} />
-        ) : (
-        <Item key={i.h} title={i.h}>{i.t}</Item>
-      ))}
-    </div>
-  );
-}
+const SUMMARY = [
+  { h: "The problem", t: "Windows' Task Switcher was built for a mouse. On handhelds, the D-pad and buttons did nothing in it." },
+  { h: "What I did", t: "Audited it hands-on with a controller, benchmarked other devices, then designed and iterated a controller-first experience." },
+  { h: "The result", lead: "Called \"a literal godsend\" by reviewers", t: "Shipped in the Xbox Full Screen Experience and has reached 800,000+ players." },
+];
 
 // My role
 function MyRole() {
@@ -300,7 +290,7 @@ function Gaps() {
     useTransform(p, [0.64, 0.72], [0, 1]),
   ];
 
-  const maxW = Math.max(300, Math.min(900, vh * 0.5 * (ROG.w / ROG.h) + 64)); // the picture panel and the captions share this width
+  const maxW = Math.max(300, Math.min(768, vh * 0.5 * (ROG.w / ROG.h) + 64)); // the picture panel and the captions share this width
 
   if (still) {
     return (
@@ -320,7 +310,7 @@ function Gaps() {
       <div className="sticky top-0 flex flex-col items-center justify-center gap-space-4 md:gap-space-5 w-full box-border pt-space-5" style={{ height: vh, paddingBottom: EDGE, containerType: 'inline-size' }}>
         <div className="w-full shrink-0 flex flex-col gap-space-2 font-['Work_Sans'] tracking-body">
           <Eyebrow>What I found</Eyebrow>
-          <p role="heading" aria-level={2} className="leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title">Three gaps that made it feel like a desktop on a small screen.</p>
+          <p role="heading" aria-level={2} className="text-balance leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title">Three gaps that made it feel like a desktop on a small screen.</p>
         </div>
         <div className="w-full min-h-0 rounded-sm sm:rounded-md bg-surface p-[var(--pad)] [--pad:var(--space-3)] sm:[@media(min-height:760px)]:[--pad:var(--space-4)] md:[@media(min-height:760px)]:[--pad:var(--space-5)] box-border" style={{ maxWidth: maxW, flex: `0 1 calc((min(100cqw, ${maxW}px) - 2 * var(--pad)) * ${ROG.h / ROG.w} + 2 * var(--pad))` }}>
           <div className="w-full h-full grid place-items-center" style={{ containerType: 'size' }}>
@@ -375,7 +365,7 @@ function UserVoice() {
     <div className="flex flex-col sm:flex-row gap-space-5 sm:gap-space-6 items-start sm:items-center w-full font-['Work_Sans'] tracking-body">
       <div className="flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4 sm:flex-1 min-w-0">
         <Eyebrow>In the wild</Eyebrow>
-        <p role="heading" aria-level={2} className="leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">Players were noticing too.</p>
+        <p role="heading" aria-level={2} className="text-balance leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">Players were noticing too.</p>
         <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen.</p>
         <blockquote className="border-l-2 border-border pl-space-4 mt-space-1 flex flex-col gap-space-2">
           <p className="leading-body text-text text-small sm:text-body md:text-lead">"I don't need and have never needed virtual desktop on a gaming handheld."</p>
@@ -421,14 +411,14 @@ function Iteration() {
           <Item key={st.h} title={st.h}>{st.t}</Item>
         ))}
       </div>
-      <div className="flex flex-col gap-space-4 w-full">
+      <Group>
       <p role="heading" aria-level={3} className={LABEL}>Learnings from auditing and iterating</p>
       <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {learn.map((l) => (
           <div key={l.h} className={CARD}><Item card title={l.h}>{l.t}</Item></div>
         ))}
       </div>
-      </div>
+      </Group>
     </div>
   );
 }
@@ -455,12 +445,25 @@ function Solution() {
   );
 }
 
-// Considerations section — styled like "A surprise constraint"
+// What shaped the design
 function Considerations() {
+  const items = [
+    { icon: Gamepad2, h: "Multiple input methods", t: "Supporting controller, touch and mouse." },
+    { icon: Scaling, h: "Handheld screen constraints", t: "Designing for a small screen without breaking the desktop experience." },
+    { icon: Users, h: "Two separate teams", t: "Navigating the technical and organizational realities of collaborating across them." },
+  ];
   return (
-    <Callout label="Considerations">
-      Three things shaped the design: supporting multiple input methods (controller, touch, and mouse), designing for handheld screen constraints without breaking the desktop experience, and navigating the technical and organizational realities of collaborating across two separate teams.
-    </Callout>
+    <Section>
+      <SectionHead label="Considerations" title="Three things shaped the design." />
+      <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-3`}>
+        {items.map((i) => (
+          <div key={i.h} className={CARD}>
+            <Icon icon={i.icon} onPanel />
+            <Item card title={i.h}>{i.t}</Item>
+          </div>
+        ))}
+      </div>
+    </Section>
   );
 }
 

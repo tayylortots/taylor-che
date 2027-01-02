@@ -11,7 +11,7 @@ export function SectionHead({ label, title, note, split = false, children }: { l
   const head = (
     <>
       <Eyebrow>{label}</Eyebrow>
-      <p role="heading" aria-level={2} className="leading-heading w-full text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">{title}</p>
+      <p role="heading" aria-level={2} className="leading-heading text-balance w-full text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">{title}</p>
     </>
   );
   const gaps = 'flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4';

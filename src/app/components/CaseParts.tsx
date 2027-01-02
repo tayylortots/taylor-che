@@ -5,10 +5,10 @@ import type { LucideIcon } from 'lucide-react';
 const FONT = "font-['Work_Sans'] not-italic tracking-body";
 const ROUND = 'rounded-sm sm:rounded-md';
 
-export const BODY = `leading-body text-text-muted text-small md:text-body ${FONT}`;      // paragraphs, and text under a plain item
-export const LABEL = `leading-body text-text text-small md:text-body ${FONT}`;           // small headings above paragraphs, lists and facts
-export const CARD_TITLE = `leading-heading text-text text-small sm:text-body md:text-lead ${FONT}`; // titles and statements on a gray card
-export const CARD_TEXT = `leading-body text-text-muted text-small ${FONT}`;              // text under a card title. 14px on every screen
+export const BODY = `text-pretty leading-body text-text-muted text-small md:text-body ${FONT}`;      // paragraphs, and text under a plain item
+export const LABEL = `leading-body text-text text-small ${FONT}`;                        // small headings above paragraphs, lists and facts. 14px, like the eyebrows, but darker
+export const CARD_TITLE = `text-balance leading-heading text-text text-small sm:text-body md:text-lead ${FONT}`; // titles and statements on a gray card
+export const CARD_TEXT = `text-pretty leading-body text-text-muted text-small ${FONT}`;              // text under a card title. 14px on every screen
 export const EYEBROW = `leading-body text-small ${FONT}`;                                // small label above a large title. Add the color: faint on white, muted on gray
 export const CAPTION = `leading-body text-text-muted text-caption ${FONT}`;              // under pictures, and quote sources
 
@@ -23,6 +23,11 @@ export const PLAIN_LIST = 'grid gap-space-5 w-full border-t border-border pt-spa
 // A case study section. The head, pictures and text inside sit one step apart.
 export function Section({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
+}
+
+// Things that belong together inside a section: a line and the pills it introduces, a small heading and its cards, buttons and the picture they change
+export function Group({ children }: { children: ReactNode }) {
+  return <div className="flex flex-col gap-space-4 w-full">{children}</div>;
 }
 
 // Small rounded tile that holds a line icon. White on gray cards, gray on the white page.
@@ -44,12 +49,13 @@ export function Item({ title, children, card = false }: { title: string; childre
   );
 }
 
-// A turning point in the story: a small label and one large statement on a gray panel
-export function Callout({ label, children }: { label: string; children: ReactNode }) {
+// A turning point in the story, on a gray panel: label, one short title, and the details at reading size
+export function Callout({ label, title, children }: { label: string; title: string; children: ReactNode }) {
   return (
     <div className={`${PANEL} w-full p-space-4 md:p-space-5 flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4`}>
-      <p role="heading" aria-level={2} className={`${EYEBROW} text-text-muted`}>{label}</p>
-      <p className={`leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading ${FONT}`}>{children}</p>
+      <p className={`${EYEBROW} text-text-muted`}>{label}</p>
+      <p role="heading" aria-level={2} className={`text-balance leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading ${FONT}`}>{title}</p>
+      <p className={BODY}>{children}</p>
     </div>
   );
 }

@@ -69,13 +69,17 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - **Section headers** use `SectionHead` (label, title, and the paragraph as its children), so the paragraph sits close to its title. Use `Eyebrow` alone when the layout is different.
 - **One style per role** lives in `CaseParts.tsx`. Use these in case studies instead of picking sizes and gaps again:
   - Gray card: `CARD`, with `<Item card title="…">` inside (title 18, text 14, 8px apart). Statements and quotes use `CARD_TITLE`.
-  - Items on the white page, under a line: `PLAIN_LIST` with `<Item title="…">` (title 16, text 16, 8px apart).
+  - Items on the white page, under a line: `PLAIN_LIST` with `<Item title="…">` (title 14, text 16, 8px apart).
   - Grids of cards: `CARD_GRID`. Panels with several blocks: `BIG_PANEL`. Question pills: `CHIP`.
-  - Paragraphs `BODY`, small headings `LABEL`, picture captions and quote sources `CAPTION`.
-  - Large statement on a gray panel: `Callout`. Press links: `Coverage`. Icon tiles: `Icon`, with `onPanel` on gray.
+  - Paragraphs `BODY`, small headings `LABEL` (14px like the eyebrows, but darker: Overview, What I did, Role), picture captions and quote sources `CAPTION`.
+  - Turning point on a gray panel: `Callout` (label, short title, details). Titles wrap with `text-balance` so no word sits alone. Title sizes are for one short sentence, never a paragraph. If a sentence lists things, make them cards. Press links: `Coverage`. Icon tiles: `Icon`, with `onPanel` on gray.
   - Title and paragraph side by side: `<SectionHead split>`.
+  - Things that belong together (a line and the pills it introduces, a small heading and its cards, buttons and their picture): wrap them in `Group` (16px). Otherwise `Section` spaces them 48px apart.
+  - The short version at the top of a page: `<Summary items>` in `ResultPanel.tsx`. The item with a `lead` becomes the result card.
+- **Text steps down by size and color:** title 18 dark, description 14 muted, label 12 muted. A label is never darker or wider-spaced than the text it introduces.
+- **One gap, one owner.** Space between blocks comes from the parent's `gap`. Don't add a margin on top of it, or the two add up.
 
-- Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.4, `--leading-heading` 1.25.
+- Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.5, `--leading-heading` 1.25.
 - Weights: regular and bold only. Medium isn't loaded.
 - Spacing: `--space-1` to `--space-8`, plus `--space-section` (64px on phones to 120px on desktop) between big sections.
 - Radius: `--radius-sm` 12, `--radius-md` 20, `--radius-full`.
@@ -83,7 +87,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - Letter spacing: `--tracking-body` (`tracking-body`) for Work Sans text.
 - Control heights: `--control-sm` 32 (inside a bar, like the menu), `--control-md` 40 (buttons, pills, arrows, icon tiles), `--control-touch` 44. Any control under 44px gets the `touch` class, which adds an invisible 44px tap area.
 - Icons: `--icon-sm` 16, `--icon-md` 20, `--icon-lg` 24, `--icon-xl` 32. Classes: `size-icon-sm`, `size-control-md`.
-- Container widths: `--container-page` 1829, `content` 900, `media` 760, `text` 640, `narrow` 450, `meta` 160. Classes: `max-w-content`, `w-meta`. The card's tallest height is `--page-height`.
+- Container widths: `--container-page` 1829, `content` 768 (case studies: 12 columns with 24px gaps. Text, cards and pictures all fill it, so don't cap text on its own), `media` 760, `text` 640, `narrow` 450, `meta` 160. Classes: `max-w-content`, `w-meta`. The card's tallest height is `--page-height`.
 - Layers: `z-content`, `z-raised`, `z-edge`, `z-nav`, `z-skip`, `z-dialog`, and `--layer-cursor` on top. Never type a z-index number.
 - **Positions don't get their own tokens.** Build them from layout (flex, grid, centering) and spacing tokens: `top-space-6`, or `calc(var(--space-6) + var(--control-md))` when something has to clear a control.
 

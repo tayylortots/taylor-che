@@ -1,3 +1,4 @@
+import { LABEL } from './CaseParts';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -62,7 +63,7 @@ export function BeforeGallery({ screens }: { screens: BeforeScreen[] }) {
       </button>
       <div className="flex items-start justify-between gap-space-4">
         <div className="flex flex-col gap-space-1 min-w-0">
-          <p className="text-text text-small md:text-body">{cur.group}, {cur.l}</p>
+          <p className={LABEL}>{cur.group}, {cur.l}</p>
           <p className="text-text-muted text-small leading-body">{cur.note}</p>
         </div>
         <div className="flex items-center gap-space-1 shrink-0">

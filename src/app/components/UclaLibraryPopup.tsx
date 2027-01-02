@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { BookOpen, GraduationCap } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { ResultPanel } from './ResultPanel';
 import svgPaths from "../../imports/svg-o69cactyx9";
@@ -15,7 +16,7 @@ import imgDsDropdown from "../../assets/ucla_ds_dropdown.webp";
 import imgDsControls from "../../assets/ucla_ds_controls.webp";
 import imgDsCriteria from "../../assets/ucla_ds_criteria.webp";
 import imgDsAccess from "../../assets/ucla_ds_access.webp";
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Callout } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Section, Icon, Item, Callout, Group } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import imgDsResults from "../../assets/ucla_ds_results.webp";
 
@@ -77,7 +78,7 @@ function Frame12() {
 function Frame13() {
   return (
     <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-      <p className="relative shrink-0 text-text">Role</p>
+      <p className={LABEL}>Role</p>
       <p className="relative shrink-0 text-text-muted">Design lead</p>
     </div>
   );
@@ -86,7 +87,7 @@ function Frame13() {
 function Frame14() {
   return (
     <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-      <p className="relative shrink-0 text-text">Year</p>
+      <p className={LABEL}>Year</p>
       <p className="relative shrink-0 text-text-muted">2023</p>
     </div>
   );
@@ -94,7 +95,7 @@ function Frame14() {
 
 function Frame10() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
       <Frame13 />
       <Frame14 />
     </div>
@@ -190,12 +191,19 @@ function Frame44() {
 
 function Frame18() {
   return (
-    <Callout label="Balancing the needs of two audiences">
-          <span className="text-text">Students</span>
-          {` wanted a simple search experience, as if performing a Google Search, but`}
-          <span className="text-text">{` librarians`}</span>
-          {` and researchers want to maintain traditional research practices.`}
-    </Callout>
+    <Section>
+      <SectionHead label="The challenge" title="Balancing the needs of two audiences" />
+      <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
+        <div className={CARD}>
+          <Icon icon={GraduationCap} onPanel />
+          <Item card title="Students">Wanted a simple search experience, as if performing a Google Search.</Item>
+        </div>
+        <div className={CARD}>
+          <Icon icon={BookOpen} onPanel />
+          <Item card title="Librarians and researchers">Wanted to maintain traditional research practices.</Item>
+        </div>
+      </div>
+    </Section>
   );
 }
 
@@ -216,7 +224,7 @@ function IdeaRow({ image, number, title }: { image: string; number: string; titl
         <img loading="lazy" decoding="async" alt={`Mockup for ${number}`} className="max-w-[85%] max-h-[60%] object-contain pointer-events-none" src={image} />
       </div>
       <div className="content-stretch flex flex-col gap-space-2 items-start justify-center leading-body min-h-px min-w-px relative text-text-muted text-small md:text-body tracking-body sm:flex-[1_0_0]">
-        <p className="font-['Work_Sans'] font-regular relative shrink-0 text-text">{number}</p>
+        <p className={LABEL}>{number}</p>
         <p role="heading" aria-level={3} className="font-['Work_Sans'] font-regular relative shrink-0">{title}</p>
       </div>
     </div>
@@ -256,10 +264,8 @@ function Frame19() {
 
 function Frame27() {
   return (
-    <Callout label="A surprise constraint">
-          {`Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that `}
-          <span className="text-text">Primo's backend limitations would prevent the implementation of a "suggestions" feature</span>
-          , requiring us to explore alternative solutions.
+    <Callout label="A surprise constraint" title="Primo's backend couldn't support suggestions.">
+      Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that its limitations would prevent us from building a "suggestions" feature, so we had to explore alternative solutions.
     </Callout>
   );
 }
@@ -282,19 +288,19 @@ function Frame38() {
         </div>
 
         {/* Captions: under the screenshot on small screens, beside it (with leader lines) on large screens */}
-        <div className="flex flex-row gap-space-4 sm:gap-space-5 lg:gap-0 lg:block lg:relative lg:flex-1 lg:ml-[3.6%]">
+        <div className="flex flex-row gap-space-4 sm:gap-space-5 lg:gap-space-2 lg:flex-col lg:relative lg:flex-1 lg:ml-[3.6%]">
           {/* Bracket pointing at the result cards */}
           <div className="hidden lg:block absolute left-0 top-[0.6%] h-[44.7%] w-icon-sm">
             <svg className="block w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 18.5833 154.667">
               <path d={svgPaths.p2973cd00} fill="var(--color-icon)" />
             </svg>
           </div>
-          <div className="flex-1 lg:flex-none">
-            <p className={`${CARD_TEXT} lg:absolute lg:left-space-6 lg:right-0 lg:top-[10%]`}>Enhancing search result cards so users can quickly evaluate resources and see availability and key details when available.</p>
+          <div className="flex-1 lg:flex-none lg:min-h-[50%] lg:flex lg:items-center lg:pl-space-6">
+            <p className={CARD_TEXT}>Enhancing search result cards so users can quickly evaluate resources and see availability and key details when available.</p>
           </div>
 
           {/* Line pointing at the banner */}
-          <div className="flex-1 lg:flex-none lg:absolute lg:left-0 lg:right-0 lg:top-[52.9%] lg:flex lg:items-center lg:gap-space-4 xl:gap-space-3">
+          <div className="flex-1 lg:flex-none lg:flex lg:items-center lg:gap-space-4 xl:gap-space-3">
             <svg className="hidden lg:block shrink-0 w-icon-sm h-auto rotate-180" fill="none" viewBox="0 0 18.3333 2.66667">
               <path d={svgPaths.p3a3b5d80} fill="var(--color-icon)" />
             </svg>
@@ -344,7 +350,7 @@ function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt
         <img loading="lazy" decoding="async" alt={alt} className="w-full h-auto max-h-[520px] object-contain pointer-events-none" src={src} />
       </div>
       <div className="flex flex-col gap-space-1">
-        <p className="font-['Work_Sans'] text-text text-small tracking-body">{label}</p>
+        <p className={LABEL}>{label}</p>
         <p className={CARD_TEXT}>{caption}</p>
       </div>
     </div>
@@ -357,7 +363,7 @@ function FrameDesignSystem() {
       <SectionHead label="Design system" title="Aligning Primo with the new UCLA Library design system">
         Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.
       </SectionHead>
-      <div className="flex flex-col gap-space-4 w-full">
+      <Group>
         <p role="heading" aria-level={3} className={LABEL}>Components</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-space-3 sm:gap-x-space-4 md:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 w-full">
         <DsTile className="md:col-span-3" src={imgDsButtons} alt="Primary button styles on desktop and mobile, default and hover, with and without an arrow" label="Buttons" caption="Primary buttons for desktop and mobile, default and hover." />
@@ -365,15 +371,15 @@ function FrameDesignSystem() {
         <DsTile className="md:col-span-4" src={imgDsLinks} alt="Primary link styles for how to get it, journal contents, available online and check availability" label="Links" caption="Link styles for access and availability actions, with underlined hover states." />
         <DsTile className="md:col-span-2" src={imgDsDropdown} alt="Sort by drop-down in closed and open states" label="Drop-down" caption="Sort drop-down, closed and open." />
         </div>
-      </div>
-      <div className="flex flex-col gap-space-4 w-full">
+      </Group>
+      <Group>
         <p role="heading" aria-level={3} className={LABEL}>In context</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-space-3 sm:gap-x-space-4 md:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 w-full">
         <DsTile className="md:col-span-3" src={imgDsAccess} alt="Access Online and Request pop-up using the redesigned components" label="Access Online" caption="The access and request pop-up, rebuilt with the new buttons and links." />
         <DsTile className="md:col-span-3" src={imgDsCriteria} alt="Advanced Search modal using the redesigned form components" label="Advanced Search" caption="The Advanced Search form with the updated tabs, radio options, filter rows, and drop-downs." />
         <DsTile className="md:col-span-6" src={imgDsResults} alt="Search results page using the redesigned components" label="Search results" caption="The results page with the redesigned facets, result cards, and action buttons." />
         </div>
-      </div>
+      </Group>
     </div>
   );
 }

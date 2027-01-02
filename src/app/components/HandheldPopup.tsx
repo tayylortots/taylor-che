@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { Reveal } from './Reveal';
-import { ResultPanel, ResultHighlight } from './ResultPanel';
+import { ResultPanel, Summary } from './ResultPanel';
 import imgHandheldCompatibilityGif from "figma:asset/a0bd4d9bfd5b68d04c56e87ed54843c28e9d1ecf.gif";
 import { DeviceShot, ROG } from './DeviceShot';
 import { useState } from 'react';
@@ -11,7 +11,7 @@ import mostlyModal from "../../assets/hc_mostly_modal.webp";
 import unsPage from "../../assets/hc_unsupported_page.webp";
 import unsModal from "../../assets/hc_unsupported_modal.webp";
 import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Users } from 'lucide-react';
-import { BODY, LABEL, CARD_TITLE, PANEL, CARD, CHIP, CARD_GRID, Section, Icon, Item } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, PANEL, CARD, CHIP, CARD_GRID, Section, Icon, Item, Group } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import type { LucideIcon } from 'lucide-react';
 
@@ -45,31 +45,22 @@ function OverviewGroup() {
           <p role="heading" aria-level={2} className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>I designed how handheld compatibility shows up in the Xbox app: the ratings and icons, a quick modal, and a details panel. Players can tell whether a game will work before they play it.</p>
         </div>
-        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
+        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
           <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className="text-text">Role</p>
+            <p className={LABEL}>Role</p>
             <p className="text-text-muted">Product Designer, Xbox</p>
           </div>
           <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className="text-text">Where</p>
+            <p className={LABEL}>Where</p>
             <p className="text-text-muted">Xbox app, on handhelds</p>
           </div>
           <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className="text-text">Year</p>
+            <p className={LABEL}>Year</p>
             <p className="text-text-muted">2025</p>
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
-        {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
-        ) : (
-          <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
-            <Icon icon={i.icon} />
-            <Item title={i.h}>{i.t}</Item>
-          </div>
-        ))}
-      </div>
+      <Summary items={items} />
     </div>
   );
 }
@@ -101,12 +92,14 @@ function Challenge() {
           </div>
         ))}
       </div>
+      <Group>
       <p className={`${BODY} w-full`}>On a small handheld screen, I couldn't show everything. I had to decide:</p>
       <div className="flex flex-wrap gap-space-2 w-full">
         {questions.map((q) => (
           <span key={q} className={CHIP}>{q}</span>
         ))}
       </div>
+      </Group>
     </Section>
   );
 }
@@ -150,7 +143,7 @@ function RatingStates() {
   const pct = (v: number, t: number) => `${(v / t) * 100}%`;
   const pill = (active: boolean) => `font-['Work_Sans'] text-caption sm:text-small tracking-body touch h-control-md pressable rounded-full px-space-3 sm:px-space-4 border cursor-pointer flex items-center gap-space-2 ${active ? 'bg-text border-text text-white' : 'bg-transparent border-border-strong text-text-muted hover:border-icon hover:text-text-strong'}`;
   return (
-    <Section>
+    <Group>
       <SectionHead label="The ratings" title="Three ratings, one consistent pattern." />
         <div className="flex flex-wrap gap-space-2" role="group" aria-label="Compatibility rating">
         {STATES.map((st) => (
@@ -185,7 +178,7 @@ function RatingStates() {
           </div>
         )}
       </div>
-    </Section>
+    </Group>
   );
 }
 
