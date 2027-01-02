@@ -92,7 +92,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 ## Where the move to tokens stands
 - Done: the site's grays, type, spacing, corners, controls, icons, container widths and layers. Unused code is removed.
 - Still in pixels on purpose: the sizes of specific pictures and mockups (they follow the image), panel minimum heights, 1px overlaps that hide seams, and the mahjong artwork.
-- Unused image files are still in `src/assets`.
+- `src/assets` holds only files the site uses. Images imported as `figma:asset/name.png` load the `.webp` with the same name, so the `.png` itself may not exist.
 
 ## Good to know
 - Headings in case studies are `<p role="heading" aria-level>` so the theme's default heading styles don't change how they look.
