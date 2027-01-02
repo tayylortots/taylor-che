@@ -98,6 +98,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - **Hover** darkens text (`hover:text-text-strong`) or fills the background. Never fade text with opacity: it drops below 4.5:1.
 - **Pressed and disabled:** add `pressable` to buttons and links, `pressable-lg` to cards and big pictures. Both have a reduced-motion version.
 - **Focus** comes from the base style. On dark backgrounds add `focus-visible:outline-white`. If the focused element is invisible (the before/after slider), put the ring on its frame with `has-[:focus-visible]`.
+- **The bubble only wraps what's in `CLICKABLE`** (`PuddingCursor.tsx`). When something clickable gets a new role or element, check it's on that list, and hover all four hero words after touching them. It pops the moment its outline touches the edge of the card, with no allowance.
 - **Selected** uses `aria-pressed` or `aria-current` plus a shape or fill, never color alone.
 - **Floating over pictures:** the menu sits on `bg-bg/97` with `text-text`, so the text passes 4.5:1 and the selected pill still shows, even over black. Don't make it more see-through or lighten its text.
 - **Overlays** (`BeforeGallery.tsx`) move focus in, keep it in, close with Esc and give it back.
