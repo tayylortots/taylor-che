@@ -112,7 +112,6 @@ void main(){
 }`;
 
 
-const SCROLL_BUFFER = 36; // px something it holds can slide past the edge of the frame before the bubble pops
 const OPEN_MS = 240; // how long the pointer rests in the middle of a word, merged with its bubble, before the picture opens
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -120,7 +119,7 @@ const snug = (h: number) => Math.max(0, (h - 36) * 0.08); // room between a word
 const TILE = 360; // the canvas is this big and travels with the cursor; it grows when it wraps something larger
 const OUTLINE = 1.25; // px, as on the first one
 const PAD = 10;   // how far it reaches past what it wraps
-const CLICKABLE = 'a[href], button, summary, [role="button"], label[for], [class*="cursor-pointer"], [class*="cursor-zoom"]';
+const CLICKABLE = 'a[href], button, summary, [role="button"], [role="link"], label[for], [class*="cursor-pointer"], [class*="cursor-zoom"]';
 
 export function PuddingCursor({ active = true }: { active?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -166,7 +165,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     type Spot = { x: number; y: number; w: number; h: number }; const sheet = { w: 0, h: 0 }, spot: { head: Spot | null; fizz: Spot | null } = { head: null, fizz: null }; let at2: { x: number; y: number; w: number } | null = null, stale = false, movedAt = 0, drawnAt = 0, menuAt = -1e4, nr: DOMRect | undefined;
     const rests = Object.keys(PEEKS).map((key) => ({ key, g: 0, v: 0, j: 0, x: 0, y: 0, w: 1, h: 1 })), order = ['Taylor', 'good puzzle', 'messy systems', 'slow crafts'], WB = new Float32Array(16);
     let mx = 0, my = 0, over = false, used = false, size = 0, inHero = false, inGlass = false, lookedAt = 0; // inGlass: over the footer's links, where drops take over from the bubble
-    let scrolled = false, grip: HTMLElement | null = null, slack = 0; // popped by scrolling; what it holds, and how much of that was hidden when it took hold
+    let scrolled = false, grip: HTMLElement | null = null, slack = 0, room = 0, heldAt = 0; // popped by scrolling; what it holds, how much of that was past the edge when it took hold, how far the bubble reaches past it, and where it was a frame ago
     let popped: Element | null = null, pending = false, swell = 0, mid = [0, 0, 1];
     let target: HTMLElement | null = null, since = 0, held: HTMLElement | null = null, cap = 0, hold = 0, holdV = 0, jolt = 0, cw = TILE, ch = TILE; const box = { w: 0, h: 0, r: 0, x: 0, y: 0 };
     const tip = { x: 0, y: 0, vx: 0, vy: 0 }; let sizeV = 0, hush = intro.on ? 1 : 0, joinedAt = -1e4; // hush: during the opening it only bends what is really there
@@ -252,17 +251,17 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     const under = () => { const n = document.elementFromPoint(mx, my); inHero = !!n && !!pudding.hero?.contains(n); inGlass = !!n?.closest('[data-glass]');
       const cl = document.querySelector('[data-clear]')?.getBoundingClientRect(), near = 75; clear = !!cl && mx > cl.left - near && mx < cl.right + near && my > cl.top - near && my < cl.bottom + near; // wherever the bubble could touch a case study
       const hit = n?.closest<HTMLElement>(CLICKABLE) || null, ok2 = hit && !inGlass && fits(hit) ? hit : null;
-      if (popped && (!popped.isConnected || !n || !popped.contains(n) || (scrolled && seen(popped as HTMLElement).cut < 2))) { popped = null; scrolled = false; tip.x = mx; tip.y = my; } // off what was clicked: a new bubble
+      if (popped && (!popped.isConnected || !n || !popped.contains(n) || (scrolled && seen(popped as HTMLElement, room).cut <= slack + 1))) { popped = null; scrolled = false; tip.x = mx; tip.y = my; } // off what was clicked: a new bubble
       if (ok2 !== target) { target = ok2; since = performance.now(); }
     };
     // what can be seen of something: the bubble wraps that part, so cards cut off by the edge of the window work too
-    const seen = (n: HTMLElement) => {
-      const r = n.getBoundingClientRect(); let l = Math.max(r.left, 0), t = Math.max(r.top, 0), R = Math.min(r.right, window.innerWidth), b = Math.min(r.bottom, window.innerHeight);
+    const seen = (n: HTMLElement, room = 0) => { // room: how far the bubble itself reaches past it, above and below
+      const r = n.getBoundingClientRect(); let l = Math.max(r.left, 0), t = Math.max(r.top, 0), R = Math.min(r.right, window.innerWidth), b = Math.min(r.bottom, window.innerHeight), ceiling = 0, floor = window.innerHeight; // ceiling, floor: the nearest edges above and below
       for (let p = n.parentElement; p && p !== document.body; p = p.parentElement) {
         const cs = getComputedStyle(p); if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
-        const c = p.getBoundingClientRect(); l = Math.max(l, c.left); t = Math.max(t, c.top); R = Math.min(R, c.right); b = Math.min(b, c.bottom);
+        const c = p.getBoundingClientRect(); l = Math.max(l, c.left); t = Math.max(t, c.top); R = Math.min(R, c.right); b = Math.min(b, c.bottom); ceiling = Math.max(ceiling, c.top); floor = Math.min(floor, c.bottom);
       }
-      const cut = Math.max(l - r.left, t - r.top, r.right - R, r.bottom - b, 0); // how much of it is hidden
+      const cut = Math.max(l - r.left, r.right - R, ceiling - r.top + room, r.bottom - floor + room, 0); // how much of it is hidden
       // where it is cut off, the bubble stops just inside the edge instead of spilling over it
       if (l > r.left + 1) l += PAD + 4; if (t > r.top + 1) t += PAD + 4; if (R < r.right - 1) R -= PAD + 4; if (b < r.bottom - 1) b -= PAD + 4;
       return { left: l, top: t, width: R - l, height: b - t, cut };
@@ -310,10 +309,15 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       const opening = intro.on, since0 = intro.t0 ? t - intro.t0 : -1; // the opening: blown up in the middle of the card, then it floats down to wait under the sentence
       const hx = HX + W / 2, hy = HY + H * (opening && since0 < AT.words - 100 ? 0.48 : 0.745), RAD = clamp(W * 0.056, 46, 82);
       if (!placed && o) { placed = true; tip.x = hx; tip.y = hy; }
-      // Scrolling what it holds past the edge of the frame: a little give, then it pops. It comes back once that is fully in view, or the pointer moves off.
+      // Scrolling what it holds: it pops the moment its outline touches the edge of the frame. It comes back once there is room for it again, or the pointer moves off.
       const has = popped || pending || touch || calm || !live.current ? null : held && cap > 0.4 ? held : looking && pic > 0.4 && target?.dataset.word ? target : null;
-      if (has !== grip) { grip = has; slack = has ? seen(has).cut : 0; }
-      else if (has && has.isConnected) { const c = seen(has).cut; if (c > slack + SCROLL_BUFFER) { pop(has); scrolled = true; } else slack = Math.min(slack, c); }
+      if (has !== grip) { grip = has; if (has) slack = 1e4; }
+      else if (has && has.isConnected) {
+        const was = room, from = heldAt; heldAt = has.getBoundingClientRect().top;
+        room = has === held && cap > 0.4 ? (has.dataset.word ? snug(has.offsetHeight) : PAD) : Math.max(0, mid[2] - has.offsetHeight / 2); // around a word or a button, or a whole picture
+        const c = seen(has, room).cut; if (heldAt === from && room !== was) slack = c; // only growing, not scrolled
+        else if (c > slack + 1) { pop(has); scrolled = true; } else slack = Math.min(slack, c);
+      }
       // Switched off: nothing follows the pointer. Pointing at a word still makes its bubble jiggle, and its picture opens from the word itself.
       const free = bubbleCursor.on;
       if (wasFree && !free && size > 0.1 && !popped && !calm) { // however it was switched off, it goes with a pop (a normal click has popped it already)
