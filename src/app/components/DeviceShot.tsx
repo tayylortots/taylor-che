@@ -23,9 +23,9 @@ export function DeviceShot({ device, src, alt, width, height, lazy = true, posit
   const pct = (v: number, total: number) => `${(v / total) * 100}%`;
   return (
     <div
-      className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[16px] sm:p-[28px] md:p-[40px] box-border"
+      className="relative w-full rounded-sm sm:rounded-md bg-surface p-space-4 sm:p-space-5 md:p-space-7 box-border"
     >
-      <div className="relative w-full mx-auto max-w-[900px]" style={{ aspectRatio: `${w} / ${h}` }}>
+      <div className="relative w-full mx-auto max-w-content" style={{ aspectRatio: `${w} / ${h}` }}>
         {video ? (
           <video
             src={src}

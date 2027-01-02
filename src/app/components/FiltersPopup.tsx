@@ -4,7 +4,7 @@ import { Reveal } from './Reveal';
 import { BeforeGallery } from './BeforeGallery';
 import type { BeforeScreen } from './BeforeGallery';
 import { ResultPanel, ResultHighlight } from './ResultPanel';
-import { Layers, SlidersHorizontal, LayoutGrid, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass, Gauge } from 'lucide-react';
+import { Layers, SlidersHorizontal, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import heroVideo from '../../assets/filters_hero.mp4';
 import heroPoster from '../../assets/filters_hero_poster.webp';
@@ -47,15 +47,14 @@ const IMG: Record<string, string | undefined> = {
   shippedHeader: headerShippedImg, // redesigned header, existing PC app
 };
 
-const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
-const BIG = "leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
-const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
-const PANEL = "bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
-const IMGCLS = "block w-full h-auto rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
+const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
+const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
+const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
 
 function Head({ label, title }: { label: string; title: string }) {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
       <p className={LABEL}>{label}</p>
       <p role="heading" aria-level={2} className={BIG}>{title}</p>
     </div>
@@ -64,29 +63,29 @@ function Head({ label, title }: { label: string; title: string }) {
 
 function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
   return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] ${tone === 'white' ? 'bg-white' : 'bg-[#f1f1f1]'} text-[#8c8c8c]`}>
-      <I className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md ${tone === 'white' ? 'bg-bg' : 'bg-surface-strong'} text-text-soft`}>
+      <I className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
     </span>
   );
 }
 
 function Section({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">{children}</div>;
+  return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
 }
 
 // A picture, or a clearly labelled placeholder until the image is added.
-const R_STD = 'rounded-[12px] sm:rounded-[16px] md:rounded-[20px]';
-const R_SMALL = 'rounded-[8px] sm:rounded-[10px] md:rounded-[12px]';
+const R_STD = 'rounded-sm sm:rounded-md';
+const R_SMALL = 'rounded-sm';
 
 function Shot({ id, label, ratio = '16 / 10', alt, round = R_STD }: { id: string; label: string; ratio?: string; alt: string; round?: string }) {
   const src = IMG[id];
   if (src) return <img src={src} alt={alt} loading="lazy" decoding="async" className={`block w-full h-auto ${round} object-cover object-top ring-1 ring-inset ring-black/[0.12]`} style={{ aspectRatio: ratio }} />;
   return (
     <div
-      className={`w-full ${round} border border-dashed border-[#d6d6d6] bg-[#f6f6f6] flex items-center justify-center text-center px-[16px]`}
+      className={`w-full ${round} border border-dashed border-border-strong bg-surface flex items-center justify-center text-center px-space-4`}
       style={{ aspectRatio: ratio }}
     >
-      <p className="font-['Work_Sans'] text-[#a0a0a0] text-[12px] sm:text-[14px] tracking-[0.42px]">Add image: {label}</p>
+      <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small tracking-body">Add image: {label}</p>
     </div>
   );
 }
@@ -94,9 +93,9 @@ function Shot({ id, label, ratio = '16 / 10', alt, round = R_STD }: { id: string
 // The hero image sits at the top of the gray panel and bleeds off its bottom edge.
 function Hero() {
   return (
-    <div className="flex flex-col gap-[8px] w-full">
-    <div className="relative w-full overflow-hidden rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] px-[16px] pt-[16px] sm:px-[28px] sm:pt-[28px] md:px-[40px] md:pt-[40px] aspect-[4/3] sm:aspect-[16/10] box-border">
-      <div className="absolute left-[16px] right-[16px] top-[16px] sm:left-[28px] sm:right-[28px] sm:top-[28px] md:left-[40px] md:right-[40px] md:top-[40px] bottom-0 overflow-hidden rounded-t-[8px] sm:rounded-t-[12px] md:rounded-t-[16px] bg-[#0b0c0e]">
+    <div className="flex flex-col gap-space-2 w-full">
+    <div className="relative w-full overflow-hidden rounded-sm sm:rounded-md bg-surface px-space-4 pt-space-4 sm:px-space-5 sm:pt-space-5 md:px-space-7 md:pt-space-7 aspect-[4/3] sm:aspect-[16/10] box-border">
+      <div className="absolute inset-x-space-4 top-space-4 sm:inset-x-space-5 sm:top-space-5 md:inset-x-space-7 md:top-space-7 bottom-0 overflow-hidden rounded-t-sm md:rounded-t-md bg-[#0b0c0e]">
         <video
           src={heroVideo}
           poster={heroPoster}
@@ -110,23 +109,23 @@ function Hero() {
         />
       </div>
     </div>
-    <p className="text-center font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned filter panel, in the new PC app</p>
+    <p className="text-center font-['Work_Sans'] text-text-muted text-caption tracking-body">The redesigned filter panel, in the new PC app</p>
     </div>
   );
 }
 
 function Frame() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Shipped</p>
+    <div className="content-stretch flex flex-col sm:flex-row gap-space-2 sm:gap-space-3 items-start sm:items-center relative shrink-0 w-full">
+      <p className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Shipped</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 681 1">
-            <line stroke="#989898" x2="681" y1="0.5" y2="0.5" />
+            <line stroke="var(--color-icon)" x2="681" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Filtering and sorting across Xbox</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Filtering and sorting across Xbox</p>
     </div>
   );
 }
@@ -138,32 +137,32 @@ function Overview() {
     { icon: BadgeCheck, h: "The result", lead: "Shipped to millions of players", t: "A redesigned header and quick filters, and a north star that now guides the new PC app. Reviewers of the new app call its filters easier to use with a controller." },
   ];
   return (
-    <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
-      <div className="content-stretch flex flex-col lg:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
-        <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full lg:flex-[1_0_0]">
+    <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
+      <div className="content-stretch flex flex-col lg:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
+        <div className="flex flex-col gap-space-2 items-start w-full lg:flex-[1_0_0]">
           <p role="heading" aria-level={2} className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>
             I led the initial UX exploration for a unified filtering experience, including the interaction model for the redesigned filter panel. The framework was subsequently refined with design-system and engineering partners and carried forward into the new PC app experience. Along the way, the existing PC app shipped the redesigned header and quick filters.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 font-['Work_Sans'] gap-x-[24px] md:gap-x-[32px] gap-y-[24px] sm:gap-y-[28px] md:gap-y-[32px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 font-['Work_Sans'] gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
           {[["Role", "Lead Product Designer (Design DRI), Xbox"], ["Team", "4+ engineers, 1 PM, 1 designer (Sanika)"], ["Where", "Xbox PC app and across Xbox experiences"], ["Year", "2025"]].map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full sm:w-[150px] md:w-[170px]">
-              <p className="text-[#666]">{k}</p>
-              <p className="text-[#767676]">{v}</p>
+            <div key={k} className="flex flex-col gap-space-2 items-start w-full sm:w-meta">
+              <p className="text-text">{k}</p>
+              <p className="text-text-muted">{v}</p>
             </div>
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] sm:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[56px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
         {items.map((i) => i.h === "The result" ? (
           <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
-          <div key={i.h} className="flex items-start sm:flex-col gap-[14px] sm:gap-[12px]">
+          <div key={i.h} className="flex items-start sm:flex-col gap-space-4 sm:gap-space-3">
             <Icon icon={i.icon} />
-            <div className="flex flex-col gap-[4px]">
-              <p role="heading" aria-level={3} className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">{i.h}</p>
-              <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[1.4]">{i.t}</p>
+            <div className="flex flex-col gap-space-1">
+              <p role="heading" aria-level={3} className="text-text text-small md:text-body">{i.h}</p>
+              <p className="text-text-muted text-caption sm:text-small leading-body">{i.t}</p>
             </div>
           </div>
         ))}
@@ -182,24 +181,6 @@ const BEFORE_SCREENS: BeforeScreen[] = [
   { src: beforeWebImg, group: "Web", l: "Browse all games", note: "Sort and filters live in a sidebar of collapsible sections." },
 ];
 
-function BeforeGroup({ title, cols, items, ratio = '1600 / 1010', className = '' }: { title: string; cols: string; items: string[][]; ratio?: string; className?: string }) {
-  return (
-    <div className={`flex flex-col gap-[12px] w-full ${className}`}>
-      <p className={LABEL}>{title}, before</p>
-      <div className={`grid grid-cols-1 ${cols} gap-[12px] sm:gap-[16px] md:gap-[24px] w-full`}>
-        {items.map(([id, l, note]) => (
-          <div key={id} className="flex flex-col gap-[10px]">
-            <Shot id={id} label={`${title} ${l}, before`} ratio={ratio} round={R_SMALL} alt={`${l} filtering on ${title}`} />
-            <div className="flex flex-col gap-[2px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] tracking-[0.42px]">{l}</p>
-              <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[12px] leading-[1.4] tracking-[0.42px]">{note}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function Problem() {
   return (
@@ -235,29 +216,29 @@ function Approach() {
       <p className={`${BODY} w-full`}>
         One consistent way to find and organize games, going only as deep as the player needs. These screens show the shipped result in the new PC app, refined with partners.
       </p>
-      <div className="relative flex flex-col gap-[28px] sm:gap-[36px] w-full sm:pl-[52px]">
-        <span aria-hidden className="hidden sm:block absolute left-[13px] top-[14px] bottom-[14px] w-px bg-[#dcdcdc]" />
+      <div className="relative flex flex-col gap-space-5 sm:gap-space-6 w-full sm:pl-space-8">
+        <span aria-hidden className="hidden sm:block absolute left-space-4 inset-y-space-4 w-px bg-border-strong" />
         {steps.map((st) => (
-          <div key={st.n} className="relative grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-[14px] md:gap-[28px] md:items-center">
-            <span aria-hidden className="hidden sm:flex absolute -left-[52px] top-0 md:top-1/2 md:-translate-y-1/2 size-[28px] items-center justify-center rounded-full bg-white border border-[#dcdcdc] text-[#767676] font-['Work_Sans'] text-[12px]">{st.n}</span>
-            <div className="flex flex-col gap-[8px] sm:gap-[10px]">
-              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[18px] md:text-[20px] tracking-[0.42px]">{st.h}</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{st.t}</p>
+          <div key={st.n} className="relative grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-space-4 md:gap-space-5 md:items-center">
+            <span aria-hidden className="hidden sm:flex absolute -left-space-8 top-0 md:top-1/2 md:-translate-y-1/2 size-control-sm items-center justify-center rounded-full bg-bg border border-border-strong text-text-muted font-['Work_Sans'] text-caption">{st.n}</span>
+            <div className="flex flex-col gap-space-2 ">
+              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-body sm:text-lead tracking-body">{st.h}</p>
+              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{st.t}</p>
               {st.points && (
-                <div className="flex flex-col gap-[8px] pt-[6px]">
-                  <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px]">The important changes we made</p>
-                  <ul className="flex flex-col gap-[8px]">
+                <div className="flex flex-col gap-space-2 pt-space-2">
+                  <p className="font-['Work_Sans'] text-text text-caption tracking-body">The important changes we made</p>
+                  <ul className="flex flex-col gap-space-2">
                     {st.points.map((pt) => (
-                      <li key={pt.t} className="flex items-center gap-[10px]">
+                      <li key={pt.t} className="flex items-center gap-space-2">
                         <Icon icon={pt.icon} tone="white" />
-                        <span className="font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] tracking-[0.42px]">{pt.t}</span>
+                        <span className="font-['Work_Sans'] text-text text-caption sm:text-small tracking-body">{pt.t}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
             </div>
-            <div className={`${PANEL} p-[10px] sm:p-[14px] md:p-[18px]`}>
+            <div className={`${PANEL} p-space-2 sm:p-space-4 `}>
               <Shot id={st.img} label={st.label} ratio={st.ratio} alt={st.alt} round={R_SMALL} />
             </div>
           </div>
@@ -294,7 +275,7 @@ function LazyVideo({ src, poster, label, ratio }: { src: string; poster: string;
       playsInline
       preload="none"
       aria-label={label}
-      className="block w-full h-auto rounded-[8px] sm:rounded-[10px] md:rounded-[12px]"
+      className="block w-full h-auto rounded-sm "
       style={{ aspectRatio: ratio }}
     />
   );
@@ -327,12 +308,12 @@ function AcrossPages() {
   return (
     <Section>
       <Head label="Across pages" title="The same pattern, tuned to each page." />
-      <div className="bg-[#f6f6f6] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[28px] md:p-[40px] flex flex-col gap-[28px] sm:gap-[40px] md:gap-[56px]">
+      <div className="bg-surface rounded-sm sm:rounded-md p-space-4 sm:p-space-5 md:p-space-7 flex flex-col gap-space-5 sm:gap-space-7 md:gap-space-8">
         {pages.map((p) => (
-          <div key={p.name} className="flex flex-col gap-[12px] sm:gap-[16px]">
-            <div className="flex flex-col gap-[4px] max-w-[640px]">
+          <div key={p.name} className="flex flex-col gap-space-3 sm:gap-space-4">
+            <div className="flex flex-col gap-space-1 max-w-text">
               <p className={LABEL}>{p.name}, new PC app</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
+              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{p.t}</p>
             </div>
             <LazyVideo src={p.src} poster={p.poster} label={`${p.name} filters, with each clicked control highlighted`} ratio={p.ratio} />
           </div>
@@ -350,13 +331,13 @@ function Decisions() {
   return (
     <Section>
       <Head label="Decisions" title="Showing the right filters in the right place." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {items.map((c) => (
-          <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[16px]`}>
+          <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-3 sm:gap-space-4`}>
             <Icon icon={c.icon} tone="white" />
-            <div className="flex flex-col gap-[6px]">
-              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
-              <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{c.t}</p>
+            <div className="flex flex-col gap-space-2">
+              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-body md:text-lead tracking-body">{c.h}</p>
+              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{c.t}</p>
             </div>
           </div>
         ))}
@@ -374,11 +355,11 @@ function Learnings() {
   return (
     <Section>
       <Head label="What I learned" title="Clear rules make a system last." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5">
         {items.map((p) => (
-          <div key={p.h} className="flex flex-col gap-[6px]">
-            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
-            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
+          <div key={p.h} className="flex flex-col gap-space-2">
+            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-small sm:text-body tracking-body">{p.h}</p>
+            <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{p.t}</p>
           </div>
         ))}
       </div>
@@ -394,17 +375,17 @@ function NorthStar() {
   return (
     <Section>
       <Head label="The north star" title="A clear direction, and what could ship first." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {cols.map((c) => (
-          <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[8px]`}>
-            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
-            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{c.t}</p>
+          <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-2`}>
+            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-body md:text-lead tracking-body">{c.h}</p>
+            <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{c.t}</p>
           </div>
         ))}
       </div>
-      <div className="flex flex-col gap-[8px] w-full">
+      <div className="flex flex-col gap-space-2 w-full">
         <Shot id="shippedHeader" ratio="1600 / 1017" label="redesigned header, existing app" alt="The redesigned Library header with quick filters in the existing PC app" />
-        <p className="font-['Work_Sans'] text-[#8c8c8c] text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned header and quick filters that shipped in the existing PC app</p>
+        <p className="font-['Work_Sans'] text-text-muted text-caption tracking-body">The redesigned header and quick filters that shipped in the existing PC app</p>
       </div>
       <p className={`${BODY} w-full`}>
         Keeping the north star clear meant the header and quick filters were a real step toward it, not a one-off.
@@ -449,8 +430,8 @@ function PhoneFramed({ src, alt }: { src: string; alt: string }) {
 
 function Devices() {
   const items: { icon: LucideIcon; who: string; text: string; span?: string; media: React.ReactNode }[] = [
-    { icon: Monitor, who: "PC", span: "sm:col-span-2", text: "On PC, the filter button and quick filters sit in one row above the games.", media: <Framed device={LAPTOP} src={devicePcImg} alt="The new filter row in the Xbox PC app" max="max-w-[760px]" /> },
-    { icon: Gamepad2, who: "Handheld", text: "On handheld, the same row is built for controller focus, with a clear highlight on the selected filter.", media: <Framed device={ROG} src={deviceHandheldImg} alt="The new filter row on a handheld" max="max-w-[620px]" /> },
+    { icon: Monitor, who: "PC", span: "sm:col-span-2", text: "On PC, the filter button and quick filters sit in one row above the games.", media: <Framed device={LAPTOP} src={devicePcImg} alt="The new filter row in the Xbox PC app" max="max-w-media" /> },
+    { icon: Gamepad2, who: "Handheld", text: "On handheld, the same row is built for controller focus, with a clear highlight on the selected filter.", media: <Framed device={ROG} src={deviceHandheldImg} alt="The new filter row on a handheld" max="max-w-text" /> },
     { icon: Smartphone, who: "Mobile", text: "On mobile, the filter button stays and the quick filters step aside so more games fit.", media: <PhoneFramed src={deviceMobileImg} alt="The new filter button on mobile" /> },
   ];
   return (
@@ -459,15 +440,15 @@ function Devices() {
       <p className={`${BODY} w-full`}>
         The same patterns adapt to the screen size and how someone navigates. These screens show the new Xbox experience.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {items.map((d) => (
-          <div key={d.who} className={`${PANEL} ${d.span ?? ''} p-[18px] sm:p-[22px] md:p-[26px] flex flex-col gap-[16px] sm:gap-[28px] justify-between`}>
-            <div className="flex items-center gap-[10px]">
+          <div key={d.who} className={`${PANEL} ${d.span ?? ''} p-space-4 sm:p-space-5 flex flex-col gap-space-4 sm:gap-space-5 justify-between`}>
+            <div className="flex items-center gap-space-2">
               <Icon icon={d.icon} tone="white" />
-              <span className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px]">{d.who}</span>
+              <span className="font-['Work_Sans'] text-text text-caption tracking-body">{d.who}</span>
             </div>
             <div className="flex-1 flex items-center justify-center w-full">{d.media}</div>
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] leading-[1.35] tracking-[0.42px]">{d.text}</p>
+            <p className="font-['Work_Sans'] text-text text-small sm:text-body leading-body tracking-body">{d.text}</p>
           </div>
         ))}
       </div>
@@ -487,11 +468,11 @@ function Collaboration() {
       <p className={`${BODY} w-full`}>
         I worked with product, engineering and design-system partners. Engineering helped me work through feasibility and edge cases, and the design system team helped me match the patterns to shared components. We went through many rounds of iteration and feedback.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5">
         {parts.map((p) => (
-          <div key={p.h} className="flex flex-col gap-[6px]">
-            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
-            <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
+          <div key={p.h} className="flex flex-col gap-space-2">
+            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-small sm:text-body tracking-body">{p.h}</p>
+            <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{p.t}</p>
           </div>
         ))}
       </div>
@@ -519,15 +500,15 @@ function Impact() {
 function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className="group block w-full">
-      <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-[#ebebeb] group-hover:opacity-70 transition-opacity">
+      <div className="flex flex-col gap-space-2 w-full py-space-4 border-b border-border group-hover:opacity-70 transition-opacity">
         <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[14px] not-italic tracking-[0.42px]">{outlet}</p>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#767676] shrink-0">
+          <p className="font-['Work_Sans'] text-text text-caption md:text-small not-italic tracking-body">{outlet}</p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-muted shrink-0">
             <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] md:text-[18px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
-        <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
+        <p className="font-['Work_Sans'] text-text-muted text-small md:text-lead not-italic leading-body ">{title}</p>
+        <p className="font-['Work_Sans'] text-text-muted text-caption md:text-small not-italic leading-body ">{snippet}</p>
       </div>
     </a>
   );
@@ -571,7 +552,7 @@ function Reception() {
     <Section>
       <Head label="The reception" title="Coverage of the redesigned filters and sorting" />
       <p className={`${BODY} w-full`}>The new filters and sorting are part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Reviewers pointed to the library filters and sorting as easier to use with a controller and more intuitive to navigate.</p>
-      <div className="w-full border-t border-[#ebebeb]">
+      <div className="w-full border-t border-border">
         {pressLinks.map((link, i) => (
           <PressLink key={i} {...link} />
         ))}
@@ -580,18 +561,12 @@ function Reception() {
   );
 }
 
-interface FiltersPopupProps {
-  isOpen: boolean;
-  onClose: () => void;
-  inline?: boolean;
-}
-
 // Page mode only: the case study renders directly inside the page.
-export function FiltersPopup({ isOpen }: FiltersPopupProps) {
+export function FiltersPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
-    <motion.div className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-stretch w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]">
-      <div className="flex flex-col gap-[20px] sm:gap-[28px] md:gap-[36px] w-full">
+    <motion.div className="content-stretch flex flex-col tracking-body gap-space-section items-stretch w-full max-w-content mx-auto pb-space-6 md:pb-space-7">
+      <div className="flex flex-col gap-space-4 sm:gap-space-5 md:gap-space-6 w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><Hero /></Reveal>
       </div>

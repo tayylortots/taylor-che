@@ -1,0 +1,178 @@
+/* Design tokens: the one place where the site's look is defined.
+   Change a value here and it changes everywhere it is used. Names stay as they are in the browser, so they show up in DevTools. */
+
+:root {
+  /* ---- Color ---- */
+  --color-bg: #ffffff;              /* the page, cards, buttons */
+  --color-surface: #f6f6f6;         /* project cards, panels behind images */
+  --color-surface-subtle: #f9f8f8;  /* the lightest panels, in case studies */
+  --color-surface-strong: #f0f0f0;  /* around the page, selected tabs, icon tiles */
+
+  --color-text: #666666;            /* titles, labels, anything to read first */
+  --color-text-strong: #555555;     /* small text that needs extra weight */
+  --color-text-muted: #707070;      /* body text; passes 4.5:1 on bg, surface and surface-subtle. On surface-strong use --color-text */
+  --color-text-soft: #8c8c8c;       /* LARGE text only (24px and up) and icons: too light for small text */
+  --color-icon: #989898;            /* thin lines and decorative icons, never text */
+
+  --color-border: #e8e8e8;          /* hairlines around and between things */
+  --color-border-strong: #d6d6d6;   /* dashed outlines, steps, unselected pills */
+  --color-accent: #4a4a4a;          /* focus outlines */
+
+  /* Status. Always paired with words, never color alone. */
+  --color-success: #2e7d4f;
+  --color-warning: #8a5a00;
+  --color-error: #c62a2f;
+
+  /* ---- Shadow ---- */
+  --shadow-card: 0 4px 27.1px 2px rgba(200, 200, 200, 0.12);
+  --shadow-inset: inset 1px -2px 11.2px 0 rgba(0, 0, 0, 0.04);
+
+  /* ---- Spacing: 4, 8, 12, 16, 24, 32, 48, 64px ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(4rem, 10vw, 7.5rem); /* between big sections: 64px on phones, 120px on desktop */
+
+  /* ---- Type: 7 sizes ---- */
+  --text-caption: 0.75rem;   /* 12px: captions, tags */
+  --text-small: 0.875rem;    /* 14px: supporting text, body text on phones */
+  --text-body: 1rem;         /* 16px: body text */
+  --text-lead: 1.125rem;     /* 18px: card titles, section titles on phones */
+  --text-title: 1.5rem;      /* 24px */
+  --text-heading: 2rem;      /* 32px: section titles */
+  --text-display: clamp(3.75rem, 10vw, 8rem); /* 60 to 128px: "Index" */
+  --leading-body: 1.4;
+  --leading-heading: 1.25;
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  --tracking-body: 0.02625rem; /* letter spacing for Work Sans text */
+
+  /* ---- Controls: how tall buttons, tabs and icon tiles are ---- */
+  --control-sm: 2rem;        /* 32px: inside a bar, like the menu and small switches; icon tiles on phones */
+  --control-md: 2.5rem;      /* 40px: buttons, pills, arrows, icon tiles */
+  --control-touch: 2.75rem;  /* 44px: smallest area a finger can hit. The "touch" class adds it invisibly */
+
+  /* ---- Icons ---- */
+  --icon-sm: 1rem;           /* 16px */
+  --icon-md: 1.25rem;        /* 20px */
+  --icon-lg: 1.5rem;         /* 24px */
+  --icon-xl: 2rem;           /* 32px: logos */
+
+  /* ---- Container widths ---- */
+  --container-page: 114.3125rem;  /* 1829px: the white card */
+  --container-content: 56.25rem;  /* 900px: a case study */
+  --container-media: 47.5rem;     /* 760px: screenshots and device frames */
+  --container-text: 40rem;        /* 640px: a comfortable line of text */
+  --container-narrow: 28.125rem;  /* 450px: small images */
+  --container-meta: 10rem;        /* 160px: the Role / Year column */
+  --page-height: 60.75rem;        /* 972px: the tallest the white card gets */
+
+  /* ---- Layers, back to front ---- */
+  --layer-content: 10;
+  --layer-raised: 20;        /* page sections, footer */
+  --layer-edge: 30;          /* the bend at the bottom edge */
+  --layer-nav: 40;           /* menu, scrollbar */
+  --layer-skip: 50;          /* "Skip to projects" */
+  --layer-dialog: 60;        /* enlarged screenshots */
+  --layer-cursor: 70;        /* the bubble cursor, always on top */
+
+  /* ---- Corners ---- */
+  --radius-sm: 0.75rem;      /* 12px: images, small cards, icon tiles */
+  --radius-md: 1.25rem;      /* 20px: project cards, panels */
+  --radius-full: 624.9375rem; /* pills, round buttons */
+}
+
+/* Gives Tailwind a class for each token: bg-surface, text-text-muted, text-body, p-space-4, rounded-md, shadow-card… */
+@theme reference inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-surface-strong: var(--color-surface-strong);
+  --color-text: var(--color-text);
+  --color-text-strong: var(--color-text-strong);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-soft: var(--color-text-soft);
+  --color-icon: var(--color-icon);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-accent: var(--color-accent);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --shadow-card: var(--shadow-card);
+  --shadow-inset: var(--shadow-inset);
+
+  --spacing-space-1: var(--space-1);
+  --spacing-space-2: var(--space-2);
+  --spacing-space-3: var(--space-3);
+  --spacing-space-4: var(--space-4);
+  --spacing-space-5: var(--space-5);
+  --spacing-space-6: var(--space-6);
+  --spacing-space-7: var(--space-7);
+  --spacing-space-8: var(--space-8);
+  --spacing-space-section: var(--space-section);
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: var(--leading-body);
+  --text-small: var(--text-small);
+  --text-small--line-height: var(--leading-body);
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--leading-body);
+  --text-lead: var(--text-lead);
+  --text-lead--line-height: var(--leading-body);
+  --text-title: var(--text-title);
+  --text-title--line-height: var(--leading-heading);
+  --text-heading: var(--text-heading);
+  --text-heading--line-height: var(--leading-heading);
+  --text-display: var(--text-display);
+  --text-display--line-height: var(--leading-heading);
+  --leading-body: var(--leading-body);
+  --leading-heading: var(--leading-heading);
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-bold: var(--weight-bold);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-full: var(--radius-full);
+
+  --tracking-body: var(--tracking-body);
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-touch: var(--control-touch);
+  --spacing-icon-sm: var(--icon-sm);
+  --spacing-icon-md: var(--icon-md);
+  --spacing-icon-lg: var(--icon-lg);
+  --spacing-icon-xl: var(--icon-xl);
+  --container-page: var(--container-page);
+  --container-content: var(--container-content);
+  --container-media: var(--container-media);
+  --container-text: var(--container-text);
+  --container-narrow: var(--container-narrow);
+  --container-meta: var(--container-meta);
+  --spacing-page-height: var(--page-height);
+  --z-index-content: var(--layer-content);
+  --z-index-raised: var(--layer-raised);
+  --z-index-edge: var(--layer-edge);
+  --z-index-nav: var(--layer-nav);
+  --z-index-skip: var(--layer-skip);
+  --z-index-dialog: var(--layer-dialog);
+  --z-index-cursor: var(--layer-cursor);
+}
+
+/* An invisible 44px area around a smaller button, so it is easy to tap without looking bigger */
+@utility touch {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--control-touch));
+    height: max(100%, var(--control-touch));
+    transform: translate(-50%, -50%);
+  }
+}

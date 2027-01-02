@@ -421,7 +421,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       mid = [tip.x + ax * full, tip.y + ay * full, Math.max(4, full)];
       if (note.current) { note.current.style.opacity = `${clamp(pic * 1.6 - 0.6, 0, 1)}`; note.current.style.transform = `translate(${tip.x + ax * full}px, ${tip.y + (ay - 0.9) * full}px) translate(-50%, -50%)`; if (looking && note.current.textContent !== label) note.current.textContent = label; }
       if (ok) {
-        const hero = pudding.hero, head = pudding.head; if (hero && hv.parentElement !== hero) hero.appendChild(hv);
+        const hero = pudding.hero; if (hero && hv.parentElement !== hero) hero.appendChild(hv);
         // who draws the cursor: the hero's canvas near the sentence (so it can merge), the travelling one everywhere else
         const sh = spot.head, hr = sh && { left: HX + sh.x, right: HX + sh.x + sh.w, top: HY + sh.y, bottom: HY + sh.y + sh.h }, m = full * 1.8 + 20;
         const own = !!o && !!hr && live.current && (big || pic > 0.03 || lift > 0.03 || (inHero && !(held && !word) && tip.x > hr.left - m && tip.x < hr.right + m && tip.y > hr.top - m && tip.y < hr.bottom + m));
@@ -474,7 +474,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     <>
       {warp && (
         <>
-          <div ref={lens} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 9997, borderRadius: '50%', pointerEvents: 'none', visibility: 'hidden', backdropFilter: 'url(#pudding-warp)', WebkitBackdropFilter: 'url(#pudding-warp)', willChange: 'transform, width, height' }} />
+          <div ref={lens} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 'var(--layer-cursor)', borderRadius: '50%', pointerEvents: 'none', visibility: 'hidden', backdropFilter: 'url(#pudding-warp)', WebkitBackdropFilter: 'url(#pudding-warp)', willChange: 'transform, width, height' }} />
           <svg width="0" height="0" style={{ position: 'fixed', left: 0, top: 0 }} aria-hidden="true">
             <defs>
               <filter id="pudding-warp" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
@@ -485,8 +485,8 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
           </svg>
         </>
       )}
-      <canvas ref={canvas} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, width: TILE, height: TILE, maxWidth: 'none', zIndex: 9998, pointerEvents: 'none', visibility: 'hidden', willChange: 'transform' }} />
-      <div ref={note} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 9999, opacity: 0, pointerEvents: 'none', padding: '5px 12px', borderRadius: 99, background: '#fff', boxShadow: '0 0 0 1px #e5e5e5', font: "14px/1.3 'Work Sans', sans-serif", color: '#5f5f5f', whiteSpace: 'nowrap' }} />
+      <canvas ref={canvas} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, width: TILE, height: TILE, maxWidth: 'none', zIndex: 'calc(var(--layer-cursor) + 1)', pointerEvents: 'none', visibility: 'hidden', willChange: 'transform' }} />
+      <div ref={note} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 'calc(var(--layer-cursor) + 2)', opacity: 0, pointerEvents: 'none', padding: '5px 12px', borderRadius: 99, background: '#fff', boxShadow: '0 0 0 1px #e5e5e5', font: "14px/1.3 'Work Sans', sans-serif", color: '#5f5f5f', whiteSpace: 'nowrap' }} />
     </>,
     document.body
   );

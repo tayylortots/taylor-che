@@ -55,7 +55,7 @@ const projects: Project[] = [
     width: 1762,
     height: 1005,
     colors: ['#c6e6cc', '#d3e1ee', '#e5ebe1'],
-    imagePad: 'p-[14px] lg:p-[16px]',
+    imagePad: 'p-space-4',
   },
   {
     title: "Making Task Switcher a full-screen experience",
@@ -68,7 +68,7 @@ const projects: Project[] = [
     width: 1280,
     height: 535,
     colors: ['#bfe3cf', '#bfe9ef', '#dfe6e3'],
-    imagePad: 'p-[14px] lg:p-[30px]',
+    imagePad: 'p-space-4 lg:p-space-6',
   },
   {
     title: "Unifying filtering and sorting across Xbox",
@@ -81,7 +81,7 @@ const projects: Project[] = [
     width: 1166,
     height: 720,
     colors: ['#c3e3cd', '#cfe4ea', '#e0e8e2'],
-    imagePad: 'p-[14px] lg:p-[8px]',
+    imagePad: 'p-space-4 lg:p-space-2',
   },
   {
     title: "Mahjong coach",
@@ -94,7 +94,7 @@ const projects: Project[] = [
     width: 1000,
     height: 620,
     colors: ['#f3c9c4', '#cfe8d3', '#f6e7b4'],
-    imagePad: 'p-[10px]',
+    imagePad: 'p-space-2',
   },
   {
     title: "Handheld Compatibility Program",
@@ -106,7 +106,7 @@ const projects: Project[] = [
     width: 1280,
     height: 535,
     colors: ['#cfe8d3', '#e3f1d2', '#dde9e1'],
-    imagePad: 'p-[14px] lg:p-[30px]',
+    imagePad: 'p-space-4 lg:p-space-6',
   },
   {
     title: "Improving UCLA Library's search experience",
@@ -118,7 +118,7 @@ const projects: Project[] = [
     width: 664,
     height: 384,
     colors: ['#b4d3ee', '#fff0b8', '#d5e4f3'],
-    imagePad: 'p-[14px] lg:p-[10px]',
+    imagePad: 'p-space-4 lg:p-space-2',
   },
   // {
   //   title: "Xbox game art updater",
@@ -134,8 +134,8 @@ const projects: Project[] = [
     width: 1000,
     height: 1000,
     colors: ['#f2c3e6', '#f1f6b8', '#e5d6f4'],
-    imagePad: 'p-[18px] lg:p-[22px]',
-    imageClass: 'rounded-[10px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]',
+    imagePad: 'p-space-4 lg:p-space-5',
+    imageClass: 'rounded-sm shadow-[0_8px_24px_rgba(0,0,0,0.12)]',
   },
 ];
 
@@ -171,7 +171,7 @@ function CornerNotch() {
   return (
     <div aria-hidden="true" className="pointer-events-none">
       <div
-        className="absolute right-[-1px] bottom-[-1px] bg-white"
+        className="absolute right-[-1px] bottom-[-1px] bg-bg"
         style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}
       >
         <motion.div
@@ -179,9 +179,9 @@ function CornerNotch() {
           variants={{ hover: reduceMotion ? {} : { rotate: 45 } }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >
-          <svg className="size-[24px] md:size-[28px]" fill="none" viewBox="0 0 60 60">
-            <path d="M17.5 42.5L42.5 17.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
-            <path d="M17.5 17.5H42.5V42.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+          <svg className="size-icon-lg" fill="none" viewBox="0 0 60 60">
+            <path d="M17.5 42.5L42.5 17.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+            <path d="M17.5 17.5H42.5V42.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
           </svg>
         </motion.div>
       </div>
@@ -201,20 +201,20 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
   const flipped = index % 2 === 1;
   return (
     <div
-      className={`flex flex-col-reverse gap-[8px] lg:gap-[12px] w-full lg:h-[220px] xl:h-[240px] ${
+      className={`flex flex-col-reverse gap-space-2 lg:gap-space-3 w-full lg:h-[220px] xl:h-[240px] ${
         flipped ? 'lg:flex-row-reverse' : 'lg:flex-row'
       }`}
     >
       {/* Text (not a link) */}
-      <div className="lg:flex-[5] min-w-0 rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[18px] md:p-[24px] flex flex-col justify-between gap-[20px] font-['Work_Sans']">
-        <span className="text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">
+      <div className="lg:flex-[5] min-w-0 rounded-md bg-surface p-space-4 md:p-space-5 flex flex-col justify-between gap-space-4 font-['Work_Sans']">
+        <span className="text-caption tracking-[0.06em] text-text">
           {project.label}
         </span>
         <div>
-          <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b]">
+          <p role="heading" aria-level={3} className="text-body md:text-lead font-regular leading-heading tracking-[-0.01em] text-text">
             {project.title}
           </p>
-          <p className="mt-[8px] md:mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#5a5a5a]">
+          <p className="mt-space-2 md:mt-space-3 text-caption sm:text-small leading-body text-text-strong">
             {project.description}
           </p>
         </div>
@@ -231,7 +231,7 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
           e.preventDefault();
           onOpen();
         }}
-        className="group relative block lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a]"
+        className="group relative block lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate cursor-pointer rounded-md [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {/* Resting glass: drifts slowly on hover */}
         <div
@@ -285,9 +285,9 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
         e.preventDefault();
         onOpen();
       }}
-      className="group relative flex flex-col gap-[10px] md:gap-[12px] overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[8px] md:p-[10px] font-['Work_Sans'] min-w-0 [--t:44px] [--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a]"
+      className="group relative flex flex-col gap-space-2 md:gap-space-3 overflow-hidden isolate cursor-pointer rounded-md bg-surface p-space-2 font-['Work_Sans'] min-w-0 [--t:44px] [--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      <div className="relative aspect-[16/10] overflow-hidden isolate rounded-[10px] md:rounded-[14px]">
+      <div className="relative aspect-[16/10] overflow-hidden isolate rounded-sm ">
         <div
           className="absolute -inset-[12%] transition-transform duration-[1400ms] ease-out group-hover:-translate-x-[3%] group-hover:translate-y-[2%] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
           style={{ background: restGlass(project.colors) }}
@@ -296,7 +296,7 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
           className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 motion-reduce:transition-none"
           style={{ background: hoverGlass(project.colors) }}
         />
-        <div className="absolute inset-0 flex items-center justify-center box-border p-[14px] md:p-[16px]">
+        <div className="absolute inset-0 flex items-center justify-center box-border p-space-4 ">
           {project.node ? <div className="w-full h-full">{project.node}</div> : (
           <img
             src={project.image}
@@ -310,10 +310,10 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
           )}
         </div>
       </div>
-      <div className="px-[6px] pt-[2px] pb-[8px] md:px-[8px] md:pb-[10px] pr-[52px] md:pr-[64px] min-h-[68px] md:min-h-[84px] flex flex-col gap-[4px]">
-        <span className="flex items-center gap-[6px] text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.label}</span>
-        <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-[#6b6b6b]">{project.title}</p>
-        {project.problem && <p className="mt-[2px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#6b6b6b]">{project.problem}</p>}
+      <div className="px-space-2 pt-space-1 pb-space-2 pr-space-8 min-h-[68px] md:min-h-[84px] flex flex-col gap-space-1">
+        <span className="flex items-center gap-space-2 text-caption tracking-[0.06em] text-text">{project.label}</span>
+        <p role="heading" aria-level={3} className="text-body md:text-lead font-regular leading-heading tracking-[-0.01em] text-text">{project.title}</p>
+        {project.problem && <p className="mt-space-1 text-caption sm:text-small leading-body text-text">{project.problem}</p>}
       </div>
       <CornerNotch />
     </motion.a>
@@ -411,42 +411,42 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
   return (
     <div className="w-full">
       {activeSlug ? (
-        <div className="w-full max-w-[900px] mx-auto pt-[36px] sm:pt-0">
+        <div className="w-full max-w-content mx-auto pt-space-6 sm:pt-0">
           <button
             onClick={closeCase}
-            className="group flex items-center gap-[8px] mb-[24px] sm:mb-[32px] font-['Work_Sans'] text-[#767676] text-[14px] sm:text-[16px] md:text-[18px] hover:opacity-70 transition-opacity cursor-pointer"
+            className="group touch flex items-center gap-space-2 mb-space-5 sm:mb-space-6 font-['Work_Sans'] text-text-muted text-small sm:text-body md:text-lead hover:opacity-70 transition-opacity cursor-pointer"
           >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-[2px]">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-0.5">
               <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span><span className="sr-only">Back to </span>index</span>
           </button>
 
-          <HandheldPopup inline isOpen={activeSlug === 'handheld-compatibility'} onClose={closeCase} />
-          <BobsEntertainmentPopup inline isOpen={activeSlug === 'bobs-entertainment'} onClose={closeCase} />
-          <XboxGameArtPopup inline isOpen={activeSlug === 'xbox-game-art'} onClose={closeCase} />
-          <UclaLibraryPopup inline isOpen={activeSlug === 'ucla-library'} onClose={closeCase} />
-          <SettingsRedesignPopup inline isOpen={activeSlug === 'settings-redesign'} onClose={closeCase} />
-          <FiltersPopup inline isOpen={activeSlug === 'filters'} onClose={closeCase} />
-          <MahjongCoachPopup inline isOpen={activeSlug === 'mahjong-coach'} onClose={closeCase} />
-          <GameModeTaskSwitcherPopup inline isOpen={activeSlug === 'task-switcher'} onClose={closeCase} />
+          <HandheldPopup isOpen={activeSlug === 'handheld-compatibility'} />
+          <BobsEntertainmentPopup isOpen={activeSlug === 'bobs-entertainment'} />
+          <XboxGameArtPopup isOpen={activeSlug === 'xbox-game-art'} />
+          <UclaLibraryPopup isOpen={activeSlug === 'ucla-library'} />
+          <SettingsRedesignPopup isOpen={activeSlug === 'settings-redesign'} />
+          <FiltersPopup isOpen={activeSlug === 'filters'} />
+          <MahjongCoachPopup isOpen={activeSlug === 'mahjong-coach'} />
+          <GameModeTaskSwitcherPopup isOpen={activeSlug === 'task-switcher'} />
         </div>
       ) : (
         <>
       {/* Index Title */}
       <motion.div
-        className="flex flex-col gap-[16px] items-start relative w-full mb-[20px] sm:mb-[25px] md:mb-[33px] mt-[40px] sm:mt-[50px] md:mt-[60px]"
+        className="flex flex-col gap-space-4 items-start relative w-full mb-space-4 sm:mb-space-5 md:mb-space-6 mt-space-7 sm:mt-space-8 "
         initial={{ opacity: 0, y: 30 }}
         animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <p role="heading" aria-level={2} tabIndex={-1} data-projects="" className="font-['Work_Sans'] leading-[normal] not-italic text-[#8c8c8c] text-[60px] sm:text-[90px] md:text-[128px] w-full">
+        <p role="heading" aria-level={2} tabIndex={-1} data-projects="" className="font-['Work_Sans'] leading-heading not-italic text-text-soft text-display w-full">
           Index
         </p>
       </motion.div>
 
       {/* Projects: each card fades in as it scrolls into view */}
-      <div data-clear="" className="flex flex-col gap-[36px] sm:gap-[12px] w-full">
+      <div data-clear="" className="flex flex-col gap-space-6 sm:gap-space-3 w-full">
         {projects.slice(0, FEATURED).map((project, index) => {
           const slug = CASE_SLUGS[project.title];
           return (
@@ -462,7 +462,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         })}
         {/* Smaller projects sit together in one row */}
         <Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[36px] sm:gap-[12px] w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-6 sm:gap-space-3 w-full">
             {projects.slice(FEATURED).map((project) => {
               const slug = CASE_SLUGS[project.title];
               return (
@@ -486,7 +486,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
 
 export function WorkSection({ isVisible, onPopupChange }: { isVisible: boolean; onPopupChange: (isOpen: boolean) => void }) {
   return (
-    <div className="w-full relative px-[24px] sm:px-[40px] md:px-[60px] pb-[60px] sm:pb-[80px] md:pb-[100px] pt-[80px] sm:pt-[100px] md:pt-[120px] bg-white rounded-t-[20px]">
+    <div className="w-full relative px-space-5 sm:px-space-7 md:px-space-8 pb-space-8 sm:pb-space-section pt-space-section bg-bg rounded-t-md">
       <WorkContent isVisible={isVisible} onPopupChange={onPopupChange} />
     </div>
   );
