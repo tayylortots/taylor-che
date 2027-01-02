@@ -10,7 +10,7 @@
 
   --color-text: #666666;            /* titles, labels, anything to read first */
   --color-text-strong: #555555;     /* small text that needs extra weight */
-  --color-text-muted: #707070;      /* body text; passes 4.5:1 on white, surface and surface-subtle */
+  --color-text-muted: #707070;      /* body text; passes 4.5:1 on bg, surface and surface-subtle. On surface-strong use --color-text */
   --color-text-soft: #8c8c8c;       /* LARGE text only (24px and up) and icons: too light for small text */
   --color-icon: #989898;            /* thin lines and decorative icons, never text */
 

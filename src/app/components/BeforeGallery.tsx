@@ -53,7 +53,7 @@ export function BeforeGallery({ screens }: { screens: BeforeScreen[] }) {
           <p className="text-text-muted text-[12px] sm:text-[14px] leading-[1.4]">{cur.note}</p>
         </div>
         <div className="flex items-center gap-[10px] shrink-0">
-          <span className="text-text-soft text-[12px] sm:text-[14px] tabular-nums">{i + 1} / {n}</span>
+          <span className="text-text-muted text-[12px] sm:text-[14px] tabular-nums">{i + 1} / {n}</span>
           <button type="button" aria-label="Previous screen" onClick={() => setI((i - 1 + n) % n)} className={arrow}><ChevronLeft className="size-[16px]" strokeWidth={1.5} /></button>
           <button type="button" aria-label="Next screen" onClick={() => setI((i + 1) % n)} className={arrow}><ChevronRight className="size-[16px]" strokeWidth={1.5} /></button>
         </div>
@@ -62,7 +62,7 @@ export function BeforeGallery({ screens }: { screens: BeforeScreen[] }) {
         {screens.map((b, k) => (
           <button key={b.src} type="button" onClick={() => setI(k)} aria-label={`${b.group}, ${b.l}`} aria-current={k === i} className="flex flex-col gap-[6px] text-left min-w-0">
             <img src={b.src} alt="" loading="lazy" decoding="async" className={`block w-full h-auto rounded-[6px] sm:rounded-[8px] transition-opacity ${k === i ? 'ring-1 ring-black/[0.12] outline outline-2 outline-offset-2 outline-text' : 'ring-1 ring-black/[0.12] opacity-60 hover:opacity-100'}`} style={{ aspectRatio: '16 / 10', objectFit: 'cover', objectPosition: 'top' }} />
-            <span className={`text-[11px] sm:text-[12px] leading-[1.3] ${k === i ? 'text-text' : 'text-text-soft'}`}>{b.group}<br />{b.l}</span>
+            <span className={`text-[11px] sm:text-[12px] leading-[1.3] ${k === i ? 'text-text' : 'text-text-muted'}`}>{b.group}<br />{b.l}</span>
           </button>
         ))}
       </div>

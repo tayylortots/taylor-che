@@ -60,9 +60,13 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - **Clickable words in the hero** (`BubbleHero.tsx`) stay `<span>`s with a role, so the gray gradient runs through them. Never position them or give them opacity or a transform: Safari then drops them from the gradient and they vanish.
 - **Bubble motion and drawing** (`PuddingCursor.tsx`, `BubbleCursor.tsx`, `FooterLinks.tsx`, `GlassEdge.tsx`, `headline.ts`, `sheen.ts`, `intro.ts`): sizes, springs and the colors drawn on canvas stay as named numbers in the code.
 
+## Agreed tokens
+- Added to the list above: `--color-surface-subtle`, `--color-surface-strong`, `--color-text-strong`, `--color-text-soft`, `--color-icon`, `--color-border-strong`.
+- Status colors: `--color-success` #2e7d4f, `--color-warning` #8a5a00, `--color-error` #c62a2f. Always with words or an icon.
+- `--color-text-soft` is for text of 24px and up, and for icons. Smaller text uses `--color-text-muted`, or `--color-text` on `--color-surface-strong`.
+
 ## Proposed, not decided yet
 - Colors inside artwork and product demos (the mahjong palette, project card gradients, app screens) are still hard-coded, because they belong to the work being shown.
-- Tokens added beyond the list above: `--color-surface-subtle`, `--color-surface-strong`, `--color-text-strong`, `--color-text-soft`, `--color-icon`, `--color-border-strong`.
 
 ## Where the move to tokens stands
 - Done: the site's grays.

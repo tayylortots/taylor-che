@@ -113,7 +113,7 @@ function Hero() {
         </div>
       </div>
       <div className="flex items-center pl-[14px] sm:pl-[18px] md:pl-[22px] pr-[calc(var(--t)+12px)] font-['Work_Sans'] tracking-[0.42px]" style={{ height: 'var(--t)' }}>
-        <span className="text-text-soft text-[11px] sm:text-[12px] md:text-[14px] leading-[normal]">Playable demo. Start it here, or open it full page.</span>
+        <span className="text-text-muted text-[11px] sm:text-[12px] md:text-[14px] leading-[normal]">Playable demo. Start it here, or open it full page.</span>
       </div>
       <CornerNotch hovered={hovered} />
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the Mahjong coach full page (opens in a new tab)"
@@ -211,7 +211,7 @@ function Sw({ s }: { s: (typeof SWATCHES)[number] }) {
       <div className="h-[56px] sm:h-[72px] rounded-[10px] sm:rounded-[12px] border border-[#00000010]" style={{ background: s.hex }} />
       <div className={`${FONT} flex flex-col gap-[2px]`}>
         <p className="text-text text-[12px] sm:text-[14px] leading-[normal]">{s.name}</p>
-        <p className="text-text-soft text-[11px] sm:text-[12px] leading-[normal]">{s.hex} · {s.use}</p>
+        <p className="text-text-muted text-[11px] sm:text-[12px] leading-[normal]">{s.hex} · {s.use}</p>
       </div>
     </div>
   );
@@ -319,7 +319,7 @@ function DesignSystem() {
             <p className={`${BODY} w-full`}>A 4px grid with four steps. One exception is documented: 20px above the hand so a lifted tile and its coach tag aren't clipped.</p>
             <div className="flex items-end gap-[16px]">
               {steps.map((s) => (
-                <div key={s} className={`flex flex-col items-center gap-[6px] ${FONT} text-text-soft text-[12px]`}>
+                <div key={s} className={`flex flex-col items-center gap-[6px] ${FONT} text-text-muted text-[12px]`}>
                   <span className="block bg-[#1f6e4a] rounded-[3px]" style={{ width: s * 2, height: s * 2 }} />{s}
                 </div>
               ))}
@@ -409,7 +409,7 @@ function Why() {
           {COMPS.map((c) => (
             <figure key={c.source} className={`${PANEL} bg-surface p-[10px] sm:p-[12px] m-0 flex flex-col gap-[8px] ${FONT}`}>
               <img src={c.src} alt={c.alt} className="block w-full h-auto rounded-[10px]" loading="lazy" />
-              <figcaption className="text-text-muted text-[11px] sm:text-[12px] px-[2px]"><span className="text-text-soft tracking-[0.42px] text-[11px] sm:text-[11px]">{c.source}</span><br />{c.caption}</figcaption>
+              <figcaption className="text-text-muted text-[11px] sm:text-[12px] px-[2px]"><span className="text-text-muted tracking-[0.42px] text-[11px] sm:text-[11px]">{c.source}</span><br />{c.caption}</figcaption>
             </figure>
           ))}
         </div>

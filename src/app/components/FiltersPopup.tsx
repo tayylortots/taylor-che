@@ -110,7 +110,7 @@ function Hero() {
         />
       </div>
     </div>
-    <p className="text-center font-['Work_Sans'] text-text-soft text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned filter panel, in the new PC app</p>
+    <p className="text-center font-['Work_Sans'] text-text-muted text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned filter panel, in the new PC app</p>
     </div>
   );
 }
@@ -192,7 +192,7 @@ function BeforeGroup({ title, cols, items, ratio = '1600 / 1010', className = ''
             <Shot id={id} label={`${title} ${l}, before`} ratio={ratio} round={R_SMALL} alt={`${l} filtering on ${title}`} />
             <div className="flex flex-col gap-[2px]">
               <p className="font-['Work_Sans'] text-text text-[12px] sm:text-[14px] tracking-[0.42px]">{l}</p>
-              <p className="font-['Work_Sans'] text-text-soft text-[12px] sm:text-[12px] leading-[1.4] tracking-[0.42px]">{note}</p>
+              <p className="font-['Work_Sans'] text-text-muted text-[12px] sm:text-[12px] leading-[1.4] tracking-[0.42px]">{note}</p>
             </div>
           </div>
         ))}
@@ -404,7 +404,7 @@ function NorthStar() {
       </div>
       <div className="flex flex-col gap-[8px] w-full">
         <Shot id="shippedHeader" ratio="1600 / 1017" label="redesigned header, existing app" alt="The redesigned Library header with quick filters in the existing PC app" />
-        <p className="font-['Work_Sans'] text-text-soft text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned header and quick filters that shipped in the existing PC app</p>
+        <p className="font-['Work_Sans'] text-text-muted text-[12px] sm:text-[12px] tracking-[0.42px]">The redesigned header and quick filters that shipped in the existing PC app</p>
       </div>
       <p className={`${BODY} w-full`}>
         Keeping the north star clear meant the header and quick filters were a real step toward it, not a one-off.

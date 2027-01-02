@@ -232,7 +232,7 @@ function RatingStates() {
         {cur.modal && (
           <div className="flex gap-[4px] p-[3px] rounded-full bg-surface-strong self-start sm:self-auto shrink-0">
             {(['page', 'modal'] as const).map((v) => (
-              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-[12px] sm:text-[12px] tracking-[0.42px] rounded-full px-[14px] py-[6px] cursor-pointer transition-colors ${activeView === v ? 'bg-bg text-text shadow-sm' : 'text-text-soft'}`}>
+              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-[12px] sm:text-[12px] tracking-[0.42px] rounded-full px-[14px] py-[6px] cursor-pointer transition-colors ${activeView === v ? 'bg-bg text-text shadow-sm' : 'text-text'}`}>
                 {v === 'page' ? 'On the page' : 'Details'}
               </button>
             ))}

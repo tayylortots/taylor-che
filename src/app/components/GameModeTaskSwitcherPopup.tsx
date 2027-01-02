@@ -173,7 +173,7 @@ function Audit() {
         {steps.map((st) => (
           <div key={st.b} className="pt-[16px] pr-[16px] flex flex-col gap-[4px]">
             <p className={LABEL}>{st.b}</p>
-            <p className="text-text-soft text-[11px] sm:text-[12px] leading-[16px]">{st.s}</p>
+            <p className="text-text-muted text-[11px] sm:text-[12px] leading-[16px]">{st.s}</p>
           </div>
         ))}
       </div>
@@ -337,7 +337,7 @@ function Gaps() {
       <div className="sticky top-0 flex flex-col items-center justify-center gap-[16px] sm:gap-[24px] w-full" style={{ height: vh }}>
         <div className="w-full flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] font-['Work_Sans'] tracking-[0.42px]">
           <p className={LABEL}>What I found</p>
-          <p role="heading" aria-level={2} className="leading-[normal] text-text-muted sm:text-text-soft text-[18px] sm:text-[22px] md:text-[28px]">Three gaps that made it feel like a desktop on a small screen.</p>
+          <p role="heading" aria-level={2} className="leading-[normal] text-text-muted md:text-text-soft text-[18px] sm:text-[22px] md:text-[28px]">Three gaps that made it feel like a desktop on a small screen.</p>
         </div>
         <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-surface p-[12px] sm:p-[24px] md:p-[32px] box-border" style={{ maxWidth: maxW }}>
           <div className="relative w-full" style={{ aspectRatio: `${ROG.w} / ${ROG.h}` }}>
@@ -364,7 +364,7 @@ function Gaps() {
           </div>
         </div>
         <div className="relative w-full" style={{ maxWidth: maxW, minHeight: 150 }}>
-          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-[12px] sm:text-[14px] text-text-soft tracking-[0.42px]">The previous Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
+          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-[12px] sm:text-[14px] text-text-muted tracking-[0.42px]">The previous Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
           {GAPS.map((g, i) => (
             <motion.div key={g.title} className="absolute inset-x-0 top-0" style={{ opacity: cards[i] }}>
               <GapCard gap={g} index={i} />
@@ -389,11 +389,11 @@ function UserVoice() {
     <div className="flex flex-col sm:flex-row gap-[24px] sm:gap-[38px] items-start sm:items-center w-full font-['Work_Sans'] tracking-[0.42px]">
       <div className="flex flex-col gap-[10px] sm:gap-[14px] sm:flex-1 min-w-0">
         <p className={LABEL}>In the wild</p>
-        <p role="heading" aria-level={2} className="leading-[normal] text-text-muted sm:text-text-soft text-[18px] sm:text-[22px] md:text-[26px]">Players were noticing too.</p>
+        <p role="heading" aria-level={2} className="leading-[normal] text-text-muted md:text-text-soft text-[18px] sm:text-[22px] md:text-[26px]">Players were noticing too.</p>
         <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen.</p>
         <blockquote className="border-l-2 border-border pl-[14px] sm:pl-[18px] mt-[4px] flex flex-col gap-[8px]">
           <p className="leading-[20px] sm:leading-[24px] text-text text-[14px] sm:text-[16px] md:text-[18px]">"I don't need and have never needed virtual desktop on a gaming handheld."</p>
-          <p className="text-text-soft text-[11px] sm:text-[12px]">Reddit post, r/MSIClaw</p>
+          <p className="text-text-muted text-[11px] sm:text-[12px]">Reddit post, r/MSIClaw</p>
         </blockquote>
       </div>
       <div className="w-full sm:flex-1 min-w-0">

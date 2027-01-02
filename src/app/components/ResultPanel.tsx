@@ -21,7 +21,7 @@ export function ResultHighlight({ icon, h, lead, t }: { icon?: ReactNode; h: str
       {icon}
       <div className="flex flex-col gap-[6px]">
         <p role="heading" aria-level={3} className="text-text text-[12px] sm:text-[14px] md:text-[16px]">{h}</p>
-        <p className="text-text-muted sm:text-text-soft text-[18px] sm:text-[22px] md:text-[28px] leading-[1.2]">{lead}</p>
+        <p className="text-text-muted md:text-text-soft text-[18px] sm:text-[22px] md:text-[28px] leading-[1.2]">{lead}</p>
         <p className="text-text-muted text-[12px] sm:text-[14px] md:text-[16px] leading-[1.4]">{t}</p>
       </div>
     </div>
