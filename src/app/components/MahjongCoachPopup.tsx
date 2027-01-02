@@ -28,8 +28,9 @@ import baDiscA from '../../assets/ba_disc_after.webp';
 import baChatB from '../../assets/ba_chat_before.webp';
 import baChatA from '../../assets/ba_chat_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, PANEL, CARD, BIG_PANEL, CARD_GRID, PLAIN_LIST, Section, Icon, Item } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, PANEL, CARD, BIG_PANEL, CARD_GRID, Section, Icon, Item } from './CaseParts';
 import { SectionHead } from './SectionHead';
+import { Summary } from './ResultPanel';
 import type { LucideIcon } from 'lucide-react';
 
 const FONT = "font-['Work_Sans'] tracking-body";
@@ -146,14 +147,7 @@ function Overview() {
           ))}
         </div>
       </div>
-      <div className={`${PLAIN_LIST} grid-cols-1 sm:grid-cols-3`}>
-        {items.map((i) => (
-          <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
-            <Icon icon={i.icon} />
-            <Item title={i.h}>{i.t}</Item>
-          </div>
-        ))}
-      </div>
+      <Summary items={items} />
     </div>
   );
 }

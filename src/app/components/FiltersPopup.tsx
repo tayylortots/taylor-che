@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { BeforeGallery } from './BeforeGallery';
 import type { BeforeScreen } from './BeforeGallery';
-import { ResultPanel, ResultHighlight } from './ResultPanel';
+import { ResultPanel, Summary } from './ResultPanel';
 import { Layers, SlidersHorizontal, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import heroVideo from '../../assets/filters_hero.mp4';
@@ -131,16 +131,7 @@ function Overview() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
-        {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
-        ) : (
-          <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
-            <Icon icon={i.icon} />
-            <Item title={i.h}>{i.t}</Item>
-          </div>
-        ))}
-      </div>
+      <Summary items={items} />
     </div>
   );
 }

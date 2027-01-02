@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
-import { ResultPanel, ResultHighlight } from './ResultPanel';
+import { ResultPanel, Summary } from './ResultPanel';
 import { Shuffle, Compass, Rocket, Scale, Users, Repeat, User, Bluetooth, Gamepad2, Monitor, Settings2, LayoutGrid, Accessibility, Tv, Smartphone, Globe, MousePointer2, Keyboard, Hand, Layers, Expand, Brain, Network } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import laptopImg from "../../assets/settings_laptop.webp";
@@ -80,31 +80,18 @@ function Overview() {
   );
 }
 
-function Summary() {
-  const items: { icon: LucideIcon; h: string; t: string; lead?: string }[] = [
-    { icon: Shuffle, h: "The problem", t: "Settings was organized differently on every device." },
-    { icon: Compass, h: "What I did", t: "Designed one structure that scales across devices and inputs." },
-    { icon: Rocket, h: "The result", lead: "Shipped to millions of players", t: "On PC, web and Smart TV, with one structure that scales across devices. NoobFeed and Geeky Gadgets called the reorganized Settings an improvement." },
-  ];
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
-      {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
-        ) : (
-        <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
-          <Icon icon={i.icon} />
-            <Item title={i.h}>{i.t}</Item>
-        </div>
-      ))}
-    </div>
-  );
-}
+// Three-line summary
+const SUMMARY: { icon: LucideIcon; h: string; t: string; lead?: string }[] = [
+  { icon: Shuffle, h: "The problem", t: "Settings was organized differently on every device." },
+  { icon: Compass, h: "What I did", t: "Designed one structure that scales across devices and inputs." },
+  { icon: Rocket, h: "The result", lead: "Shipped to millions of players", t: "On PC, web and Smart TV, with one structure that scales across devices. NoobFeed and Geeky Gadgets called the reorganized Settings an improvement." },
+];
 
 function OverviewGroup() {
   return (
     <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
       <Overview />
-      <Summary />
+      <Summary items={SUMMARY} />
     </div>
   );
 }

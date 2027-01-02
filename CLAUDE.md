@@ -74,6 +74,8 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
   - Paragraphs `BODY`, small headings `LABEL`, picture captions and quote sources `CAPTION`.
   - Large statement on a gray panel: `Callout`. Press links: `Coverage`. Icon tiles: `Icon`, with `onPanel` on gray.
   - Title and paragraph side by side: `<SectionHead split>`.
+  - The short version at the top of a page: `<Summary items>` in `ResultPanel.tsx`. The item with a `lead` becomes the result card.
+- **One gap, one owner.** Space between blocks comes from the parent's `gap`. Don't add a margin on top of it, or the two add up.
 
 - Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.4, `--leading-heading` 1.25.
 - Weights: regular and bold only. Medium isn't loaded.

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { Reveal } from './Reveal';
-import { ResultPanel, ResultHighlight } from './ResultPanel';
+import { ResultPanel, Summary } from './ResultPanel';
 import imgHandheldCompatibilityGif from "figma:asset/a0bd4d9bfd5b68d04c56e87ed54843c28e9d1ecf.gif";
 import { DeviceShot, ROG } from './DeviceShot';
 import { useState } from 'react';
@@ -60,16 +60,7 @@ function OverviewGroup() {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
-        {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
-        ) : (
-          <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
-            <Icon icon={i.icon} />
-            <Item title={i.h}>{i.t}</Item>
-          </div>
-        ))}
-      </div>
+      <Summary items={items} />
     </div>
   );
 }

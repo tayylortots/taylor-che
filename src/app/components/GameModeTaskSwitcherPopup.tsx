@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
 import { Reveal } from './Reveal';
-import { ResultPanel, ResultHighlight, ResultIcon } from './ResultPanel';
+import { ResultPanel, Summary } from './ResultPanel';
 import { useState, useRef, useEffect } from 'react';
 import heroImage from "../../assets/hero_task_switcher.webp";
 import beforeImage from "../../assets/before_task_Switcher.webp";
@@ -82,28 +82,17 @@ function OverviewGroup() {
   return (
     <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
       <OverviewOutcome />
-      <Summary />
+      <Summary items={SUMMARY} />
     </div>
   );
 }
 
 // Three-line summary
-function Summary() {
-  const items = [
-    { h: "The problem", t: "Windows' Task Switcher was built for a mouse. On handhelds, the D-pad and buttons did nothing in it." },
-    { h: "What I did", t: "Audited it hands-on with a controller, benchmarked other devices, then designed and iterated a controller-first experience." },
-    { h: "The result", lead: "Called \"a literal godsend\" by reviewers", t: "Shipped in the Xbox Full Screen Experience and has reached 800,000+ players." },
-  ];
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
-      {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<ResultIcon />} h={i.h} lead={(i as any).lead} t={i.t} />
-        ) : (
-        <Item key={i.h} title={i.h}>{i.t}</Item>
-      ))}
-    </div>
-  );
-}
+const SUMMARY = [
+  { h: "The problem", t: "Windows' Task Switcher was built for a mouse. On handhelds, the D-pad and buttons did nothing in it." },
+  { h: "What I did", t: "Audited it hands-on with a controller, benchmarked other devices, then designed and iterated a controller-first experience." },
+  { h: "The result", lead: "Called \"a literal godsend\" by reviewers", t: "Shipped in the Xbox Full Screen Experience and has reached 800,000+ players." },
+];
 
 // My role
 function MyRole() {
