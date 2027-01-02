@@ -114,6 +114,6 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 ## Good to know
 - Headings in case studies are `<p role="heading" aria-level>` so the theme's default heading styles don't change how they look.
 - `main` goes live through Vercel. Work on a branch and let me merge.
-- Only JavaScript moves the page (`goTo` in `App.tsx`, and `useCalmScroll.ts`). Don't add CSS smooth scrolling to the scroller: they fight.
+- Scrolling by hand is the browser's own, at normal speed, on every page. Don't slow it down or smooth it. Only the menu and "Back to top" glide, through `goTo` in `App.tsx`. Don't add CSS smooth scrolling to the scroller: it fights `goTo`.
 - Anything that floats over the page must let scrolling through. `passScroll` in `App.tsx` handles whatever sits outside the scroller.
 - `react` and `react-dom` must stay under `dependencies`. As optional peers, newer npm skips them and the Vercel deployment fails.

@@ -2,7 +2,6 @@ import { CustomScrollbar } from "./components/CustomScrollbar";
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PuddingCursor } from './components/PuddingCursor';
-import { useCalmScroll } from './components/useCalmScroll';
 import { BubbleHero } from './components/BubbleHero';
 import { WorkSection } from './components/WorkSection';
 import { GlassEdge } from './components/GlassEdge';
@@ -35,8 +34,6 @@ export default function App() {
   }, [navHidden]);
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  useCalmScroll(scrollContainerRef, !isPopupOpen); // slower, gentler wheel scrolling on desktop
-
 
   // One page: the menu scrolls to the top or down to the links in the footer (closing an open case study first)
   const glideRef = useRef(0), endGlide = useRef(() => {});
@@ -64,8 +61,8 @@ export default function App() {
     const el = scrollContainerRef.current, from = e.target as Node;
     if (!el || e.ctrlKey || el.contains(from) || !e.currentTarget.contains(from)) return; // already scrolling, zooming, or in the enlarged view
     const { deltaX, deltaY, deltaMode } = e;
-    const unhandled = el.dispatchEvent(new WheelEvent('wheel', { deltaX, deltaY, deltaMode, cancelable: true }));
-    if (unhandled) el.scrollTop += deltaY * (deltaMode === 1 ? 16 : deltaMode === 2 ? el.clientHeight : 1); // case studies and reduced motion have no glide
+    el.dispatchEvent(new WheelEvent('wheel', { deltaX, deltaY, deltaMode })); // stops a goTo glide that's still going
+    el.scrollTop += deltaY * (deltaMode === 1 ? 16 : deltaMode === 2 ? el.clientHeight : 1);
   };
   const handleTabChange = (tab: 'work' | 'contact') => {
     // the keyboard and screen readers go along, to the first of the links
