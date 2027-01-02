@@ -112,6 +112,7 @@ void main(){
 }`;
 
 
+const LET_GO_MS = 60; // once the pointer is off something: just long enough to cross the gap between two cards, then it shrinks back to the cursor
 const OPEN_MS = 240; // how long the pointer rests in the middle of a word, merged with its bubble, before the picture opens
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -167,7 +168,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     let mx = 0, my = 0, over = false, used = false, size = 0, inHero = false, inGlass = false, lookedAt = 0; // inGlass: over the footer's links, where drops take over from the bubble
     let scrolled = false, grip: HTMLElement | null = null, slack = 0, room = 0, heldAt = 0; // popped by scrolling; what it holds, how much of that was past the edge when it took hold, how far the bubble reaches past it, and where it was a frame ago
     let popped: Element | null = null, pending = false, swell = 0, mid = [0, 0, 1];
-    let target: HTMLElement | null = null, since = 0, held: HTMLElement | null = null, cap = 0, hold = 0, holdV = 0, jolt = 0, cw = TILE, ch = TILE; const box = { w: 0, h: 0, r: 0, x: 0, y: 0 };
+    let target: HTMLElement | null = null, since = 0, held: HTMLElement | null = null, rider: HTMLElement | null = null, rode: DOMRect | null = null, cap = 0, hold = 0, holdV = 0, jolt = 0, cw = TILE, ch = TILE; const box = { w: 0, h: 0, r: 0, x: 0, y: 0 };
     const tip = { x: 0, y: 0, vx: 0, vy: 0 }; let sizeV = 0, hush = intro.on ? 1 : 0, joinedAt = -1e4; // hush: during the opening it only bends what is really there
     let clear = false, bend = 1; // clear: over the case studies, where it wraps but bends nothing, so the pictures stay as they are
     let wasFree = bubbleCursor.on, placed = false, T = Math.random() * 60, stir = 0, turn = 0;
@@ -304,7 +305,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       if (!live.current && size < 0.02 && !pudding.hero) { cv.style.visibility = 'hidden'; if (lens.current) lens.current.style.visibility = 'hidden'; raf = requestAnimationFrame(frame); return; } // inside a case study there is nothing to do
       const o = pudding.hero?.getBoundingClientRect();
       if (o) { W = o.width; H = o.height; HX = o.left; HY = o.top; } else W = window.innerWidth * (window.innerWidth < 640 ? 0.95 : 0.9);
-      if (over && t - lookedAt > 80) { lookedAt = t; under(); } // also catches what scrolls past a still mouse
+      if (over && t - lookedAt > 30) { lookedAt = t; under(); } // also catches what scrolls past a still mouse
 
       const opening = intro.on, since0 = intro.t0 ? t - intro.t0 : -1; // the opening: blown up in the middle of the card, then it floats down to wait under the sentence
       const hx = HX + W / 2, hy = HY + H * (opening && since0 < AT.words - 100 ? 0.48 : 0.745), RAD = clamp(W * 0.056, 46, 82);
@@ -341,7 +342,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       hush += ((opening && (since0 < 0 || since0 < AT.words + 21 * STEP.word + 500) ? 1 : 0) - hush) * Math.min(1, dt * 8); see += ((big || inHero || !used ? 0 : 1) - see) * Math.min(1, dt * 9);
       pic += ((big && cap < 0.3 ? 1 : 0) - pic) * Math.min(1, dt * (big ? 6 : 11)); lift += ((big ? 1 : 0) - lift) * Math.min(1, dt * 8);
       // opening around something: after a beat on it, the bubble flows out to its edges and jiggles into place
-      const want = popped || !free ? null : live.current && over && !touch && !big && target?.isConnected && t - since > (target.dataset.word ? 0 : 90) ? target : live.current && over && !big && held?.isConnected && t - since < 160 ? held : null;
+      const want = popped || !free ? null : live.current && over && !touch && !big && target?.isConnected && t - since > (target.dataset.word ? 0 : 90) ? target : live.current && over && !big && held?.isConnected && t - since < LET_GO_MS ? held : null;
       if (want !== held) { held = want; jolt = 1; }
       // over a word: the closer to its middle, the more the cursor melts into the bubble resting there; staying in the middle opens the picture
       let goal = held ? 1 : 0; const word = held?.dataset.word;
@@ -350,6 +351,10 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
         goal = m * m * (3 - 2 * m);
         if (ux < 0.5 && uy < 0.8) { if (!deep) deep = t; if (cap > 0.8 && t - deep > OPEN_MS) opened = true; } else deep = 0;
       }
+      // stuck to what it wraps: when that scrolls, the bubble goes with it exactly, also while it is letting go
+      if (held && held !== rider) { rider = held; rode = held.getBoundingClientRect(); }
+      if (rider && (!rider.isConnected || (!held && cap < 0.02))) rider = null;
+      if (rider) { const b = rider.getBoundingClientRect(), b0 = rode!; if (cap > 0.05 && b.width === b0.width && b.height === b0.height) { box.x += b.left - b0.left; box.y += b.top - b0.top; } rode = b; }
       if (held) {
         const b = seen(held), own = parseFloat(getComputedStyle(held).borderTopLeftRadius) || 0, half = Math.min(b.width, b.height) / 2, k = cap < 0.05 ? 1 : Math.min(1, dt * 16);
         const to = { w: b.width / 2 + (word ? 0 : PAD) + (t < swell ? 6 : 0), h: b.height / 2 + (word ? snug(b.height) : PAD) + (t < swell ? 6 : 0), r: word ? half + snug(b.height) : Math.min(half + PAD, own >= half - 1 ? half + PAD : Math.max(own, 10) + PAD), x: b.left + b.width / 2, y: b.top + b.height / 2 };
@@ -366,7 +371,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       const least = !at2 && !aside && Math.abs(gx - W / 2) < full + 120 ? (W < 640 ? 104 : 112) + full : full + 8, gy = HY + gy0 + (Math.min(Math.max(toY, least), H - full - 10) - gy0) * lift;
       if (aim && size < 0.12) { tip.x = gx2; tip.y = gy; tip.vx = tip.vy = 0; } // opened by a tap or a key: it grows where the word is
       const ox = tip.x, oy = tip.y;
-      if (over && free && !touch && !aim) { const join = clamp((t - joinedAt) / 420, 0, 1), f = join < 1 ? 1 - Math.exp(-dt * (6 + 60 * join * join)) : 1, ax2 = gx2 + (box.x - gx2) * cap, ay2 = gy + (box.y - gy) * cap; tip.x += (ax2 - tip.x) * f; tip.y += (ay2 - tip.y) * f; tip.vx = tip.vy = 0; } // the pointer itself: same speed, no lag
+      if ((over || cap > 0.01) && free && !touch && !aim) { const join = clamp((t - joinedAt) / 420, 0, 1), f = join < 1 ? 1 - Math.exp(-dt * (6 + 60 * join * join)) : 1, ax2 = gx2 + (box.x - gx2) * cap, ay2 = gy + (box.y - gy) * cap; tip.x += (ax2 - tip.x) * f; tip.y += (ay2 - tip.y) * f; tip.vx = tip.vy = 0; } // the pointer itself: same speed, no lag
       else if (calm && (free || aim)) { tip.x = aim || over ? gx2 : hx; tip.y = aim || over ? gy : hy; }
       else if (!used || aim) { const tx = aim || over ? gx2 : hx, ty = aim || over ? gy : hy, k = aim || over ? 70 : 40, c = 2 * Math.sqrt(k) * 0.8; tip.vx += ((tx - tip.x) * k - tip.vx * c) * dt; tip.vy += ((ty - tip.y) * k - tip.vy * c) * dt; tip.x += tip.vx * dt; tip.y += tip.vy * dt; }
       // ---- physics
