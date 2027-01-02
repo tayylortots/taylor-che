@@ -180,13 +180,13 @@ function RatingStates() {
   const { frame, w, h, screen } = ROG;
   const pad = 2;
   const pct = (v: number, t: number) => `${(v / t) * 100}%`;
-  const pill = (active: boolean) => `font-['Work_Sans'] text-caption sm:text-small tracking-body touch h-control-md rounded-full px-space-3 sm:px-space-4 border transition-colors cursor-pointer flex items-center gap-space-2 ${active ? 'bg-text border-text text-white' : 'bg-transparent border-border-strong text-text-muted hover:border-[#bdbdbd]'}`;
+  const pill = (active: boolean) => `font-['Work_Sans'] text-caption sm:text-small tracking-body touch h-control-md pressable rounded-full px-space-3 sm:px-space-4 border cursor-pointer flex items-center gap-space-2 ${active ? 'bg-text border-text text-white' : 'bg-transparent border-border-strong text-text-muted hover:border-icon hover:text-text-strong'}`;
   return (
     <Section>
       <Head label="The ratings" title="Three ratings, one consistent pattern." />
-      <div className="flex flex-wrap gap-space-2" role="tablist" aria-label="Compatibility rating">
+      <div className="flex flex-wrap gap-space-2" role="group" aria-label="Compatibility rating">
         {STATES.map((st) => (
-          <button key={st.key} role="tab" aria-selected={key === st.key} onClick={() => { setKey(st.key); setView('page'); }} className={pill(key === st.key)}>
+          <button key={st.key} type="button" aria-pressed={key === st.key} onClick={() => { setKey(st.key); setView('page'); }} className={pill(key === st.key)}>
             <span aria-hidden className="size-space-2 rounded-full" style={{ background: st.dot }} />
             {st.label}
           </button>
@@ -208,9 +208,9 @@ function RatingStates() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-3 w-full">
         <p className={BODY}>{cur.note}</p>
         {cur.modal && (
-          <div className="flex gap-space-1 p-space-1 rounded-full bg-surface-strong self-start sm:self-auto shrink-0">
+          <div role="group" aria-label="Which screen to show" className="flex gap-space-1 p-space-1 rounded-full bg-surface-strong self-start sm:self-auto shrink-0">
             {(['page', 'modal'] as const).map((v) => (
-              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-caption tracking-body touch h-control-sm rounded-full px-space-4 cursor-pointer transition-colors ${activeView === v ? 'bg-bg text-text shadow-sm' : 'text-text'}`}>
+              <button key={v} type="button" aria-pressed={activeView === v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-caption tracking-body touch pressable h-control-sm rounded-full px-space-4 cursor-pointer ${activeView === v ? 'bg-bg text-text shadow-sm' : 'text-text hover:bg-bg/60 hover:text-text-strong'}`}>
                 {v === 'page' ? 'On the page' : 'Details'}
               </button>
             ))}

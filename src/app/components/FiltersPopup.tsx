@@ -29,6 +29,7 @@ import acrossLibrary from '../../assets/filters_across_library.mp4';
 import acrossLibraryPoster from '../../assets/filters_across_library_poster.webp';
 import acrossStore from '../../assets/filters_across_store.mp4';
 import acrossStorePoster from '../../assets/filters_across_store_poster.webp';
+import { PressLink } from './PressLink';
 
 // ---------------------------------------------------------------------------
 // Images: drop each file into src/assets, import it here and set the value.
@@ -493,24 +494,6 @@ function Impact() {
       ]}
       reviews={'Reviewers of the new Xbox PC app, which follows this north star, called the library filters easier to use with a controller and more intuitive to navigate. GG.deals said the update "should start to address" a long-standing frustration with finding and sorting games.'}
     />
-  );
-}
-
-// Press link row (same layout as the Task Switcher case study)
-function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
-  return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="group block w-full">
-      <div className="flex flex-col gap-space-2 w-full py-space-4 border-b border-border group-hover:opacity-70 transition-opacity">
-        <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-text text-caption md:text-small not-italic tracking-body">{outlet}</p>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-muted shrink-0">
-            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </div>
-        <p className="font-['Work_Sans'] text-text-muted text-small md:text-lead not-italic leading-body ">{title}</p>
-        <p className="font-['Work_Sans'] text-text-muted text-caption md:text-small not-italic leading-body ">{snippet}</p>
-      </div>
-    </a>
   );
 }
 

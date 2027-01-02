@@ -192,14 +192,14 @@ export function FooterLinks({ isRevealed, onTop, onReach }: { isRevealed: boolea
           style={{ pointerEvents: isRevealed ? 'auto' : 'none', fontSize: 'min(16.5cqw, 11.8cqh, 116px)', lineHeight: 1.14, letterSpacing: '-.035em' }}
         >
           {LINKS.map((l, i) => (
-            <motion.a {...rise(0.3 + i * 0.16)} style={GRAY} key={l.title} href={l.url} {...(l.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} onClick={pop} className="block w-full text-center rounded-md outline-offset-[-4px] focus-visible:outline-2 focus-visible:outline-text-muted [-webkit-tap-highlight-color:transparent]">
+            <motion.a {...rise(0.3 + i * 0.16)} style={GRAY} key={l.title} href={l.url} {...(l.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} onClick={pop} className="block w-full text-center rounded-md active:brightness-75 outline-offset-[-4px] focus-visible:outline-2 focus-visible:outline-text-muted [-webkit-tap-highlight-color:transparent]">
               <span>{l.title}</span>{!l.url.startsWith('mailto:') && <span className="sr-only" style={{ WebkitTextFillColor: 'initial' }}> (opens in a new tab)</span>}
             </motion.a>
           ))}
         </motion.nav>
       </div>
       <motion.div {...rise(0.3 + LINKS.length * 0.16)} className="absolute inset-x-0 bottom-space-5 sm:bottom-space-6 flex justify-center">
-        <button type="button" data-small="" onClick={onTop} className={`${small} touch h-control-md inline-flex items-center gap-space-2 px-space-4 rounded-full bg-transparent border-0 cursor-pointer ${isRevealed ? 'pointer-events-auto' : ''} focus-visible:outline-2 focus-visible:outline-text-muted`}>
+        <button type="button" data-small="" onClick={onTop} className={`${small} touch pressable hover:text-text-strong h-control-md inline-flex items-center gap-space-2 px-space-4 rounded-full bg-transparent border-0 cursor-pointer ${isRevealed ? 'pointer-events-auto' : ''} focus-visible:outline-2 focus-visible:outline-text-muted`}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="var(--color-text-soft)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           Back to top
         </button>

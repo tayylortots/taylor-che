@@ -73,18 +73,18 @@ export function CustomScrollbar({ scrollContainerRef }: CustomScrollbarProps) {
   return (
     <div
       data-custom-scrollbar
+      aria-hidden="true"
       className="absolute right-0 top-0 h-full z-nav pointer-events-auto"
       style={{ width: 8 }}
     >
       {/* thumb */}
       <div
         onMouseDown={onMouseDown}
-        className="absolute right-space-1 rounded-full cursor-pointer transition-opacity duration-200"
+        className="absolute right-space-1 rounded-full cursor-pointer bg-icon/60 hover:bg-icon active:bg-text transition-[opacity,background-color] duration-200"
         style={{
           width: 4,
           height: thumbHeight,
           top: thumbTop,
-          background: 'rgba(0,0,0,0.22)',
           opacity: scrolled ? 1 : 0,
         }}
       />

@@ -231,7 +231,7 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
           e.preventDefault();
           onOpen();
         }}
-        className="group relative block lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate cursor-pointer rounded-md [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="group pressable-lg relative block lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate cursor-pointer rounded-md [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {/* Resting glass: drifts slowly on hover */}
         <div
@@ -285,7 +285,7 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
         e.preventDefault();
         onOpen();
       }}
-      className="group relative flex flex-col gap-space-2 md:gap-space-3 overflow-hidden isolate cursor-pointer rounded-md bg-surface p-space-2 font-['Work_Sans'] min-w-0 [--t:44px] [--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="group pressable-lg relative flex flex-col gap-space-2 md:gap-space-3 overflow-hidden isolate cursor-pointer rounded-md bg-surface p-space-2 font-['Work_Sans'] min-w-0 [--t:44px] [--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <div className="relative aspect-[16/10] overflow-hidden isolate rounded-sm ">
         <div
@@ -336,6 +336,17 @@ function slugFromPath(pathname: string): string | null {
   return match ? match[1] : null;
 }
 
+// A link to a case study that doesn't exist (mistyped, or an old address)
+function NotFound({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="w-full max-w-content mx-auto pt-space-7 pb-space-section flex flex-col items-start gap-space-4 font-['Work_Sans'] tracking-body">
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading leading-heading">This page isn't here.</p>
+      <p className="text-text-muted text-small md:text-body">The link may be mistyped, or the case study may have moved.</p>
+      <button type="button" onClick={onBack} className="touch pressable h-control-md px-space-4 rounded-full border border-border-strong text-text text-small hover:border-icon hover:text-text-strong cursor-pointer">See all projects</button>
+    </div>
+  );
+}
+
 function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopupChange: (isOpen: boolean) => void }) {
   const [activeSlug, setActiveSlug] = useState<string | null>(
     () => slugFromPath(window.location.pathname)
@@ -348,7 +359,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
   // The browser tab, and what a screen reader says first, name the page
   useEffect(() => {
     const title = Object.keys(CASE_SLUGS).find((t) => CASE_SLUGS[t] === activeSlug);
-    document.title = title ? `${title} | Taylor Che` : 'Taylor Che';
+    document.title = title ? `${title} | Taylor Che` : activeSlug ? 'Page not found | Taylor Che' : 'Taylor Che';
   }, [activeSlug]);
 
   const getScroller = () => document.querySelector('.hide-scrollbar') as HTMLElement | null;
@@ -410,11 +421,11 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
 
   return (
     <div className="w-full">
-      {activeSlug ? (
+      {activeSlug && !Object.values(CASE_SLUGS).includes(activeSlug) ? <NotFound onBack={closeCase} /> : activeSlug ? (
         <div className="w-full max-w-content mx-auto pt-space-6 sm:pt-0">
           <button
             onClick={closeCase}
-            className="group touch flex items-center gap-space-2 mb-space-5 sm:mb-space-6 font-['Work_Sans'] text-text-muted text-small sm:text-body md:text-lead hover:opacity-70 transition-opacity cursor-pointer"
+            className="group touch pressable flex items-center gap-space-2 mb-space-5 sm:mb-space-6 font-['Work_Sans'] text-text-muted text-small sm:text-body md:text-lead hover:text-text-strong cursor-pointer"
           >
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-0.5">
               <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

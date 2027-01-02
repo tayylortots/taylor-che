@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { TileArt } from './MahjongTileFace';
@@ -89,22 +89,33 @@ function CornerNotch({ hovered }: { hovered: boolean }) {
   );
 }
 
+const CHIP = "inline-flex items-center gap-space-2 rounded-full bg-bg px-space-4 py-space-2 text-text text-small shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-body"; // the white label over the game
+
 // The live app, playable in the page. The arrow tab opens it full page in a new tab.
 function Hero() {
   const [hovered, setHovered] = useState(false);
   const [live, setLive] = useState(false);
+  const [ready, setReady] = useState(false), [slow, setSlow] = useState(false);
+  useEffect(() => { if (!live || ready) return; const t = window.setTimeout(() => setSlow(true), 8000); return () => window.clearTimeout(t); }, [live, ready]);
   return (
     <div className="relative isolate overflow-hidden w-full rounded-sm sm:rounded-md bg-surface box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px]">
       <div className="p-space-2 sm:p-space-4 pb-0">
         <div className="relative w-full h-[560px] sm:h-auto sm:aspect-[16/10] overflow-hidden rounded-sm bg-[#f2ebdb]">
           <img src={gameShot} alt="The Mahjong coach table: three bots, the discard pond, your hand with the coach's pick tagged, and the coach's tips on the right" className="absolute inset-0 size-full object-cover object-top" width={1600} height={1000} loading="eager" />
           {live ? (
-            <iframe src={LIVE_URL} title="Mahjong coach, the live app" allow="fullscreen" referrerPolicy="no-referrer"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups" className="absolute inset-0 size-full border-0 bg-transparent" />
+            <>
+              <iframe src={LIVE_URL} title="Mahjong coach, the live app" allow="fullscreen" referrerPolicy="no-referrer" onLoad={() => setReady(true)}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups" className="absolute inset-0 size-full border-0 bg-transparent" />
+              {!ready && (
+                <div className="absolute inset-0 grid place-items-center bg-black/10 pointer-events-none">
+                  <p role="status" className={`${CHIP} m-0`}>{slow ? 'Still loading. You can also open it full page below.' : 'Loading the game…'}</p>
+                </div>
+              )}
+            </>
           ) : (
             <button type="button" onClick={() => setLive(true)} aria-label="Play it here: the Mahjong coach, in this page"
-              className="absolute inset-0 grid place-items-center bg-black/10 hover:bg-black/15 transition-colors cursor-pointer">
-              <span className="inline-flex items-center gap-space-2 rounded-full bg-bg px-space-4 py-space-2 text-text text-small shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-body">
+              className="group pressable-lg absolute inset-0 grid place-items-center bg-black/10 hover:bg-black/15 cursor-pointer outline-none">
+              <span className={`${CHIP} group-hover:text-text-strong transition-colors group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent`}>
                 <Play className="size-icon-sm" strokeWidth={2} fill="currentColor" />Play it here
               </span>
             </button>
@@ -117,7 +128,7 @@ function Hero() {
       <CornerNotch hovered={hovered} />
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the Mahjong coach full page (opens in a new tab)"
         onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)}
-        className="absolute right-0 bottom-0 z-content rounded-tl-[var(--r)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" style={{ width: 'var(--t)', height: 'var(--t)' }} />
+        className="absolute right-0 bottom-0 z-content active:bg-black/5 rounded-tl-[var(--r)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" style={{ width: 'var(--t)', height: 'var(--t)' }} />
     </div>
   );
 }
@@ -429,9 +440,9 @@ function Why() {
       </div>
       <p className={`${BODY} w-full text-caption `}>
         Press has been tracking the revival too: {' '}
-        <a className="underline decoration-dotted" href="https://www.scmp.com/postmag/culture/article/3342450/how-mahjong-keeps-finding-new-tables-one-tile-time" target="_blank" rel="noreferrer">SCMP PostMag</a>,{' '}
-        <a className="underline decoration-dotted" href="https://ctvnews.ca/lifestyle/article/how-mahjong-a-centuries-old-chinese-game-is-gaining-new-fans-in-canada" target="_blank" rel="noreferrer">CTV News</a> and{' '}
-        <a className="underline decoration-dotted" href="https://restofworld.org/2026/mahjong-san-fancisco-tech-chinese-culture/" target="_blank" rel="noreferrer">Rest of World</a>.
+        <a className="underline decoration-dotted hover:decoration-solid hover:text-text-strong active:text-accent transition-colors" href="https://www.scmp.com/postmag/culture/article/3342450/how-mahjong-keeps-finding-new-tables-one-tile-time" target="_blank" rel="noreferrer">SCMP PostMag</a>,{' '}
+        <a className="underline decoration-dotted hover:decoration-solid hover:text-text-strong active:text-accent transition-colors" href="https://ctvnews.ca/lifestyle/article/how-mahjong-a-centuries-old-chinese-game-is-gaining-new-fans-in-canada" target="_blank" rel="noreferrer">CTV News</a> and{' '}
+        <a className="underline decoration-dotted hover:decoration-solid hover:text-text-strong active:text-accent transition-colors" href="https://restofworld.org/2026/mahjong-san-fancisco-tech-chinese-culture/" target="_blank" rel="noreferrer">Rest of World</a>.
       </p>
     </Section>
   );

@@ -20,6 +20,7 @@ import designImg from "../../assets/settings_design.webp";
 import phoneFrame from "../../assets/phone_frame.webp";
 import mobileVideo from "../../assets/settings_mobile.mp4";
 import mobilePoster from "../../assets/settings_mobile_poster.webp";
+import { PressLink } from './PressLink';
 
 const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
 const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
@@ -455,24 +456,6 @@ function Learnings() {
         ))}
       </div>
     </Section>
-  );
-}
-
-// Press link row (same layout as the Task Switcher case study)
-function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
-  return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="group block w-full">
-      <div className="flex flex-col gap-space-2 w-full py-space-4 border-b border-border group-hover:opacity-70 transition-opacity">
-        <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-text text-caption md:text-small not-italic tracking-body">{outlet}</p>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-muted shrink-0">
-            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </div>
-        <p className="font-['Work_Sans'] text-text-muted text-small md:text-lead not-italic leading-body ">{title}</p>
-        <p className="font-['Work_Sans'] text-text-muted text-caption md:text-small not-italic leading-body ">{snippet}</p>
-      </div>
-    </a>
   );
 }
 

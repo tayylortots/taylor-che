@@ -10,6 +10,7 @@ import { DeviceShot, ROG, LAPTOP } from './DeviceShot';
 import switcherImg from "../../assets/ts_switcher.webp";
 import redditImg from "../../assets/ts_reddit_post.webp";
 import similarImg from "../../assets/ts_similar.webp";
+import { PressLink } from './PressLink';
 
 // Header breadcrumb
 function Header() {
@@ -464,7 +465,7 @@ function Solution() {
           href="https://www.youtube.com/watch?v=uvqOIDtKuGM"
           target="_blank"
           rel="noopener noreferrer"
-          className="touch w-fit font-['Work_Sans'] text-text-muted text-caption not-italic tracking-body hover:opacity-70 transition-opacity"
+          className="touch pressable w-fit font-['Work_Sans'] text-text-muted text-caption not-italic tracking-body hover:text-text-strong"
         >
           YouTube review and clip ↗
         </a>
@@ -484,29 +485,6 @@ function Considerations() {
         </p>
       </div>
     </div>
-  );
-}
-
-// Press link row
-function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block w-full"
-    >
-      <div className="flex flex-col gap-space-2 w-full py-space-4 border-b border-border group-hover:opacity-70 transition-opacity">
-        <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-text text-caption md:text-small not-italic tracking-body">{outlet}</p>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-muted shrink-0">
-            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </div>
-        <p className="font-['Work_Sans'] text-text-muted text-small md:text-lead not-italic leading-body ">{title}</p>
-        <p className="font-['Work_Sans'] text-text-muted text-caption md:text-small not-italic leading-body ">{snippet}</p>
-      </div>
-    </a>
   );
 }
 

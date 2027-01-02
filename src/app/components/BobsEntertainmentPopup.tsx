@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
-import { ImageWithFallback } from './figma/ImageWithFallback';
 import imgPolaroid1 from "figma:asset/1cc8a2ee1d5d8f52b0d3f2c8b21e2d8e7cad3e1b.png";
 import imgPolaroid2 from "figma:asset/4e80e88c3e88a6a86e833fb5db8c7ba3d4cf1c3a.png";
 import svgPaths from "../../imports/svg-8dvhuk7ghz";
@@ -27,15 +26,15 @@ function ExternalLink() {
       href="https://bobs-ent.framer.website/"
       target="_blank"
       rel="noopener noreferrer"
-      className="touch shrink-0 size-icon-lg cursor-pointer hover:opacity-70 transition-opacity" 
+      className="touch pressable block shrink-0 size-icon-lg cursor-pointer text-icon hover:text-text-strong" 
       data-name="external-link"
       aria-label="Visit the Bobs Entertainment website (opens in a new tab)"
     >
       <svg aria-hidden="true" className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
         <g>
-          <path d={svgPaths.p1f4c3d00} stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-          <path d="M15 3H21V9" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-          <path d="M10 14L21 3" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+          <path d={svgPaths.p1f4c3d00} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+          <path d="M15 3H21V9" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+          <path d="M10 14L21 3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
         </g>
       </svg>
     </a>
@@ -64,11 +63,11 @@ export function BobsEntertainmentPopup({ isOpen }: { isOpen: boolean }) {
       <Reveal><Frame /></Reveal>
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-x-space-7 gap-y-space-4 md:gap-y-space-5 w-full">
         <Reveal className="relative shrink-0 w-full aspect-square max-w-narrow md:col-start-1">
-          <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid1} />
+          <img loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid1} />
         </Reveal>
 
         <Reveal className="relative shrink-0 w-full aspect-square max-w-narrow md:col-start-1">
-          <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid2} />
+          <img loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid2} />
         </Reveal>
 
         {/* Video with controls */}

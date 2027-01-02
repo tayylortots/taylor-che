@@ -7,6 +7,7 @@ const SPEED = 0.7; // share of the normal scroll distance
 const MAX_STEP = 110; // a single hard flick can't throw the page further than this many px
 const GLIDE = 5.5; // higher = catches up with the target faster (about 0.6s to settle at 5.5)
 
+// The scroller must not have CSS smooth scrolling (scroll-behavior: smooth): the two fight, and the page gets stuck.
 export function useCalmScroll(ref: RefObject<HTMLElement | null>, enabled: boolean) {
   const enabledRef = useRef(enabled);
   enabledRef.current = enabled;
@@ -39,7 +40,6 @@ export function useCalmScroll(ref: RefObject<HTMLElement | null>, enabled: boole
     const stop = () => {
       gliding = false;
       lastSet = -1;
-      el.style.scrollBehavior = '';
     };
 
     const tick = (now: number) => {
@@ -79,7 +79,6 @@ export function useCalmScroll(ref: RefObject<HTMLElement | null>, enabled: boole
       if (!gliding) {
         gliding = true;
         lastSet = el.scrollTop;
-        el.style.scrollBehavior = 'auto'; // the page's own smooth-scroll would fight the glide
         last = performance.now();
         raf = requestAnimationFrame(tick);
       }
@@ -89,7 +88,6 @@ export function useCalmScroll(ref: RefObject<HTMLElement | null>, enabled: boole
     return () => {
       el.removeEventListener('wheel', onWheel);
       cancelAnimationFrame(raf);
-      el.style.scrollBehavior = '';
     };
   }, [ref]);
 }

@@ -78,14 +78,24 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - Layers: `z-content`, `z-raised`, `z-edge`, `z-nav`, `z-skip`, `z-dialog`, and `--layer-cursor` on top. Never type a z-index number.
 - **Positions don't get their own tokens.** Build them from layout (flex, grid, centering) and spacing tokens: `top-space-6`, or `calc(var(--space-6) + var(--control-md))` when something has to clear a control.
 
+## States
+- **Hover** darkens text (`hover:text-text-strong`) or fills the background. Never fade text with opacity: it drops below 4.5:1.
+- **Pressed and disabled:** add `pressable` to buttons and links, `pressable-lg` to cards and big pictures. Both have a reduced-motion version.
+- **Focus** comes from the base style. On dark backgrounds add `focus-visible:outline-white`. If the focused element is invisible (the before/after slider), put the ring on its frame with `has-[:focus-visible]`.
+- **Selected** uses `aria-pressed` or `aria-current` plus a shape or fill, never color alone.
+- **Overlays** (`BeforeGallery.tsx`) move focus in, keep it in, close with Esc and give it back.
+- **Broken pictures** show their alt text on a quiet panel, so always write one. Unknown `/work/` links show "This page isn't here."
+
 ## Proposed, not decided yet
 - Colors inside artwork and product demos (the mahjong palette, project card gradients, app screens) are still hard-coded, because they belong to the work being shown.
 
 ## Where the move to tokens stands
 - Done: the site's grays, type, spacing, corners, controls, icons, container widths and layers. Unused code is removed.
 - Still in pixels on purpose: the sizes of specific pictures and mockups (they follow the image), panel minimum heights, 1px overlaps that hide seams, and the mahjong artwork.
-- Next: review hover, active and other states. Unused image files are still in `src/assets`.
+- `src/assets` holds only files the site uses. Images imported as `figma:asset/name.png` load the `.webp` with the same name, so the `.png` itself may not exist.
 
 ## Good to know
 - Headings in case studies are `<p role="heading" aria-level>` so the theme's default heading styles don't change how they look.
 - `main` goes live through Vercel. Work on a branch and let me merge.
+- Only JavaScript moves the page (`goTo` in `App.tsx`, and `useCalmScroll.ts`). Don't add CSS smooth scrolling to the scroller: they fight.
+- Anything that floats over the page must let scrolling through. `passScroll` in `App.tsx` handles whatever sits outside the scroller.
