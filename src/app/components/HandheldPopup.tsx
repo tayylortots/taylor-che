@@ -47,15 +47,15 @@ function OverviewGroup() {
         </div>
         <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
           <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className="text-text">Role</p>
+            <p className={LABEL}>Role</p>
             <p className="text-text-muted">Product Designer, Xbox</p>
           </div>
           <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className="text-text">Where</p>
+            <p className={LABEL}>Where</p>
             <p className="text-text-muted">Xbox app, on handhelds</p>
           </div>
           <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className="text-text">Year</p>
+            <p className={LABEL}>Year</p>
             <p className="text-text-muted">2025</p>
           </div>
         </div>

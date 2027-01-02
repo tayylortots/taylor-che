@@ -141,7 +141,7 @@ function Overview() {
         <div className={`grid grid-cols-1 sm:grid-cols-2 ${FONT} gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-heading text-small md:text-body lg:w-[360px]`}>
           {meta.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-space-2 ">
-              <p className="text-text">{k}</p>
+              <p className={LABEL}>{k}</p>
               <p className="text-text-muted">{v}</p>
             </div>
           ))}
@@ -441,11 +441,11 @@ function Decisions() {
               <Icon icon={i.icon} onPanel />
               <p role="heading" aria-level={3} className={CARD_TITLE}>{i.h}</p>
               <div className="flex flex-col gap-space-2">
-                <p className="text-text text-caption tracking-body leading-heading m-0">What I changed</p>
+                <p className={LABEL}>What I changed</p>
                 <p className={CARD_TEXT}>{i.change}</p>
               </div>
               <div className="flex flex-col gap-space-2">
-                <p className="text-text text-caption tracking-body leading-heading m-0">Why</p>
+                <p className={LABEL}>Why</p>
                 <p className={CARD_TEXT}>{i.why}</p>
               </div>
             </div>
@@ -565,7 +565,7 @@ function Prompts() {
       <Group>
         {MORE.map(([h, t]) => (
           <div key={h} className={CARD}>
-            <p className="text-text text-caption tracking-body leading-heading">{h}</p>
+            <p className={LABEL}>{h}</p>
             <p className={CARD_TITLE}>“{t}”</p>
           </div>
         ))}

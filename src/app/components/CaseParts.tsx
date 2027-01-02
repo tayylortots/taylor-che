@@ -6,7 +6,7 @@ const FONT = "font-['Work_Sans'] not-italic tracking-body";
 const ROUND = 'rounded-sm sm:rounded-md';
 
 export const BODY = `text-pretty leading-body text-text-muted text-small md:text-body ${FONT}`;      // paragraphs, and text under a plain item
-export const LABEL = `leading-body text-text text-small md:text-body ${FONT}`;           // small headings above paragraphs, lists and facts
+export const LABEL = `leading-body text-text text-small ${FONT}`;                        // small headings above paragraphs, lists and facts. 14px, like the eyebrows, but darker
 export const CARD_TITLE = `text-balance leading-heading text-text text-small sm:text-body md:text-lead ${FONT}`; // titles and statements on a gray card
 export const CARD_TEXT = `text-pretty leading-body text-text-muted text-small ${FONT}`;              // text under a card title. 14px on every screen
 export const EYEBROW = `leading-body text-small ${FONT}`;                                // small label above a large title. Add the color: faint on white, muted on gray

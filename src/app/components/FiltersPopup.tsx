@@ -125,7 +125,7 @@ function Overview() {
         <div className="grid grid-cols-1 sm:grid-cols-2 font-['Work_Sans'] gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
           {[["Role", "Lead Product Designer (Design DRI), Xbox"], ["Team", "4+ engineers, 1 PM, 1 designer (Sanika)"], ["Where", "Xbox PC app and across Xbox experiences"], ["Year", "2025"]].map(([k, v]) => (
             <div key={k} className="flex flex-col gap-space-2 items-start w-full sm:w-meta">
-              <p className="text-text">{k}</p>
+              <p className={LABEL}>{k}</p>
               <p className="text-text-muted">{v}</p>
             </div>
           ))}
@@ -184,7 +184,7 @@ function Approach() {
               <p className={CARD_TEXT}>{st.t}</p>
               {st.points && (
                 <div className="flex flex-col gap-space-2 pt-space-2">
-                  <p className="font-['Work_Sans'] text-text text-caption tracking-body">The important changes we made</p>
+                  <p className={LABEL}>The important changes we made</p>
                   <ul className="flex flex-col gap-space-2">
                     {st.points.map((pt) => (
                       <li key={pt.t} className="flex items-center gap-space-2">

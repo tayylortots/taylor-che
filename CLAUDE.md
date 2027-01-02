@@ -69,9 +69,9 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - **Section headers** use `SectionHead` (label, title, and the paragraph as its children), so the paragraph sits close to its title. Use `Eyebrow` alone when the layout is different.
 - **One style per role** lives in `CaseParts.tsx`. Use these in case studies instead of picking sizes and gaps again:
   - Gray card: `CARD`, with `<Item card title="…">` inside (title 18, text 14, 8px apart). Statements and quotes use `CARD_TITLE`.
-  - Items on the white page, under a line: `PLAIN_LIST` with `<Item title="…">` (title 16, text 16, 8px apart).
+  - Items on the white page, under a line: `PLAIN_LIST` with `<Item title="…">` (title 14, text 16, 8px apart).
   - Grids of cards: `CARD_GRID`. Panels with several blocks: `BIG_PANEL`. Question pills: `CHIP`.
-  - Paragraphs `BODY`, small headings `LABEL`, picture captions and quote sources `CAPTION`.
+  - Paragraphs `BODY`, small headings `LABEL` (14px like the eyebrows, but darker: Overview, What I did, Role), picture captions and quote sources `CAPTION`.
   - Turning point on a gray panel: `Callout` (label, short title, details). Titles wrap with `text-balance` so no word sits alone. Title sizes are for one short sentence, never a paragraph. If a sentence lists things, make them cards. Press links: `Coverage`. Icon tiles: `Icon`, with `onPanel` on gray.
   - Title and paragraph side by side: `<SectionHead split>`.
   - Things that belong together (a line and the pills it introduces, a small heading and its cards, buttons and their picture): wrap them in `Group` (16px). Otherwise `Section` spaces them 48px apart.

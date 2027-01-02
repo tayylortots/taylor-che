@@ -52,11 +52,11 @@ function OverviewOutcome() {
       </div>
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
         <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-          <p className="relative shrink-0 text-text">Role</p>
+          <p className={LABEL}>Role</p>
           <p className="relative shrink-0 text-text-muted">Product Designer, Xbox × Windows</p>
         </div>
         <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0">
-          <p className="relative shrink-0 text-text">Year</p>
+          <p className={LABEL}>Year</p>
           <p className="relative shrink-0 text-text-muted">2025</p>
         </div>
       </div>

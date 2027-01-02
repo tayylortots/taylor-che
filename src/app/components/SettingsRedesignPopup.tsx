@@ -64,15 +64,15 @@ function Overview() {
       </div>
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
         <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className="text-text">Role</p>
+          <p className={LABEL}>Role</p>
           <p className="text-text-muted">Product Designer, Xbox</p>
         </div>
         <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className="text-text">Platforms</p>
+          <p className={LABEL}>Platforms</p>
           <p className="text-text-muted">PC app, Smart TV, web app</p>
         </div>
         <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className="text-text">Year</p>
+          <p className={LABEL}>Year</p>
           <p className="text-text-muted">2026</p>
         </div>
       </div>

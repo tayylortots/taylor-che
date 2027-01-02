@@ -78,7 +78,7 @@ function Frame12() {
 function Frame13() {
   return (
     <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-      <p className="relative shrink-0 text-text">Role</p>
+      <p className={LABEL}>Role</p>
       <p className="relative shrink-0 text-text-muted">Design lead</p>
     </div>
   );
@@ -87,7 +87,7 @@ function Frame13() {
 function Frame14() {
   return (
     <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-      <p className="relative shrink-0 text-text">Year</p>
+      <p className={LABEL}>Year</p>
       <p className="relative shrink-0 text-text-muted">2023</p>
     </div>
   );
@@ -224,7 +224,7 @@ function IdeaRow({ image, number, title }: { image: string; number: string; titl
         <img loading="lazy" decoding="async" alt={`Mockup for ${number}`} className="max-w-[85%] max-h-[60%] object-contain pointer-events-none" src={image} />
       </div>
       <div className="content-stretch flex flex-col gap-space-2 items-start justify-center leading-body min-h-px min-w-px relative text-text-muted text-small md:text-body tracking-body sm:flex-[1_0_0]">
-        <p className="font-['Work_Sans'] font-regular relative shrink-0 text-text">{number}</p>
+        <p className={LABEL}>{number}</p>
         <p role="heading" aria-level={3} className="font-['Work_Sans'] font-regular relative shrink-0">{title}</p>
       </div>
     </div>
@@ -288,19 +288,19 @@ function Frame38() {
         </div>
 
         {/* Captions: under the screenshot on small screens, beside it (with leader lines) on large screens */}
-        <div className="flex flex-row gap-space-4 sm:gap-space-5 lg:gap-0 lg:block lg:relative lg:flex-1 lg:ml-[3.6%]">
+        <div className="flex flex-row gap-space-4 sm:gap-space-5 lg:gap-space-2 lg:flex-col lg:relative lg:flex-1 lg:ml-[3.6%]">
           {/* Bracket pointing at the result cards */}
           <div className="hidden lg:block absolute left-0 top-[0.6%] h-[44.7%] w-icon-sm">
             <svg className="block w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 18.5833 154.667">
               <path d={svgPaths.p2973cd00} fill="var(--color-icon)" />
             </svg>
           </div>
-          <div className="flex-1 lg:flex-none">
-            <p className={`${CARD_TEXT} lg:absolute lg:left-space-6 lg:right-0 lg:top-[10%]`}>Enhancing search result cards so users can quickly evaluate resources and see availability and key details when available.</p>
+          <div className="flex-1 lg:flex-none lg:min-h-[50%] lg:flex lg:items-center lg:pl-space-6">
+            <p className={CARD_TEXT}>Enhancing search result cards so users can quickly evaluate resources and see availability and key details when available.</p>
           </div>
 
           {/* Line pointing at the banner */}
-          <div className="flex-1 lg:flex-none lg:absolute lg:left-0 lg:right-0 lg:top-[52.9%] lg:flex lg:items-center lg:gap-space-4 xl:gap-space-3">
+          <div className="flex-1 lg:flex-none lg:flex lg:items-center lg:gap-space-4 xl:gap-space-3">
             <svg className="hidden lg:block shrink-0 w-icon-sm h-auto rotate-180" fill="none" viewBox="0 0 18.3333 2.66667">
               <path d={svgPaths.p3a3b5d80} fill="var(--color-icon)" />
             </svg>
@@ -350,7 +350,7 @@ function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt
         <img loading="lazy" decoding="async" alt={alt} className="w-full h-auto max-h-[520px] object-contain pointer-events-none" src={src} />
       </div>
       <div className="flex flex-col gap-space-1">
-        <p className="font-['Work_Sans'] text-text text-small tracking-body">{label}</p>
+        <p className={LABEL}>{label}</p>
         <p className={CARD_TEXT}>{caption}</p>
       </div>
     </div>
