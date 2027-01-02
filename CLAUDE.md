@@ -99,3 +99,4 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - `main` goes live through Vercel. Work on a branch and let me merge.
 - Only JavaScript moves the page (`goTo` in `App.tsx`, and `useCalmScroll.ts`). Don't add CSS smooth scrolling to the scroller: they fight.
 - Anything that floats over the page must let scrolling through. `passScroll` in `App.tsx` handles whatever sits outside the scroller.
+- `react` and `react-dom` must stay under `dependencies`. As optional peers, newer npm skips them and the Vercel deployment fails.
