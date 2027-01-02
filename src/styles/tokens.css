@@ -67,7 +67,7 @@
 
   /* ---- Container widths ---- */
   --container-page: 114.3125rem;  /* 1829px: the white card */
-  --container-content: 56.25rem;  /* 900px: a case study */
+  --container-content: 48rem;     /* 768px: a case study. 12 columns with --space-5 gaps */
   --container-media: 47.5rem;     /* 760px: screenshots and device frames */
   --container-text: 40rem;        /* 640px: a comfortable line of text */
   --container-narrow: 28.125rem;  /* 450px: small images */

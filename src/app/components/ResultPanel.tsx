@@ -75,7 +75,7 @@ export function ResultPanel({
       {!plain && (icon ?? <ResultIcon />)}
       <div className="flex flex-col min-w-0 flex-1 font-['Work_Sans'] not-italic tracking-body gap-space-2 sm:gap-space-3 md:gap-space-4">
         <Eyebrow onPanel={!plain}>{label}</Eyebrow>
-        <p role="heading" aria-level={2} className="leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">{title}</p>
+        <p role="heading" aria-level={2} className="text-balance leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">{title}</p>
         {body.map((b) => (
           <p key={b} className={BODY}>{b}</p>
         ))}

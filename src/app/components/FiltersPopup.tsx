@@ -269,7 +269,7 @@ function AcrossPages() {
         <div className={BIG_PANEL}>
         {pages.map((p) => (
           <div key={p.name} className="flex flex-col gap-space-4">
-            <div className="flex flex-col gap-space-2 max-w-text">
+            <div className="flex flex-col gap-space-2">
               <p className={LABEL}>{p.name}, new PC app</p>
               <p className={BODY}>{p.t}</p>
             </div>
