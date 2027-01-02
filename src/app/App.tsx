@@ -9,6 +9,7 @@ import { GlassEdge } from './components/GlassEdge';
 import { FooterLinks } from './components/FooterLinks';
 import { Navigation } from './components/Navigation';
 import { quietFocus } from './components/quietFocus';
+import { Analytics } from '@vercel/analytics/react';
 
 export default function App() {
   const [footerRevealed, setFooterRevealed] = useState(false);
@@ -203,6 +204,7 @@ export default function App() {
         {/* Custom scrollbar overlay */}
         <CustomScrollbar scrollContainerRef={scrollContainerRef} />
       </motion.div>
+      <Analytics />
     </div>
   );
 }
