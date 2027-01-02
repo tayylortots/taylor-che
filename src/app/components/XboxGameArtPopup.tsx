@@ -22,11 +22,11 @@ export function XboxGameArtPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
     <motion.div
-      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
+      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-content mx-auto pb-space-6 md:pb-space-7"
     >
       <Reveal><Frame /></Reveal>
-      <div className="flex flex-col md:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 w-full items-start">
-        <Reveal className="relative rounded-sm sm:rounded-md shrink-0 w-full md:w-[574px] h-[280px] sm:h-[400px] md:h-[560px]">
+      <div className="flex flex-col lg:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 w-full items-start">
+        <Reveal className="relative rounded-sm sm:rounded-md shrink-0 lg:shrink w-full lg:flex-[2] lg:min-w-0 h-[280px] sm:h-[400px] md:h-[560px]">
           <img loading="lazy" decoding="async" alt="Xbox Game Art Updater plugin interface" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-sm sm:rounded-md size-full" src={imgGameArtUpdater1} />
         </Reveal>
         <Reveal className="flex-1 font-['Work_Sans'] leading-heading not-italic text-text-muted text-small sm:text-body ">

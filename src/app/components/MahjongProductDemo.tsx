@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { RotateCcw, ArrowUp } from 'lucide-react';
 
-const FONT = "font-['Work_Sans'] tracking-[0.42px]";
+const FONT = "font-['Work_Sans'] tracking-body";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,8 +117,8 @@ export function PromptDemo({ c }: { c: PromptCase }) {
           <span className="text-text text-caption ">
             {phase === 'working' ? 'Claude is working…' : phase === 'sending' ? 'Sending…' : done ? 'Shipped' : typing ? 'Typing…' : 'Prompt'}
           </span>
-          <span aria-hidden className={`inline-flex size-[28px] items-center justify-center rounded-full text-white transition-all duration-300 ${phase === 'sending' ? 'bg-[#3b82f6] scale-110' : n > 0 ? 'bg-[#3b82f6]' : 'bg-border-strong'} ${phase === 'working' || done ? 'opacity-40' : ''}`}>
-            <ArrowUp className="size-[15px]" strokeWidth={2.2} />
+          <span aria-hidden className={`inline-flex size-control-sm items-center justify-center rounded-full text-white transition-all duration-300 ${phase === 'sending' ? 'bg-[#3b82f6] scale-110' : n > 0 ? 'bg-[#3b82f6]' : 'bg-border-strong'} ${phase === 'working' || done ? 'opacity-40' : ''}`}>
+            <ArrowUp className="size-icon-sm" strokeWidth={2.2} />
           </span>
         </div>
       </div>
@@ -128,10 +128,10 @@ export function PromptDemo({ c }: { c: PromptCase }) {
         <div className={`absolute inset-0 rounded-sm overflow-hidden bg-border transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`} aria-hidden={!done} {...(done ? {} : { inert: '' })}>
           <img src={c.after} alt={done ? c.alt : ''} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
           <img src={c.before} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} loading="lazy" />
-          <span className="absolute top-[8px] left-[8px] rounded-full bg-black/65 text-white text-caption px-space-2 py-space-1 leading-none">{c.beforeLabel}</span>
-          <span className="absolute top-[8px] right-[8px] rounded-full bg-black/65 text-white text-caption px-space-2 py-space-1 leading-none">{c.afterLabel}</span>
+          <span className="absolute top-space-2 left-space-2 rounded-full bg-black/65 text-white text-caption px-space-2 py-space-1 leading-none">{c.beforeLabel}</span>
+          <span className="absolute top-space-2 right-space-2 rounded-full bg-black/65 text-white text-caption px-space-2 py-space-1 leading-none">{c.afterLabel}</span>
           <div className="absolute top-0 bottom-0 w-[2px] bg-bg shadow-[0_0_0_1px_rgba(0,0,0,.25)] pointer-events-none" style={{ left: `${pos}%`, transform: 'translateX(-1px)' }}>
-            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[30px] rounded-full bg-bg shadow-[0_1px_6px_rgba(0,0,0,.35)] flex items-center justify-center text-text-strong text-caption">⇆</span>
+            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-control-sm rounded-full bg-bg shadow-[0_1px_6px_rgba(0,0,0,.35)] flex items-center justify-center text-text-strong text-caption">⇆</span>
           </div>
           <input type="range" min={0} max={100} step={0.5} value={pos} onChange={(e) => { cancelAnimationFrame(raf.current); setPos(Number(e.target.value)); }}
             aria-label={`Compare before and after: ${c.area}`} className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" style={{ touchAction: 'pan-y' }} />
@@ -146,8 +146,8 @@ export function PromptDemo({ c }: { c: PromptCase }) {
       <div className="flex items-start justify-between gap-space-3">
         <p className={`text-text-muted text-caption sm:text-small leading-body m-0 transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>{c.caption}</p>
         <button type="button" onClick={() => { clear(); setRun((r) => r + 1); setPhase('idle'); setN(0); setPos(100); }}
-          aria-label="Replay this prompt" className={`shrink-0 inline-flex items-center gap-space-2 text-text hover:text-text-strong text-caption transition-opacity ${done ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-          <RotateCcw className="size-[13px]" strokeWidth={1.8} />Replay
+          aria-label="Replay this prompt" className={`touch shrink-0 inline-flex items-center gap-space-2 text-text hover:text-text-strong text-caption transition-opacity ${done ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          <RotateCcw className="size-icon-sm" strokeWidth={1.8} />Replay
         </button>
       </div>
     </div>

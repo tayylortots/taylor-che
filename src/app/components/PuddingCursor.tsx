@@ -474,7 +474,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
     <>
       {warp && (
         <>
-          <div ref={lens} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 9997, borderRadius: '50%', pointerEvents: 'none', visibility: 'hidden', backdropFilter: 'url(#pudding-warp)', WebkitBackdropFilter: 'url(#pudding-warp)', willChange: 'transform, width, height' }} />
+          <div ref={lens} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 'var(--layer-cursor)', borderRadius: '50%', pointerEvents: 'none', visibility: 'hidden', backdropFilter: 'url(#pudding-warp)', WebkitBackdropFilter: 'url(#pudding-warp)', willChange: 'transform, width, height' }} />
           <svg width="0" height="0" style={{ position: 'fixed', left: 0, top: 0 }} aria-hidden="true">
             <defs>
               <filter id="pudding-warp" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
@@ -485,8 +485,8 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
           </svg>
         </>
       )}
-      <canvas ref={canvas} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, width: TILE, height: TILE, maxWidth: 'none', zIndex: 9998, pointerEvents: 'none', visibility: 'hidden', willChange: 'transform' }} />
-      <div ref={note} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 9999, opacity: 0, pointerEvents: 'none', padding: '5px 12px', borderRadius: 99, background: '#fff', boxShadow: '0 0 0 1px #e5e5e5', font: "14px/1.3 'Work Sans', sans-serif", color: '#5f5f5f', whiteSpace: 'nowrap' }} />
+      <canvas ref={canvas} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, width: TILE, height: TILE, maxWidth: 'none', zIndex: 'calc(var(--layer-cursor) + 1)', pointerEvents: 'none', visibility: 'hidden', willChange: 'transform' }} />
+      <div ref={note} aria-hidden="true" style={{ position: 'fixed', left: 0, top: 0, zIndex: 'calc(var(--layer-cursor) + 2)', opacity: 0, pointerEvents: 'none', padding: '5px 12px', borderRadius: 99, background: '#fff', boxShadow: '0 0 0 1px #e5e5e5', font: "14px/1.3 'Work Sans', sans-serif", color: '#5f5f5f', whiteSpace: 'nowrap' }} />
     </>,
     document.body
   );

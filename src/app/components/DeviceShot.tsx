@@ -25,7 +25,7 @@ export function DeviceShot({ device, src, alt, width, height, lazy = true, posit
     <div
       className="relative w-full rounded-sm sm:rounded-md bg-surface p-space-4 sm:p-space-5 md:p-space-7 box-border"
     >
-      <div className="relative w-full mx-auto max-w-[900px]" style={{ aspectRatio: `${w} / ${h}` }}>
+      <div className="relative w-full mx-auto max-w-content" style={{ aspectRatio: `${w} / ${h}` }}>
         {video ? (
           <video
             src={src}

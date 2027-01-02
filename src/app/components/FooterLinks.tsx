@@ -182,9 +182,9 @@ export function FooterLinks({ isRevealed, onTop, onReach }: { isRevealed: boolea
   const small = "font-['Work_Sans'] text-text-muted text-small sm:text-body leading-normal";
   const rise = (delay: number) => ({ initial: false as const, animate: { opacity: isRevealed ? 1 : 0, y: isRevealed ? 0 : 14 }, transition: { duration: isRevealed ? 0.7 : 0.3, delay: isRevealed ? delay : 0, ease: 'easeOut' as const } });
   return (
-    <footer className="absolute inset-0 z-20 overflow-hidden pointer-events-none" style={{ containerType: 'size' }} onFocus={() => { if (!isRevealed) onReach(); }}>{/* always there for the keyboard and screen readers: reaching a link brings the footer up */}
+    <footer className="absolute inset-0 z-raised overflow-hidden pointer-events-none" style={{ containerType: 'size' }} onFocus={() => { if (!isRevealed) onReach(); }}>{/* always there for the keyboard and screen readers: reaching a link brings the footer up */}
       <style>{HEADLINE}</style>
-      <div className="absolute inset-x-0 top-0 bottom-[64px] sm:bottom-[72px] flex flex-col items-center justify-center">
+      <div className="absolute inset-x-0 top-0 bottom-space-8 flex flex-col items-center justify-center">
         <motion.p {...rise(0.1)} data-small="" className="m-0 font-['Work_Sans'] text-text-muted text-body sm:text-lead leading-normal mb-space-3 sm:mb-space-4">Come say hi! :)</motion.p>
         <motion.nav
           ref={zone} aria-label="Links" data-glass=""
@@ -198,8 +198,8 @@ export function FooterLinks({ isRevealed, onTop, onReach }: { isRevealed: boolea
           ))}
         </motion.nav>
       </div>
-      <motion.div {...rise(0.3 + LINKS.length * 0.16)} className="absolute inset-x-0 bottom-[22px] sm:bottom-[32px] flex justify-center">
-        <button type="button" data-small="" onClick={onTop} className={`${small} inline-flex items-center gap-space-2 px-space-4 py-space-2 rounded-full bg-transparent border-0 cursor-pointer ${isRevealed ? 'pointer-events-auto' : ''} focus-visible:outline-2 focus-visible:outline-text-muted`}>
+      <motion.div {...rise(0.3 + LINKS.length * 0.16)} className="absolute inset-x-0 bottom-space-5 sm:bottom-space-6 flex justify-center">
+        <button type="button" data-small="" onClick={onTop} className={`${small} touch h-control-md inline-flex items-center gap-space-2 px-space-4 rounded-full bg-transparent border-0 cursor-pointer ${isRevealed ? 'pointer-events-auto' : ''} focus-visible:outline-2 focus-visible:outline-text-muted`}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="var(--color-text-soft)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           Back to top
         </button>

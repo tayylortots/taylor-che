@@ -111,7 +111,7 @@ export default function App() {
       {/* Main Card */}
       <motion.div
         layout
-        className="relative w-[95vw] sm:w-[90vw] max-w-[1829px] h-[95dvh] sm:h-[90dvh] max-h-[972px] bg-bg rounded-sm sm:rounded-md shadow-card isolate" style={{ overflow: "clip" }} 
+        className="relative w-[95vw] sm:w-[90vw] max-w-page h-[95dvh] sm:h-[90dvh] max-h-page-height bg-bg rounded-sm sm:rounded-md shadow-card isolate" style={{ overflow: "clip" }} 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
@@ -120,7 +120,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => { const to = document.querySelector<HTMLElement>(isPopupOpen ? '[data-page-title]' : '[data-projects]'); to?.scrollIntoView({ block: isPopupOpen ? 'nearest' : 'center', behavior: 'instant' as ScrollBehavior }); quietFocus(to); }}
-          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-[60] focus-visible:top-[40px] focus-visible:left-[24px] focus-visible:px-space-4 focus-visible:py-space-3 rounded-full border border-border bg-bg font-['Work_Sans'] text-text text-small tracking-wide focus-visible:outline-2 focus-visible:outline-text-muted"
+          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-skip focus-visible:top-space-6 focus-visible:left-space-5 focus-visible:px-space-4 focus-visible:py-space-3 rounded-full border border-border bg-bg font-['Work_Sans'] text-text text-small tracking-wide focus-visible:outline-2 focus-visible:outline-text-muted"
         >
           {isPopupOpen ? 'Skip to case study' : 'Skip to projects'}
         </button>
@@ -132,7 +132,7 @@ export default function App() {
               animate={{ opacity: navHidden ? 0 : 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="absolute inset-x-0 top-0 z-50 pointer-events-none"
+              className="absolute inset-x-0 top-0 z-nav pointer-events-none"
               onClick={(e) => e.stopPropagation()}
             >
               <Navigation activeTab={footerRevealed ? 'contact' : 'work'} onTabChange={handleTabChange} />
@@ -143,7 +143,7 @@ export default function App() {
         {/* Layer 1 — Scroll container with Safari touch scrolling fix */}
         <div
           ref={scrollContainerRef}
-          className="relative z-10 h-full w-full overflow-y-auto scroll-smooth hide-scrollbar pointer-events-auto"
+          className="relative z-content h-full w-full overflow-y-auto scroll-smooth hide-scrollbar pointer-events-auto"
           style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y', overscrollBehavior: 'contain' } as React.CSSProperties}
           onScroll={handleScroll}
         >
@@ -165,13 +165,13 @@ export default function App() {
                 )}
 
                 {/* Section 2 — Work list */}
-                <div className="relative bg-bg min-h-[90vh] z-20">
+                <div className="relative bg-bg min-h-[90vh] z-raised">
                   <WorkSection isVisible={workSectionRevealed} onPopupChange={setIsPopupOpen} />
                 </div>
                 </main>
 
                 {/* Footer: just the end of the page */}
-                <div className="relative bg-bg w-full h-[95dvh] sm:h-[90dvh] max-h-[972px]">
+                <div className="relative bg-bg w-full h-[95dvh] sm:h-[90dvh] max-h-page-height">
                   <FooterLinks onTop={handleScrollToTop} isRevealed={footerRevealed} onReach={() => goTo('contact')} />
                 </div>
               </motion.div>

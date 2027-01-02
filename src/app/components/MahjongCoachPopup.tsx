@@ -30,11 +30,11 @@ import baChatA from '../../assets/ba_chat_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-[0.42px]";
+const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
 const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
-const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-[0.42px]";
+const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-const FONT = "font-['Work_Sans'] tracking-[0.42px]";
+const FONT = "font-['Work_Sans'] tracking-body";
 
 function Head({ label, title }: { label: string; title: string }) {
   return (
@@ -46,8 +46,8 @@ function Head({ label, title }: { label: string; title: string }) {
 }
 function Icon({ icon: I }: { icon: LucideIcon }) {
   return (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-[34px] sm:size-[40px] bg-surface-strong text-text-soft">
-      <I className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md bg-surface-strong text-text-soft">
+      <I className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
     </span>
   );
 }
@@ -77,7 +77,7 @@ function CornerNotch({ hovered }: { hovered: boolean }) {
     <div aria-hidden="true" className="pointer-events-none">
       <div className="absolute right-[-1px] bottom-[-1px] bg-bg" style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}>
         <motion.div className="absolute inset-0 flex items-center justify-center" animate={{ rotate: hovered && !reduceMotion ? 45 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
-          <svg className="size-[24px] md:size-[28px]" fill="none" viewBox="0 0 60 60">
+          <svg className="size-icon-lg" fill="none" viewBox="0 0 60 60">
             <path d="M17.5 42.5L42.5 17.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
             <path d="M17.5 17.5H42.5V42.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
           </svg>
@@ -104,20 +104,20 @@ function Hero() {
           ) : (
             <button type="button" onClick={() => setLive(true)} aria-label="Play it here: the Mahjong coach, in this page"
               className="absolute inset-0 grid place-items-center bg-black/10 hover:bg-black/15 transition-colors cursor-pointer">
-              <span className="inline-flex items-center gap-space-2 rounded-full bg-bg px-space-4 py-space-2 text-text text-small shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-[0.42px]">
-                <Play className="size-[16px]" strokeWidth={2} fill="currentColor" />Play it here
+              <span className="inline-flex items-center gap-space-2 rounded-full bg-bg px-space-4 py-space-2 text-text text-small shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-body">
+                <Play className="size-icon-sm" strokeWidth={2} fill="currentColor" />Play it here
               </span>
             </button>
           )}
         </div>
       </div>
-      <div className="flex items-center pl-space-4 md:pl-space-5 pr-[calc(var(--t)+12px)] font-['Work_Sans'] tracking-[0.42px]" style={{ height: 'var(--t)' }}>
+      <div className="flex items-center pl-space-4 md:pl-space-5 pr-[calc(var(--t)+var(--space-3))] font-['Work_Sans'] tracking-body" style={{ height: 'var(--t)' }}>
         <span className="text-text-muted text-caption md:text-small leading-heading">Playable demo. Start it here, or open it full page.</span>
       </div>
       <CornerNotch hovered={hovered} />
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the Mahjong coach full page (opens in a new tab)"
         onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)}
-        className="absolute right-0 bottom-0 z-10 rounded-tl-[var(--r)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" style={{ width: 'var(--t)', height: 'var(--t)' }} />
+        className="absolute right-0 bottom-0 z-content rounded-tl-[var(--r)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" style={{ width: 'var(--t)', height: 'var(--t)' }} />
     </div>
   );
 }
@@ -397,7 +397,7 @@ function Why() {
         {QUOTES.map(([q, src]) => (
           <figure key={q} className={`${PANEL} p-space-4 m-0 flex flex-col justify-between gap-space-3 ${FONT}`}>
             <blockquote className="m-0 text-text text-small leading-body ">“{q}”</blockquote>
-            <figcaption className="text-text text-caption tracking-[0.42px]">{src}</figcaption>
+            <figcaption className="text-text text-caption tracking-body">{src}</figcaption>
           </figure>
         ))}
       </div>
@@ -408,7 +408,7 @@ function Why() {
           {COMPS.map((c) => (
             <figure key={c.source} className={`${PANEL} bg-surface p-space-2 sm:p-space-3 m-0 flex flex-col gap-space-2 ${FONT}`}>
               <img src={c.src} alt={c.alt} className="block w-full h-auto rounded-sm" loading="lazy" />
-              <figcaption className="text-text-muted text-caption px-space-1"><span className="text-text-muted tracking-[0.42px] text-caption ">{c.source}</span><br />{c.caption}</figcaption>
+              <figcaption className="text-text-muted text-caption px-space-1"><span className="text-text-muted tracking-body text-caption ">{c.source}</span><br />{c.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -468,11 +468,11 @@ function Decisions() {
               <Icon icon={i.icon} />
               <p role="heading" aria-level={3} className="text-text text-small sm:text-body md:text-lead leading-heading m-0">{i.h}</p>
               <div className="flex flex-col gap-space-1">
-                <p className="text-text text-caption tracking-[0.42px] leading-heading m-0">What I changed</p>
+                <p className="text-text text-caption tracking-body leading-heading m-0">What I changed</p>
                 <p className="text-text-muted text-caption sm:text-small leading-body m-0">{i.change}</p>
               </div>
               <div className="flex flex-col gap-space-1">
-                <p className="text-text text-caption tracking-[0.42px] leading-heading m-0">Why</p>
+                <p className="text-text text-caption tracking-body leading-heading m-0">Why</p>
                 <p className="text-text-muted text-caption sm:text-small leading-body m-0">{i.why}</p>
               </div>
             </div>
@@ -495,8 +495,8 @@ function Logo({ name }: { name: string }) {
   if (!l && img) {
     return (
       <div className={`flex flex-col items-center gap-space-2 ${FONT}`} title={name}>
-        <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-sm bg-bg">
-          <img src={img} alt={name} className="size-[28px] sm:size-[32px] object-contain" />
+        <span className="inline-flex size-space-8 items-center justify-center rounded-sm bg-bg">
+          <img src={img} alt={name} className="size-icon-xl object-contain" />
         </span>
         <span className="text-text-muted text-caption leading-heading text-center">{name}</span>
       </div>
@@ -504,8 +504,8 @@ function Logo({ name }: { name: string }) {
   }
   return (
     <div className={`flex flex-col items-center gap-space-2 ${FONT}`} title={name}>
-      <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-sm bg-bg">
-        <svg viewBox="0 0 24 24" role="img" aria-label={name} className="size-[28px] sm:size-[32px]" fill={l.hex === '#000000' ? '#1a1a1a' : l.hex}><path d={l.path} /></svg>
+      <span className="inline-flex size-space-8 items-center justify-center rounded-sm bg-bg">
+        <svg viewBox="0 0 24 24" role="img" aria-label={name} className="size-icon-xl" fill={l.hex === '#000000' ? '#1a1a1a' : l.hex}><path d={l.path} /></svg>
       </span>
       <span className="text-text-muted text-caption leading-heading text-center">{name}</span>
     </div>
@@ -593,7 +593,7 @@ function Prompts() {
       <div className="flex flex-col gap-space-3 w-full">
         {MORE.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-2 ${FONT}`}>
-            <p className="text-text text-caption tracking-[0.42px] leading-heading">{h}</p>
+            <p className="text-text text-caption tracking-body leading-heading">{h}</p>
             <p className="text-text text-small md:text-body leading-body ">“{t}”</p>
           </div>
         ))}
@@ -637,7 +637,7 @@ function Next() {
 export function MahjongCoachPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
-    <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
+    <div className="content-stretch flex flex-col tracking-body gap-space-section items-start relative shrink-0 w-full">
       <div className="flex flex-col gap-space-5 sm:gap-space-6 w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><Hero /></Reveal>

@@ -4,8 +4,8 @@ import { BadgeCheck } from 'lucide-react';
 // Same icon tile the summary rows use, so "The result" looks the same everywhere.
 export function ResultIcon() {
   return (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-[34px] sm:size-[40px] bg-surface-strong text-text-soft">
-      <BadgeCheck className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md bg-surface-strong text-text-soft">
+      <BadgeCheck className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
     </span>
   );
 }
@@ -17,7 +17,7 @@ type Stat = { n: string; t: string };
 // Highlighted "The result" card used in the three-up summary at the top of a case study.
 export function ResultHighlight({ icon, h, lead, t }: { icon?: ReactNode; h: string; lead: string; t: string }) {
   return (
-    <div className="sm:col-span-2 mt-space-7 sm:mt-space-section flex flex-row gap-space-4 items-start bg-surface-subtle rounded-sm sm:rounded-md p-space-4 md:p-space-5 font-['Work_Sans'] tracking-[0.42px]">
+    <div className="sm:col-span-2 mt-space-7 sm:mt-space-section flex flex-row gap-space-4 items-start bg-surface-subtle rounded-sm sm:rounded-md p-space-4 md:p-space-5 font-['Work_Sans'] tracking-body">
       {icon}
       <div className="flex flex-col gap-space-2">
         <p role="heading" aria-level={3} className="text-text text-small md:text-body">{h}</p>
@@ -52,7 +52,7 @@ export function ResultPanel({
     <div className={plain ? 'w-full' : 'bg-surface-subtle rounded-sm sm:rounded-md w-full p-space-4 md:p-space-5 overflow-clip'}>
       <div className="flex flex-row gap-space-4 items-start">
       {!plain && (icon ?? <ResultIcon />)}
-      <div className="flex flex-col min-w-0 flex-1 font-['Work_Sans'] not-italic tracking-[0.42px] gap-space-3 sm:gap-space-4 ">
+      <div className="flex flex-col min-w-0 flex-1 font-['Work_Sans'] not-italic tracking-body gap-space-3 sm:gap-space-4 ">
         <p className="leading-body text-text text-small md:text-body">{label}</p>
         <p role="heading" aria-level={2} className="leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">{title}</p>
         {stats.length > 0 && (

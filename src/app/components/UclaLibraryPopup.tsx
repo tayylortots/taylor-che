@@ -47,7 +47,7 @@ function Frame2() {
 
 function Frame7() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 items-start not-italic relative shrink-0 text-small md:text-body tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 items-start not-italic relative shrink-0 text-small md:text-body tracking-body w-full">
       <p role="heading" aria-level={2} className="leading-heading relative shrink-0 text-text">Overview</p>
       <p className="leading-body relative shrink-0 text-text-muted w-full">As designers for the UCLA Library, we spent the year identifying pain points in Primo, the search engine that supports over 40,000 students, to improve the library search experience.</p>
     </div>
@@ -56,7 +56,7 @@ function Frame7() {
 
 function Frame8() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 items-start not-italic relative shrink-0 text-small md:text-body tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 items-start not-italic relative shrink-0 text-small md:text-body tracking-body w-full">
       <p role="heading" aria-level={3} className="leading-heading relative shrink-0 text-text">Outcome</p>
       <p className="leading-body relative shrink-0 text-text-muted w-full">Over six months, I identified major areas for improvement and presented issues and recommendations for enhancing Primo to a UC board of 10+ representatives, receiving strong positive feedback.</p>
     </div>
@@ -92,7 +92,7 @@ function Frame14() {
 
 function Frame10() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-[0.42px]">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
       <Frame13 />
       <Frame14 />
     </div>
@@ -119,7 +119,7 @@ function Frame23() {
 
 function Frame15() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-space-4 sm:gap-space-5 md:gap-space-6 items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-space-4 sm:gap-space-5 md:gap-space-6 items-start not-italic relative shrink-0 tracking-body w-full">
       <Frame23 />
       <p className="w-full sm:flex-[1_0_0] leading-[0] relative text-text-muted text-small md:text-body whitespace-pre-wrap">
         <span className="leading-body ">{`Users often encountered irrelevant search results and lacked enough context to quickly assess resource relevance. `}</span>
@@ -162,7 +162,7 @@ function Frame22() {
 
 function Frame17() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-space-4 sm:gap-space-5 md:gap-space-6 items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-space-4 sm:gap-space-5 md:gap-space-6 items-start not-italic relative shrink-0 tracking-body w-full">
       <Frame22 />
       <p className="w-full sm:flex-[1_0_0] leading-[0] relative text-text-muted text-small md:text-body whitespace-pre-wrap">
         <span className="leading-body ">{`I interviewed `}</span>
@@ -224,7 +224,7 @@ function Frame44() {
 function Frame18() {
   return (
     <div className="bg-surface-subtle min-h-[160px] sm:min-h-[220px] md:min-h-[280px] overflow-clip relative rounded-sm sm:rounded-md shrink-0 w-full p-space-4 md:p-space-5">
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic tracking-body whitespace-pre-wrap">
         <p role="heading" aria-level={2} className="leading-body relative shrink-0 text-text text-small md:text-body w-full">Balancing the needs of two audiences</p>
         <p className="leading-[0] relative text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-full">
           <span className="leading-heading text-text">Students</span>
@@ -239,7 +239,7 @@ function Frame18() {
 
 function Frame47() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
       <p className="leading-body relative shrink-0 text-text text-small md:text-body">Ideating</p>
       <p role="heading" aria-level={2} className="leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap">Initial proposed ideas</p>
       <p className="leading-[0] min-w-full relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">
@@ -257,7 +257,7 @@ function IdeaRow({ image, number, title }: { image: string; number: string; titl
       <div className="bg-[#3b3b3b] h-[180px] sm:h-[260px] md:h-[336px] overflow-clip relative rounded-sm shrink-0 w-full sm:w-[240px] md:w-[357px] flex items-center justify-center">
         <img loading="lazy" decoding="async" alt={`Mockup for ${number}`} className="max-w-[85%] max-h-[60%] object-contain pointer-events-none" src={image} />
       </div>
-      <div className="content-stretch flex flex-col gap-space-2 items-start justify-center leading-body min-h-px min-w-px relative text-text-muted text-small md:text-body tracking-[0.42px] sm:flex-[1_0_0]">
+      <div className="content-stretch flex flex-col gap-space-2 items-start justify-center leading-body min-h-px min-w-px relative text-text-muted text-small md:text-body tracking-body sm:flex-[1_0_0]">
         <p className="font-['Work_Sans'] font-regular relative shrink-0 text-text">{number}</p>
         <p role="heading" aria-level={3} className="font-['Work_Sans'] font-regular relative shrink-0">{title}</p>
       </div>
@@ -299,7 +299,7 @@ function Frame19() {
 function Frame27() {
   return (
     <div className="bg-surface-subtle min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-sm sm:rounded-md shrink-0 w-full p-space-4 md:p-space-5">
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic tracking-body whitespace-pre-wrap">
         <p role="heading" aria-level={2} className="leading-body relative shrink-0 text-text text-small md:text-body w-full">A surprise constraint</p>
         <p className="leading-[0] relative text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-full">
           <span className="leading-heading">{`Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that `}</span>
@@ -313,7 +313,7 @@ function Frame27() {
 
 function Frame36() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
       <p className="leading-body relative shrink-0 text-text text-small md:text-body">The solution</p>
       <p role="heading" aria-level={2} className="leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap">Prioritizing impact within a smaller design scope</p>
       <p className="leading-body min-w-full relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Returning to the drawing board, we focused on two shippable features that would still provide students with guidance when navigating Primo's search.</p>
@@ -322,7 +322,7 @@ function Frame36() {
 }
 
 function Frame38() {
-  const captionText = "font-['Work_Sans'] leading-body not-italic text-text-muted text-caption lg:text-small tracking-[0.42px]";
+  const captionText = "font-['Work_Sans'] leading-body not-italic text-text-muted text-caption lg:text-small tracking-body";
   return (
     <div className="bg-surface-subtle overflow-clip relative rounded-sm w-full p-space-4 md:p-space-5">
       <div className="flex flex-col lg:flex-row gap-space-4 lg:gap-0">
@@ -334,18 +334,18 @@ function Frame38() {
         {/* Captions: under the screenshot on small screens, beside it (with leader lines) on large screens */}
         <div className="flex flex-row gap-space-4 sm:gap-space-5 lg:gap-0 lg:block lg:relative lg:flex-1 lg:ml-[3.6%]">
           {/* Bracket pointing at the result cards */}
-          <div className="hidden lg:block absolute left-0 top-[0.6%] h-[44.7%] w-[14px] xl:w-[17px]">
+          <div className="hidden lg:block absolute left-0 top-[0.6%] h-[44.7%] w-icon-sm">
             <svg className="block w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 18.5833 154.667">
               <path d={svgPaths.p2973cd00} fill="var(--color-icon)" />
             </svg>
           </div>
           <div className="flex-1 lg:flex-none">
-            <p className={`${captionText} lg:absolute lg:left-[28px] xl:left-[30px] lg:right-0 lg:top-[10%]`}>Enhancing search result cards so users can quickly evaluate resources and see availability and key details when available.</p>
+            <p className={`${captionText} lg:absolute lg:left-space-6 lg:right-0 lg:top-[10%]`}>Enhancing search result cards so users can quickly evaluate resources and see availability and key details when available.</p>
           </div>
 
           {/* Line pointing at the banner */}
           <div className="flex-1 lg:flex-none lg:absolute lg:left-0 lg:right-0 lg:top-[52.9%] lg:flex lg:items-center lg:gap-space-4 xl:gap-space-3">
-            <svg className="hidden lg:block shrink-0 w-[14px] xl:w-[17px] h-auto rotate-180" fill="none" viewBox="0 0 18.3333 2.66667">
+            <svg className="hidden lg:block shrink-0 w-icon-sm h-auto rotate-180" fill="none" viewBox="0 0 18.3333 2.66667">
               <path d={svgPaths.p3a3b5d80} fill="var(--color-icon)" />
             </svg>
             <p className={captionText}>{`A graphic banner to provide ways users can refine their search, if the first 10 results don't show their desired material.`}</p>
@@ -388,14 +388,14 @@ function Frame39() {
 }
 
 function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt: string; caption: string; label: string; className?: string }) {
-  const captionText = "font-['Work_Sans'] leading-body not-italic text-text-muted text-caption md:text-small tracking-[0.42px]";
+  const captionText = "font-['Work_Sans'] leading-body not-italic text-text-muted text-caption md:text-small tracking-body";
   return (
     <div className={`flex flex-col gap-space-2 sm:gap-space-3 min-w-0 ${className}`}>
       <div className="bg-surface-subtle rounded-sm sm:rounded-md p-space-4 md:p-space-5 flex items-center justify-center flex-1">
         <img loading="lazy" decoding="async" alt={alt} className="w-full h-auto max-h-[520px] object-contain pointer-events-none" src={src} />
       </div>
       <div className="flex flex-col gap-space-1">
-        <p className="font-['Work_Sans'] not-italic text-text text-caption md:text-small tracking-[0.42px]">{label}</p>
+        <p className="font-['Work_Sans'] not-italic text-text text-caption md:text-small tracking-body">{label}</p>
         <p className={captionText}>{caption}</p>
       </div>
     </div>
@@ -405,13 +405,13 @@ function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt
 function FrameDesignSystem() {
   return (
     <div className="content-stretch flex flex-col gap-space-7 sm:gap-space-8 items-start relative shrink-0 w-full">
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
         <p className="leading-body relative shrink-0 text-text text-small md:text-body">Design system</p>
         <p role="heading" aria-level={2} className="leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap">Aligning Primo with the new UCLA Library design system</p>
         <p className="leading-body min-w-full relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.</p>
       </div>
       <div className="flex flex-col gap-space-4 md:gap-space-5 w-full">
-        <p role="heading" aria-level={3} className="leading-body font-['Work_Sans'] text-text text-small md:text-body tracking-[0.42px]">Components</p>
+        <p role="heading" aria-level={3} className="leading-body font-['Work_Sans'] text-text text-small md:text-body tracking-body">Components</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-space-3 sm:gap-x-space-4 md:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 w-full">
         <DsTile className="md:col-span-3" src={imgDsButtons} alt="Primary button styles on desktop and mobile, default and hover, with and without an arrow" label="Buttons" caption="Primary buttons for desktop and mobile, default and hover." />
         <DsTile className="md:col-span-3" src={imgDsControls} alt="Toggle, checkbox, label and navigation bar button styles" label="Controls" caption="Toggle, checkbox, label, and nav bar button states." />
@@ -420,7 +420,7 @@ function FrameDesignSystem() {
         </div>
       </div>
       <div className="flex flex-col gap-space-4 md:gap-space-5 w-full">
-        <p role="heading" aria-level={3} className="leading-body font-['Work_Sans'] text-text text-small md:text-body tracking-[0.42px]">In context</p>
+        <p role="heading" aria-level={3} className="leading-body font-['Work_Sans'] text-text text-small md:text-body tracking-body">In context</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-space-3 sm:gap-x-space-4 md:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 w-full">
         <DsTile className="md:col-span-3" src={imgDsAccess} alt="Access Online and Request pop-up using the redesigned components" label="Access Online" caption="The access and request pop-up, rebuilt with the new buttons and links." />
         <DsTile className="md:col-span-3" src={imgDsCriteria} alt="Advanced Search modal using the redesigned form components" label="Advanced Search" caption="The Advanced Search form with the updated tabs, radio options, filter rows, and drop-downs." />
@@ -435,7 +435,7 @@ export function UclaLibraryPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
     <motion.div
-      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
+      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-content mx-auto pb-space-6 md:pb-space-7"
     >
 <Reveal><Frame5 /></Reveal>
               
@@ -444,7 +444,7 @@ export function UclaLibraryPopup({ isOpen }: { isOpen: boolean }) {
               <Reveal><Frame2 /></Reveal>
               
               {/* All content sections */}
-              <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
+              <div className="content-stretch flex flex-col tracking-body gap-space-section items-start relative shrink-0 w-full">
                 <Reveal><Frame6 /></Reveal>
                 <Reveal><Frame25 /></Reveal>
                 <Reveal><Frame44 /></Reveal>

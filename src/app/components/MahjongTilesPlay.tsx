@@ -230,7 +230,7 @@ export function MahjongTilesPlay() {
         </div>
       ))}
       <span
-        className={`pointer-events-none absolute top-[10px] left-0 right-0 text-center font-['Work_Sans'] text-[11px] tracking-[0.04em] text-[#756b54] transition-opacity duration-500 ${touched ? 'opacity-0' : 'opacity-100'}`}
+        className={`pointer-events-none absolute top-space-2 left-0 right-0 text-center font-['Work_Sans'] text-[11px] tracking-[0.04em] text-[#756b54] transition-opacity duration-500 ${touched ? 'opacity-0' : 'opacity-100'}`}
       >
         Pick up a tile
       </span>

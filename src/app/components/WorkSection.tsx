@@ -179,7 +179,7 @@ function CornerNotch() {
           variants={{ hover: reduceMotion ? {} : { rotate: 45 } }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >
-          <svg className="size-[24px] md:size-[28px]" fill="none" viewBox="0 0 60 60">
+          <svg className="size-icon-lg" fill="none" viewBox="0 0 60 60">
             <path d="M17.5 42.5L42.5 17.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
             <path d="M17.5 17.5H42.5V42.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
           </svg>
@@ -411,12 +411,12 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
   return (
     <div className="w-full">
       {activeSlug ? (
-        <div className="w-full max-w-[900px] mx-auto pt-space-6 sm:pt-0">
+        <div className="w-full max-w-content mx-auto pt-space-6 sm:pt-0">
           <button
             onClick={closeCase}
-            className="group flex items-center gap-space-2 mb-space-5 sm:mb-space-6 font-['Work_Sans'] text-text-muted text-small sm:text-body md:text-lead hover:opacity-70 transition-opacity cursor-pointer"
+            className="group touch flex items-center gap-space-2 mb-space-5 sm:mb-space-6 font-['Work_Sans'] text-text-muted text-small sm:text-body md:text-lead hover:opacity-70 transition-opacity cursor-pointer"
           >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-[2px]">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-0.5">
               <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span><span className="sr-only">Back to </span>index</span>
@@ -462,7 +462,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         })}
         {/* Smaller projects sit together in one row */}
         <Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-6 sm:gap-space-3 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-6 sm:gap-space-3 w-full">
             {projects.slice(FEATURED).map((project) => {
               const slug = CASE_SLUGS[project.title];
               return (

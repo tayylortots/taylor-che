@@ -58,6 +58,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 
 ## Agreed exceptions
 - **Clickable words in the hero** (`BubbleHero.tsx`) stay `<span>`s with a role, so the gray gradient runs through them. Never position them or give them opacity or a transform: Safari then drops them from the gradient and they vanish.
+- **One-off picture sizes** can stay as plain values: a token only helps when a value is shared.
 - **Bubble motion and drawing** (`PuddingCursor.tsx`, `BubbleCursor.tsx`, `FooterLinks.tsx`, `GlassEdge.tsx`, `headline.ts`, `sheen.ts`, `intro.ts`): sizes, springs and the colors drawn on canvas stay as named numbers in the code.
 
 ## Agreed tokens
@@ -70,14 +71,20 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - Spacing: `--space-1` to `--space-8`, plus `--space-section` (64px on phones to 120px on desktop) between big sections.
 - Radius: `--radius-sm` 12, `--radius-md` 20, `--radius-full`.
 - Classes: `text-body`, `p-space-4`, `gap-space-3`, `mt-space-section`, `rounded-md`, `text-text-muted`, `bg-surface`. Use `space-4`, not Tailwind's plain `4`: they aren't the same size.
+- Letter spacing: `--tracking-body` (`tracking-body`) for Work Sans text.
+- Control heights: `--control-sm` 32 (inside a bar, like the menu), `--control-md` 40 (buttons, pills, arrows, icon tiles), `--control-touch` 44. Any control under 44px gets the `touch` class, which adds an invisible 44px tap area.
+- Icons: `--icon-sm` 16, `--icon-md` 20, `--icon-lg` 24, `--icon-xl` 32. Classes: `size-icon-sm`, `size-control-md`.
+- Container widths: `--container-page` 1829, `content` 900, `media` 760, `text` 640, `narrow` 450, `meta` 160. Classes: `max-w-content`, `w-meta`. The card's tallest height is `--page-height`.
+- Layers: `z-content`, `z-raised`, `z-edge`, `z-nav`, `z-skip`, `z-dialog`, and `--layer-cursor` on top. Never type a z-index number.
+- **Positions don't get their own tokens.** Build them from layout (flex, grid, centering) and spacing tokens: `top-space-6`, or `calc(var(--space-6) + var(--control-md))` when something has to clear a control.
 
 ## Proposed, not decided yet
 - Colors inside artwork and product demos (the mahjong palette, project card gradients, app screens) are still hard-coded, because they belong to the work being shown.
 
 ## Where the move to tokens stands
-- Done: the site's grays, type, spacing and corners.
-- Still in pixels on purpose: widths, heights and positions of specific things, the hero's own spacing, and tiny corners and labels inside the mahjong artwork.
-- Next: remove unused components and the unused `ui` folder, then review hover, active and other states.
+- Done: the site's grays, type, spacing, corners, controls, icons, container widths and layers. Unused code is removed.
+- Still in pixels on purpose: the sizes of specific pictures and mockups (they follow the image), panel minimum heights, 1px overlaps that hide seams, and the mahjong artwork.
+- Next: review hover, active and other states. Unused image files are still in `src/assets`.
 
 ## Good to know
 - Headings in case studies are `<p role="heading" aria-level>` so the theme's default heading styles don't change how they look.

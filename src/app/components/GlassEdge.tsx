@@ -58,7 +58,7 @@ export function GlassEdge({ scroller }: { scroller: RefObject<HTMLElement | null
   const look = bends ? 'url(#glass-edge)' : 'blur(7px)', fade = bends ? undefined : 'linear-gradient(transparent, #000 85%)';
   return (
     <>
-      <div ref={edge} aria-hidden="true" data-edge="" className="absolute left-0 bottom-0 z-30 pointer-events-none" style={{ visibility: 'hidden', backdropFilter: look, WebkitBackdropFilter: look, maskImage: fade, WebkitMaskImage: fade }} />
+      <div ref={edge} aria-hidden="true" data-edge="" className="absolute left-0 bottom-0 z-edge pointer-events-none" style={{ visibility: 'hidden', backdropFilter: look, WebkitBackdropFilter: look, maskImage: fade, WebkitMaskImage: fade }} />
       {bends && (
         <svg ref={svg} width="0" height="0" className="absolute" aria-hidden="true">
           <filter id="glass-edge" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">

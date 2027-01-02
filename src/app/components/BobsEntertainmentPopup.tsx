@@ -27,7 +27,7 @@ function ExternalLink() {
       href="https://bobs-ent.framer.website/"
       target="_blank"
       rel="noopener noreferrer"
-      className="relative shrink-0 size-[24px] cursor-pointer hover:opacity-70 transition-opacity" 
+      className="touch shrink-0 size-icon-lg cursor-pointer hover:opacity-70 transition-opacity" 
       data-name="external-link"
       aria-label="Visit the Bobs Entertainment website (opens in a new tab)"
     >
@@ -59,20 +59,20 @@ export function BobsEntertainmentPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
     <motion.div
-      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
+      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-content mx-auto pb-space-6 md:pb-space-7"
     >
       <Reveal><Frame /></Reveal>
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-x-space-7 gap-y-space-4 md:gap-y-space-5 w-full">
-        <Reveal className="relative shrink-0 w-full aspect-square max-w-[455px] md:col-start-1">
+        <Reveal className="relative shrink-0 w-full aspect-square max-w-narrow md:col-start-1">
           <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid1} />
         </Reveal>
 
-        <Reveal className="relative shrink-0 w-full aspect-square max-w-[455px] md:col-start-1">
+        <Reveal className="relative shrink-0 w-full aspect-square max-w-narrow md:col-start-1">
           <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid2} />
         </Reveal>
 
         {/* Video with controls */}
-        <Reveal className="relative shrink-0 w-full max-w-[455px] rounded-sm overflow-hidden bg-black md:col-start-1">
+        <Reveal className="relative shrink-0 w-full max-w-narrow rounded-sm overflow-hidden bg-black md:col-start-1">
           <video
             controls
             className="w-full h-auto"

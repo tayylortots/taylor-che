@@ -51,6 +51,37 @@
   --weight-regular: 400;
   --weight-bold: 700;
 
+  --tracking-body: 0.02625rem; /* letter spacing for Work Sans text */
+
+  /* ---- Controls: how tall buttons, tabs and icon tiles are ---- */
+  --control-sm: 2rem;        /* 32px: inside a bar, like the menu and small switches; icon tiles on phones */
+  --control-md: 2.5rem;      /* 40px: buttons, pills, arrows, icon tiles */
+  --control-touch: 2.75rem;  /* 44px: smallest area a finger can hit. The "touch" class adds it invisibly */
+
+  /* ---- Icons ---- */
+  --icon-sm: 1rem;           /* 16px */
+  --icon-md: 1.25rem;        /* 20px */
+  --icon-lg: 1.5rem;         /* 24px */
+  --icon-xl: 2rem;           /* 32px: logos */
+
+  /* ---- Container widths ---- */
+  --container-page: 114.3125rem;  /* 1829px: the white card */
+  --container-content: 56.25rem;  /* 900px: a case study */
+  --container-media: 47.5rem;     /* 760px: screenshots and device frames */
+  --container-text: 40rem;        /* 640px: a comfortable line of text */
+  --container-narrow: 28.125rem;  /* 450px: small images */
+  --container-meta: 10rem;        /* 160px: the Role / Year column */
+  --page-height: 60.75rem;        /* 972px: the tallest the white card gets */
+
+  /* ---- Layers, back to front ---- */
+  --layer-content: 10;
+  --layer-raised: 20;        /* page sections, footer */
+  --layer-edge: 30;          /* the bend at the bottom edge */
+  --layer-nav: 40;           /* menu, scrollbar */
+  --layer-skip: 50;          /* "Skip to projects" */
+  --layer-dialog: 60;        /* enlarged screenshots */
+  --layer-cursor: 70;        /* the bubble cursor, always on top */
+
   /* ---- Corners ---- */
   --radius-sm: 0.75rem;      /* 12px: images, small cards, icon tiles */
   --radius-md: 1.25rem;      /* 20px: project cards, panels */
@@ -107,4 +138,41 @@
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-full: var(--radius-full);
+
+  --tracking-body: var(--tracking-body);
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-touch: var(--control-touch);
+  --spacing-icon-sm: var(--icon-sm);
+  --spacing-icon-md: var(--icon-md);
+  --spacing-icon-lg: var(--icon-lg);
+  --spacing-icon-xl: var(--icon-xl);
+  --container-page: var(--container-page);
+  --container-content: var(--container-content);
+  --container-media: var(--container-media);
+  --container-text: var(--container-text);
+  --container-narrow: var(--container-narrow);
+  --container-meta: var(--container-meta);
+  --spacing-page-height: var(--page-height);
+  --z-index-content: var(--layer-content);
+  --z-index-raised: var(--layer-raised);
+  --z-index-edge: var(--layer-edge);
+  --z-index-nav: var(--layer-nav);
+  --z-index-skip: var(--layer-skip);
+  --z-index-dialog: var(--layer-dialog);
+  --z-index-cursor: var(--layer-cursor);
+}
+
+/* An invisible 44px area around a smaller button, so it is easy to tap without looking bigger */
+@utility touch {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--control-touch));
+    height: max(100%, var(--control-touch));
+    transform: translate(-50%, -50%);
+  }
 }

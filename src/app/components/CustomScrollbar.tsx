@@ -73,13 +73,13 @@ export function CustomScrollbar({ scrollContainerRef }: CustomScrollbarProps) {
   return (
     <div
       data-custom-scrollbar
-      className="absolute right-0 top-0 h-full z-[100] pointer-events-auto"
+      className="absolute right-0 top-0 h-full z-nav pointer-events-auto"
       style={{ width: 8 }}
     >
       {/* thumb */}
       <div
         onMouseDown={onMouseDown}
-        className="absolute right-[2px] rounded-full cursor-pointer transition-opacity duration-200"
+        className="absolute right-space-1 rounded-full cursor-pointer transition-opacity duration-200"
         style={{
           width: 4,
           height: thumbHeight,

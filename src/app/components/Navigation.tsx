@@ -16,7 +16,7 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
       initial={intro.on ? false : { opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 0.5 }}
-      className="absolute top-[40px] left-0 right-0 flex justify-center z-50 pointer-events-auto intro-menu"
+      className="absolute top-space-6 left-0 right-0 flex justify-center z-nav pointer-events-auto intro-menu"
     >
       <div className="relative" data-site-menu="">
       <div
@@ -97,17 +97,19 @@ const STILL = outline(2, 0, 0);
 function CursorSwitch() {
   const [on, setOn] = useState(bubbleCursor.on);
   return (
-    <button
-      type="button"
-      data-cursor-switch
-      aria-label="Bubble cursor"
-      aria-pressed={on}
-      title={on ? 'Turn bubble cursor off' : 'Turn bubble cursor on'}
-      onClick={() => { bubbleCursor.set(!on); setOn(!on); }}
-      className="absolute left-full top-0 ml-space-4 h-full aspect-square rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm transition-colors duration-300 cursor-pointer hidden [@media(hover:hover)_and_(pointer:fine)]:flex items-center justify-center p-0"
-    >
-      <SmallBubble on={on} />
-    </button>
+    <div className="absolute left-full top-0 ml-space-4 h-full aspect-square hidden [@media(hover:hover)_and_(pointer:fine)]:block">
+      <button
+        type="button"
+        data-cursor-switch
+        aria-label="Bubble cursor"
+        aria-pressed={on}
+        title={on ? 'Turn bubble cursor off' : 'Turn bubble cursor on'}
+        onClick={() => { bubbleCursor.set(!on); setOn(!on); }}
+        className="touch size-full rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm transition-colors duration-300 cursor-pointer flex items-center justify-center p-0"
+      >
+        <SmallBubble on={on} />
+      </button>
+    </div>
   );
 }
 
@@ -118,7 +120,7 @@ function NavItem({ label, isActive, onClick }: { label: string; isActive: boolea
       onClick={onClick}
       aria-current={isActive ? 'true' : undefined}
       className={`
-        relative px-space-4 py-space-2 rounded-full after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[7px] transition-all duration-300 cursor-pointer
+        touch h-control-sm px-space-4 rounded-full transition-all duration-300 cursor-pointer
         ${isActive
           ? 'bg-surface-strong shadow-inset'
           : 'hover:bg-surface bg-transparent'
