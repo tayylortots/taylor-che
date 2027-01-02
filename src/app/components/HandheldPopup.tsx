@@ -11,7 +11,7 @@ import mostlyModal from "../../assets/hc_mostly_modal.webp";
 import unsPage from "../../assets/hc_unsupported_page.webp";
 import unsModal from "../../assets/hc_unsupported_modal.webp";
 import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Users } from 'lucide-react';
-import { BODY, LABEL, CARD_TITLE, PANEL, CARD, CHIP, CARD_GRID, Section, Icon, Item } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, PANEL, CARD, CHIP, CARD_GRID, Section, Icon, Item, Group } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import type { LucideIcon } from 'lucide-react';
 
@@ -92,12 +92,14 @@ function Challenge() {
           </div>
         ))}
       </div>
+      <Group>
       <p className={`${BODY} w-full`}>On a small handheld screen, I couldn't show everything. I had to decide:</p>
       <div className="flex flex-wrap gap-space-2 w-full">
         {questions.map((q) => (
           <span key={q} className={CHIP}>{q}</span>
         ))}
       </div>
+      </Group>
     </Section>
   );
 }
@@ -141,7 +143,7 @@ function RatingStates() {
   const pct = (v: number, t: number) => `${(v / t) * 100}%`;
   const pill = (active: boolean) => `font-['Work_Sans'] text-caption sm:text-small tracking-body touch h-control-md pressable rounded-full px-space-3 sm:px-space-4 border cursor-pointer flex items-center gap-space-2 ${active ? 'bg-text border-text text-white' : 'bg-transparent border-border-strong text-text-muted hover:border-icon hover:text-text-strong'}`;
   return (
-    <Section>
+    <Group>
       <SectionHead label="The ratings" title="Three ratings, one consistent pattern." />
         <div className="flex flex-wrap gap-space-2" role="group" aria-label="Compatibility rating">
         {STATES.map((st) => (
@@ -176,7 +178,7 @@ function RatingStates() {
           </div>
         )}
       </div>
-    </Section>
+    </Group>
   );
 }
 

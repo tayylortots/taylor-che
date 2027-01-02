@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { BadgeCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { BODY, EYEBROW, PANEL, PLAIN_LIST, Icon, Item } from './CaseParts';
+import { BODY, CARD_GRID, EYEBROW, PANEL, PLAIN_LIST, Icon, Item } from './CaseParts';
+import { CountUp } from './CountUp';
 import { Eyebrow } from './SectionHead';
 
 // Same icon tile the summary rows use, so "The result" looks the same everywhere.
@@ -75,34 +76,34 @@ export function ResultPanel({
       <div className="flex flex-col min-w-0 flex-1 font-['Work_Sans'] not-italic tracking-body gap-space-2 sm:gap-space-3 md:gap-space-4">
         <Eyebrow onPanel={!plain}>{label}</Eyebrow>
         <p role="heading" aria-level={2} className="leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">{title}</p>
-        {stats.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5">
-            {stats.map((s) => (
-              <div key={s.n}>
-                <p className="text-text-muted sm:text-text-soft text-heading leading-heading">{s.n}</p>
-                <p className="text-text-muted text-small md:text-body mt-space-1">{s.t}</p>
-              </div>
-            ))}
-          </div>
-        )}
         {body.map((b) => (
-          <p key={b} className="leading-body text-text-muted text-small md:text-body">{b}</p>
+          <p key={b} className={BODY}>{b}</p>
         ))}
         {points.length > 0 && (
           <ul className="flex flex-col gap-space-2 pl-space-4 list-disc marker:text-text-soft">
             {points.map((p) => (
-              <li key={p} className="leading-body text-text-muted text-small md:text-body">{p}</li>
+              <li key={p} className={BODY}>{p}</li>
             ))}
           </ul>
         )}
         {reviews && (
           <div className="flex flex-col gap-space-2 border-t border-border pt-space-3 sm:pt-space-4">
             <p className="text-text text-small">What reviewers said</p>
-            <p className="leading-body text-text-muted text-small md:text-body">{reviews}</p>
+            <p className={BODY}>{reviews}</p>
           </div>
         )}
       </div>
       </div>
+      {stats.length > 0 && (
+        <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2 pt-space-5 md:pt-space-6 text-center font-['Work_Sans'] tracking-body`}>
+          {stats.map((s) => (
+            <div key={s.n} className="flex flex-col gap-space-1">
+              <p className="text-text-muted sm:text-text-soft text-heading leading-heading"><CountUp value={s.n} /></p>
+              <p className="leading-body text-text-muted text-small md:text-body">{s.t}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

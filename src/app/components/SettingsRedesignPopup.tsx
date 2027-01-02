@@ -20,7 +20,7 @@ import designImg from "../../assets/settings_design.webp";
 import phoneFrame from "../../assets/phone_frame.webp";
 import mobileVideo from "../../assets/settings_mobile.mp4";
 import mobilePoster from "../../assets/settings_mobile_poster.webp";
-import { BODY, LABEL, CARD_TITLE, CARD, BIG_PANEL, CHIP, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD, BIG_PANEL, CHIP, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -141,12 +141,14 @@ function Research() {
           </div>
         ))}
       </div>
+      <Group>
       <div className="flex flex-wrap gap-space-2 ">
         {questions.map((q) => (
           <span key={q} className={CHIP}>{q}</span>
         ))}
       </div>
       <p className={`${BODY} w-full`}>The real question wasn't how Settings should look on one device. It was what the underlying model should be, wherever it appears.</p>
+      </Group>
     </Section>
   );
 }

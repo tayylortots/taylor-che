@@ -71,9 +71,10 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
   - Gray card: `CARD`, with `<Item card title="…">` inside (title 18, text 14, 8px apart). Statements and quotes use `CARD_TITLE`.
   - Items on the white page, under a line: `PLAIN_LIST` with `<Item title="…">` (title 16, text 16, 8px apart).
   - Grids of cards: `CARD_GRID`. Panels with several blocks: `BIG_PANEL`. Question pills: `CHIP`.
-  - Paragraphs `BODY`, small headings `LABEL`, picture captions and quote sources `CAPTION`.
+  - Paragraphs `BODY` (never wider than `--container-text`, 640px), small headings `LABEL`, picture captions and quote sources `CAPTION`.
   - Turning point on a gray panel: `Callout` (label, short title, details). Title sizes are for one short sentence, never a paragraph. If a sentence lists things, make them cards. Press links: `Coverage`. Icon tiles: `Icon`, with `onPanel` on gray.
   - Title and paragraph side by side: `<SectionHead split>`.
+  - Things that belong together (a line and the pills it introduces, a small heading and its cards, buttons and their picture): wrap them in `Group` (16px). Otherwise `Section` spaces them 48px apart.
   - The short version at the top of a page: `<Summary items>` in `ResultPanel.tsx`. The item with a `lead` becomes the result card.
 - **One gap, one owner.** Space between blocks comes from the parent's `gap`. Don't add a margin on top of it, or the two add up.
 

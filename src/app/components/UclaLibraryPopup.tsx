@@ -16,7 +16,7 @@ import imgDsDropdown from "../../assets/ucla_ds_dropdown.webp";
 import imgDsControls from "../../assets/ucla_ds_controls.webp";
 import imgDsCriteria from "../../assets/ucla_ds_criteria.webp";
 import imgDsAccess from "../../assets/ucla_ds_access.webp";
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Section, Icon, Item, Callout } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Section, Icon, Item, Callout, Group } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import imgDsResults from "../../assets/ucla_ds_results.webp";
 
@@ -363,7 +363,7 @@ function FrameDesignSystem() {
       <SectionHead label="Design system" title="Aligning Primo with the new UCLA Library design system">
         Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.
       </SectionHead>
-      <div className="flex flex-col gap-space-4 w-full">
+      <Group>
         <p role="heading" aria-level={3} className={LABEL}>Components</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-space-3 sm:gap-x-space-4 md:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 w-full">
         <DsTile className="md:col-span-3" src={imgDsButtons} alt="Primary button styles on desktop and mobile, default and hover, with and without an arrow" label="Buttons" caption="Primary buttons for desktop and mobile, default and hover." />
@@ -371,15 +371,15 @@ function FrameDesignSystem() {
         <DsTile className="md:col-span-4" src={imgDsLinks} alt="Primary link styles for how to get it, journal contents, available online and check availability" label="Links" caption="Link styles for access and availability actions, with underlined hover states." />
         <DsTile className="md:col-span-2" src={imgDsDropdown} alt="Sort by drop-down in closed and open states" label="Drop-down" caption="Sort drop-down, closed and open." />
         </div>
-      </div>
-      <div className="flex flex-col gap-space-4 w-full">
+      </Group>
+      <Group>
         <p role="heading" aria-level={3} className={LABEL}>In context</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-space-3 sm:gap-x-space-4 md:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 w-full">
         <DsTile className="md:col-span-3" src={imgDsAccess} alt="Access Online and Request pop-up using the redesigned components" label="Access Online" caption="The access and request pop-up, rebuilt with the new buttons and links." />
         <DsTile className="md:col-span-3" src={imgDsCriteria} alt="Advanced Search modal using the redesigned form components" label="Advanced Search" caption="The Advanced Search form with the updated tabs, radio options, filter rows, and drop-downs." />
         <DsTile className="md:col-span-6" src={imgDsResults} alt="Search results page using the redesigned components" label="Search results" caption="The results page with the redesigned facets, result cards, and action buttons." />
         </div>
-      </div>
+      </Group>
     </div>
   );
 }

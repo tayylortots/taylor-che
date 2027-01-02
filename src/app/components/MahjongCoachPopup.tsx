@@ -28,7 +28,7 @@ import baDiscA from '../../assets/ba_disc_after.webp';
 import baChatB from '../../assets/ba_chat_before.webp';
 import baChatA from '../../assets/ba_chat_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, PANEL, CARD, BIG_PANEL, CARD_GRID, Section, Icon, Item } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, PANEL, CARD, BIG_PANEL, CARD_GRID, Section, Icon, Item, Group } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { Summary } from './ResultPanel';
 import type { LucideIcon } from 'lucide-react';
@@ -327,12 +327,12 @@ function DesignSystem() {
           <div key={h} className={CARD}><Item card title={h}>{t}</Item></div>
         ))}
       </div>
-      <div className="flex flex-col gap-space-3 w-full">
+      <Group>
         <SectionHead label="Responsive" title="One system, every breakpoint.">
         Tiles, panels and the coach scale from a wide desktop down to a phone. The table reflows, the sidebar becomes a menu and the whole board stays readable at a glance.
         </SectionHead>
         <ClipPlayer src={bpClip} webm={bpWebm} label="Screen recording of the game resizing from 1920 pixels down to 390 pixels" caption="The same game resized from 1920px down to 390px, with the breakpoint named as it changes." />
-      </div>
+      </Group>
     </Section>
   );
 }
@@ -377,7 +377,7 @@ function Why() {
           </figure>
         ))}
       </div>
-      <div className="flex flex-col gap-space-4 w-full">
+      <Group>
         <p role="heading" aria-level={3} className={LABEL}>What exists today</p>
         <p className={`${BODY} w-full`}>A few web apps already teach Hong Kong style. From my own review of them, they leave the same gaps.</p>
         <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-3`}>
@@ -393,7 +393,7 @@ function Why() {
             <div key={h} className={CARD}><Item card title={h}>{t}</Item></div>
           ))}
         </div>
-      </div>
+      </Group>
       <div className="flex flex-col gap-space-2 w-full">
         <p role="heading" aria-level={3} className={LABEL}>Why I built it this way</p>
         <p className={`${BODY} w-full`}>
@@ -559,17 +559,17 @@ function Prompts() {
       <SectionHead label="Prompt to product" title="How I brief the engineer.">
         I write prompts as short design specs, using the vocabulary I'd use with a developer: tokens, states, hierarchy, breakpoints and motion timing. Each one below is paraphrased from a real change, shown with the screens before and after. Drag the handle to compare.
       </SectionHead>
-      <div className="flex flex-col gap-space-4 w-full">
+      <Group>
         {CASES.map((c) => <PromptDemo key={c.area} c={c} />)}
-      </div>
-      <div className="flex flex-col gap-space-3 w-full">
+      </Group>
+      <Group>
         {MORE.map(([h, t]) => (
           <div key={h} className={CARD}>
             <p className="text-text text-caption tracking-body leading-heading">{h}</p>
             <p className={CARD_TITLE}>“{t}”</p>
           </div>
         ))}
-      </div>
+      </Group>
     </Section>
   );
 }

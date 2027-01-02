@@ -5,10 +5,10 @@ import type { LucideIcon } from 'lucide-react';
 const FONT = "font-['Work_Sans'] not-italic tracking-body";
 const ROUND = 'rounded-sm sm:rounded-md';
 
-export const BODY = `leading-body text-text-muted text-small md:text-body ${FONT}`;      // paragraphs, and text under a plain item
+export const BODY = `max-w-text leading-body text-text-muted text-small md:text-body ${FONT}`;      // paragraphs, and text under a plain item. Never wider than 640px, so lines stay easy to read
 export const LABEL = `leading-body text-text text-small md:text-body ${FONT}`;           // small headings above paragraphs, lists and facts
 export const CARD_TITLE = `leading-heading text-text text-small sm:text-body md:text-lead ${FONT}`; // titles and statements on a gray card
-export const CARD_TEXT = `leading-body text-text-muted text-small ${FONT}`;              // text under a card title. 14px on every screen
+export const CARD_TEXT = `max-w-text leading-body text-text-muted text-small ${FONT}`;              // text under a card title. 14px on every screen
 export const EYEBROW = `leading-body text-small ${FONT}`;                                // small label above a large title. Add the color: faint on white, muted on gray
 export const CAPTION = `leading-body text-text-muted text-caption ${FONT}`;              // under pictures, and quote sources
 
@@ -23,6 +23,11 @@ export const PLAIN_LIST = 'grid gap-space-5 w-full border-t border-border pt-spa
 // A case study section. The head, pictures and text inside sit one step apart.
 export function Section({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
+}
+
+// Things that belong together inside a section: a line and the pills it introduces, a small heading and its cards, buttons and the picture they change
+export function Group({ children }: { children: ReactNode }) {
+  return <div className="flex flex-col gap-space-4 w-full">{children}</div>;
 }
 
 // Small rounded tile that holds a line icon. White on gray cards, gray on the white page.

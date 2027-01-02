@@ -12,7 +12,7 @@ import switcherImg from "../../assets/ts_switcher.webp";
 import redditImg from "../../assets/ts_reddit_post.webp";
 import similarImg from "../../assets/ts_similar.webp";
 import { HEIGHT as EDGE } from './GlassEdge';
-import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage } from './CaseParts';
+import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group } from './CaseParts';
 import { Eyebrow, SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -183,7 +183,7 @@ function GapCard({ gap, index }: { gap: typeof GAPS[number]; index: number }) {
           <p role="heading" aria-level={3} className="text-small sm:text-body md:text-lead leading-heading">{gap.title}</p>
         </div>
       </div>
-      <p className="text-small leading-body text-white/70">{gap.body}</p>
+      <p className="max-w-text text-small leading-body text-white/70">{gap.body}</p>
     </div>
   );
 }
@@ -411,14 +411,14 @@ function Iteration() {
           <Item key={st.h} title={st.h}>{st.t}</Item>
         ))}
       </div>
-      <div className="flex flex-col gap-space-4 w-full">
+      <Group>
       <p role="heading" aria-level={3} className={LABEL}>Learnings from auditing and iterating</p>
       <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {learn.map((l) => (
           <div key={l.h} className={CARD}><Item card title={l.h}>{l.t}</Item></div>
         ))}
       </div>
-      </div>
+      </Group>
     </div>
   );
 }
