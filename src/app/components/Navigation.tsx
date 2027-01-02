@@ -105,7 +105,7 @@ function CursorSwitch() {
         aria-pressed={on}
         title={on ? 'Turn bubble cursor off' : 'Turn bubble cursor on'}
         onClick={() => { bubbleCursor.set(!on); setOn(!on); }}
-        className="touch size-full rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm transition-colors duration-300 cursor-pointer flex items-center justify-center p-0"
+        className="touch pressable size-full rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm cursor-pointer flex items-center justify-center p-0"
       >
         <SmallBubble on={on} />
       </button>
@@ -120,14 +120,14 @@ function NavItem({ label, isActive, onClick }: { label: string; isActive: boolea
       onClick={onClick}
       aria-current={isActive ? 'true' : undefined}
       className={`
-        touch h-control-sm px-space-4 rounded-full transition-all duration-300 cursor-pointer
+        touch pressable group h-control-sm px-space-4 rounded-full cursor-pointer
         ${isActive
           ? 'bg-surface-strong shadow-inset'
           : 'hover:bg-surface bg-transparent'
         }
       `}
     >
-      <span className={`font-['Work_Sans'] block leading-heading not-italic text-small tracking-wide ${isActive ? 'text-text' : 'text-text-muted'}`}>
+      <span className={`font-['Work_Sans'] block leading-heading not-italic text-small tracking-wide ${isActive ? 'text-text' : 'text-text-muted group-hover:text-text'}`}>
         {label}
       </span>
     </button>

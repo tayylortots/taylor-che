@@ -17,6 +17,13 @@ export default function App() {
     () => window.location.pathname.startsWith('/work/')
   );
 
+  // a picture that fails to load shows its description on a quiet panel
+  useEffect(() => {
+    const onError = (e: Event) => { const el = e.target; if (el instanceof HTMLImageElement) el.dataset.broken = ''; };
+    window.addEventListener('error', onError, true);
+    return () => window.removeEventListener('error', onError, true);
+  }, []);
+
   const [navHidden, setNavHidden] = useState(false);
   const lastScrollTopRef = useRef(0);
   const navWrapRef = useRef<HTMLDivElement>(null);
@@ -31,16 +38,16 @@ export default function App() {
 
 
   // One page: the menu scrolls to the top or down to the links in the footer (closing an open case study first)
-  const glideRef = useRef(0);
+  const glideRef = useRef(0), endGlide = useRef(() => {});
   const goTo = (where: 'work' | 'contact', smooth = true) => {
     const el = scrollContainerRef.current;
     if (!el) return;
     // worked out again on every frame, so it still lands right if the page grows on the way (images loading, for one)
     const goal = () => where === 'contact' ? el.scrollHeight - el.clientHeight : 0;
-    cancelAnimationFrame(glideRef.current);
-    el.style.scrollBehavior = 'auto';
-    const done = () => { cancelAnimationFrame(glideRef.current); el.style.scrollBehavior = ''; el.removeEventListener('wheel', done); el.removeEventListener('touchstart', done); };
+    endGlide.current(); // never two at once
+    const done = () => { cancelAnimationFrame(glideRef.current); el.removeEventListener('wheel', done); el.removeEventListener('touchstart', done); };
     if (!smooth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.scrollTop = goal(); done(); return; }
+    endGlide.current = done;
     const from = el.scrollTop, t0 = performance.now(), ms = Math.min(1500, 700 + Math.abs(goal() - from) * 0.3);
     const step = (t: number) => {
       const n = Math.min(1, Math.max(0, (t - t0) / ms)), e = n < 0.5 ? 4 * n ** 3 : 1 - (-2 * n + 2) ** 3 / 2;
@@ -49,6 +56,15 @@ export default function App() {
     };
     el.addEventListener('wheel', done, { passive: true }); el.addEventListener('touchstart', done, { passive: true }); // scrolling by hand takes over
     glideRef.current = requestAnimationFrame(step);
+  };
+  // The menu, the scrollbar and the gray margin sit outside the scrolling area, so scrolling over them would do nothing
+  // (right after pressing "Work", for one, while the pointer is still on it). Hand it on to the page.
+  const passScroll = (e: React.WheelEvent<HTMLElement>) => {
+    const el = scrollContainerRef.current, from = e.target as Node;
+    if (!el || e.ctrlKey || el.contains(from) || !e.currentTarget.contains(from)) return; // already scrolling, zooming, or in the enlarged view
+    const { deltaX, deltaY, deltaMode } = e;
+    const unhandled = el.dispatchEvent(new WheelEvent('wheel', { deltaX, deltaY, deltaMode, cancelable: true }));
+    if (unhandled) el.scrollTop += deltaY * (deltaMode === 1 ? 16 : deltaMode === 2 ? el.clientHeight : 1); // case studies and reduced motion have no glide
   };
   const handleTabChange = (tab: 'work' | 'contact') => {
     // the keyboard and screen readers go along, to the first of the links
@@ -104,6 +120,7 @@ export default function App() {
 
   return (
     <div
+      onWheel={passScroll}
       className="relative w-full h-dvh bg-surface-strong overflow-hidden flex items-center justify-center cursor-default"
     >
       <PuddingCursor active={!isPopupOpen} />
@@ -120,7 +137,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => { const to = document.querySelector<HTMLElement>(isPopupOpen ? '[data-page-title]' : '[data-projects]'); to?.scrollIntoView({ block: isPopupOpen ? 'nearest' : 'center', behavior: 'instant' as ScrollBehavior }); quietFocus(to); }}
-          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-skip focus-visible:top-space-6 focus-visible:left-space-5 focus-visible:px-space-4 focus-visible:py-space-3 rounded-full border border-border bg-bg font-['Work_Sans'] text-text text-small tracking-wide focus-visible:outline-2 focus-visible:outline-text-muted"
+          className="pressable hover:text-text-strong sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-skip focus-visible:top-space-6 focus-visible:left-space-5 focus-visible:px-space-4 focus-visible:py-space-3 rounded-full border border-border bg-bg font-['Work_Sans'] text-text text-small tracking-wide focus-visible:outline-2 focus-visible:outline-text-muted"
         >
           {isPopupOpen ? 'Skip to case study' : 'Skip to projects'}
         </button>
@@ -143,7 +160,7 @@ export default function App() {
         {/* Layer 1 — Scroll container with Safari touch scrolling fix */}
         <div
           ref={scrollContainerRef}
-          className="relative z-content h-full w-full overflow-y-auto scroll-smooth hide-scrollbar pointer-events-auto"
+          className="relative z-content h-full w-full overflow-y-auto hide-scrollbar pointer-events-auto"
           style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y', overscrollBehavior: 'contain' } as React.CSSProperties}
           onScroll={handleScroll}
         >

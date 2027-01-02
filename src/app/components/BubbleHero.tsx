@@ -85,6 +85,9 @@ export function BubbleHero() {
         .hero-say h1{margin:0;font:inherit;line-height:inherit;letter-spacing:inherit;color:var(--color-text);background:linear-gradient(90deg,${INK.map(([a, c]) => `${c} ${a * 100}%`).join(',')});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;padding-bottom:.1em}
         /* never position these: Safari then leaves them out of the headline's gradient and they vanish */
         .hero-say .hot{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;padding:0 .24em;margin:0 .03em;border-radius:99px}
+        /* pressed: the word darkens (the bubble also pops). No transform here, see the note above */
+        .hero-say .hot:active{-webkit-text-fill-color:var(--color-accent)}
+        html:not(.has-pudding) .intro-scroll:hover span{color:var(--color-text-strong)} .intro-scroll:active span{color:var(--color-accent)}
         .hero-say .hot:focus-visible{outline:2px solid var(--color-accent);outline-offset:6px;border-radius:8px}
         /* not see-through like the rest of the headline, or the emoji would vanish with it */
         .hero-say .fizz{display:inline;white-space:nowrap;font-size:.58em;letter-spacing:0;color:var(--color-text-soft);-webkit-text-fill-color:var(--color-text-soft)}
