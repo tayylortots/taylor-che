@@ -20,22 +20,13 @@ import designImg from "../../assets/settings_design.webp";
 import phoneFrame from "../../assets/phone_frame.webp";
 import mobileVideo from "../../assets/settings_mobile.mp4";
 import mobilePoster from "../../assets/settings_mobile_poster.webp";
+import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
 const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
-const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
 const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
 const IMG = "block w-full h-auto rounded-sm sm:rounded-md ";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-
-function Head({ label, title }: { label: string; title: string }) {
-  return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-      <p className={LABEL}>{label}</p>
-      <p role="heading" aria-level={2} className={BIG}>{title}</p>
-    </div>
-  );
-}
 
 // Small rounded tile that holds a line icon
 function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
@@ -148,8 +139,9 @@ const SETTINGS_BEFORE: BeforeScreen[] = [
 function Problem() {
   return (
     <Section>
-      <Head label="The problem" title="Settings lived in a different place on every device." />
-      <p className={`${BODY} w-full`}>Each surface had its own design system, structure and inputs. A player who knew Settings on one device had to relearn where things lived on the next.</p>
+      <SectionHead label="The problem" title="Settings lived in a different place on every device.">
+        Each surface had its own design system, structure and inputs. A player who knew Settings on one device had to relearn where things lived on the next.
+      </SectionHead>
       <BeforeGallery screens={SETTINGS_BEFORE} />
     </Section>
   );
@@ -171,8 +163,8 @@ function Research() {
   ];
   return (
     <Section>
-      <Head label="Research and auditing" title="Every new capability forced us to answer the same questions." />
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="Research and auditing" title="Every new capability forced us to answer the same questions." />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {work.map((w) => (
           <div key={w.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 sm:gap-space-5`}>
             <Icon icon={w.icon} tone="white" />
@@ -210,8 +202,8 @@ function Design() {
   ];
   return (
     <Section>
-      <Head label="The design" title="Six top-level categories that work on every device." />
-      <img src={designImg} alt="The redesigned Xbox Settings in the PC app, showing the six top-level categories" width={1600} height={1020} loading="lazy" decoding="async" className={IMG} />
+      <SectionHead label="The design" title="Six top-level categories that work on every device." />
+        <img src={designImg} alt="The redesigned Xbox Settings in the PC app, showing the six top-level categories" width={1600} height={1020} loading="lazy" decoding="async" className={IMG} />
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {cats.map((c) => (
           <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 sm:gap-space-5`}>
@@ -256,8 +248,8 @@ function Devices() {
   ];
   return (
     <Section>
-      <Head label="Across devices" title="Same groupings everywhere. The content inside adapts." />
-      <div className={`${PANEL} p-space-4 sm:p-space-5 md:p-space-6 flex flex-col gap-space-4 sm:gap-space-5`}>
+      <SectionHead label="Across devices" title="Same groupings everywhere. The content inside adapts." />
+        <div className={`${PANEL} p-space-4 sm:p-space-5 md:p-space-6 flex flex-col gap-space-4 sm:gap-space-5`}>
         <div className="flex flex-wrap gap-space-2 ">
           {["Account", "Devices & connections", "System", "Play & social", "Apps", "Accessibility"].map((c) => (
             <span key={c} className="font-['Work_Sans'] text-text text-caption bg-bg rounded-full px-space-3 py-space-2 tracking-body">{c}</span>
@@ -375,8 +367,8 @@ function Scenarios() {
   ];
   return (
     <Section>
-      <Head label="Testing the design" title="Example scenarios used to test the design." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="Testing the design" title="Example scenarios used to test the design." />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {scenarios.map((s) => (
           <div key={s.who} className={`${PANEL} ${s.span ?? ''} p-space-4 sm:p-space-5 flex flex-col gap-space-4 sm:gap-space-6 justify-between`}>
             <div className="flex items-center gap-space-2">
@@ -410,8 +402,8 @@ function Workflow() {
   );
   return (
     <Section>
-      <Head label="How I worked" title="Using AI to shorten the feedback loop, not to replace design judgment." />
-      <div className={`${PANEL} p-space-4 sm:p-space-6 md:p-space-7 flex flex-col gap-space-5 `}>
+      <SectionHead label="How I worked" title="Using AI to shorten the feedback loop, not to replace design judgment." />
+        <div className={`${PANEL} p-space-4 sm:p-space-6 md:p-space-7 flex flex-col gap-space-5 `}>
         <Flow title="Before" steps={["Feedback", "Redesign in Figma", "Document behavior", "Engineering handoff", "Implementation", "Design QA", "Revisions"]} />
         <Flow title="Now" accent steps={["Feedback", "Working prototype", "Test", "Debug", "PR", "Engineering review"]} />
       </div>
@@ -445,8 +437,8 @@ function Learnings() {
   ];
   return (
     <Section>
-      <Head label="Overall learnings" title="Three takeaways." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full font-['Work_Sans'] tracking-body">
+      <SectionHead label="Overall learnings" title="Three takeaways." />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full font-['Work_Sans'] tracking-body">
         {learn.map((l) => (
           <div key={l.h} className="flex flex-col gap-space-3 sm:gap-space-4 border-t border-border pt-space-4 ">
             <Icon icon={l.icon} />
@@ -483,11 +475,9 @@ function Reception() {
   ];
   return (
     <div className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-start relative shrink-0 w-full">
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-        <p className={LABEL}>The reception</p>
-        <p role="heading" aria-level={2} className={BIG}>Coverage of the redesigned Xbox app</p>
-        <p className={`${BODY} min-w-full w-[min-content] whitespace-pre-wrap`}>The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign, and the reorganized Settings was described as an improvement in their write-ups.</p>
-      </div>
+      <SectionHead label="The reception" title="Coverage of the redesigned Xbox app">
+        The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign, and the reorganized Settings was described as an improvement in their write-ups.
+      </SectionHead>
       <div className="w-full border-t border-border">
         {pressLinks.map((link, i) => (
           <PressLink key={i} {...link} />

@@ -28,22 +28,14 @@ import baDiscA from '../../assets/ba_disc_after.webp';
 import baChatB from '../../assets/ba_chat_before.webp';
 import baChatA from '../../assets/ba_chat_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
+import { SectionHead } from './SectionHead';
 import type { LucideIcon } from 'lucide-react';
 
 const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
-const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
 const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
 const FONT = "font-['Work_Sans'] tracking-body";
 
-function Head({ label, title }: { label: string; title: string }) {
-  return (
-    <div className={`flex flex-col ${FONT} gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 w-full`}>
-      <p className={LABEL}>{label}</p>
-      <p role="heading" aria-level={2} className={BIG}>{title}</p>
-    </div>
-  );
-}
 function Icon({ icon: I }: { icon: LucideIcon }) {
   return (
     <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md bg-surface-strong text-text-soft">
@@ -190,10 +182,9 @@ function Process() {
   ];
   return (
     <Section>
-      <Head label="My process" title="From idea to a working game, in a tight loop." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="My process" title="From idea to a working game, in a tight loop.">
         The project has 69 commits in its first three days. The rhythm is the point: short specs, a running build to react to, and small reversible steps. It's how I work when there's no team, no tickets and no handoff.
-      </p>
+      </SectionHead>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {steps.map((s) => (
           <div key={s.h} className={`${PANEL} p-space-4 flex flex-col gap-space-2 sm:gap-space-3 ${FONT}`}>
@@ -236,7 +227,6 @@ function TileChip({ tile, w }: { tile: number; w: number }) {
     </span>
   );
 }
-
 
 // ---------- action signs (redrawn from the game's pong / chow / flower / win bursts) ----------
 const INK = '#c62a2f', CREAM = '#fbf6ea', GREEN = '#1f6e4a', MAROON = '#7a1f2b';
@@ -305,10 +295,9 @@ function DesignSystem() {
   ];
   return (
     <Section>
-      <Head label="Design system" title="A look taken from Hong Kong signboards." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="Design system" title="A look taken from Hong Kong signboards.">
         The system is built on shadcn/ui and customized into a Hong Kong signage look: cream paper, signboard green, vermilion, double-rule frames, round seals and a circle lattice. I defined the tokens and motifs, then wrote the rules down as a short spec that Claude reads before it touches any UI, so each new screen is checked against the same system.
-      </p>
+      </SectionHead>
       <div className={`${PANEL} p-space-4 sm:p-space-5 md:p-space-6 flex flex-col gap-space-5 sm:gap-space-6`} style={TS_VARS}>
         <div className="flex flex-col gap-space-3">
           <p role="heading" aria-level={3} className={LABEL}>Color</p>
@@ -363,8 +352,9 @@ function DesignSystem() {
         ))}
       </div>
       <div className="flex flex-col gap-space-3 w-full">
-        <Head label="Responsive" title="One system, every breakpoint." />
-        <p className={`${BODY} w-full`}>Tiles, panels and the coach scale from a wide desktop down to a phone. The table reflows, the sidebar becomes a menu and the whole board stays readable at a glance.</p>
+        <SectionHead label="Responsive" title="One system, every breakpoint.">
+        Tiles, panels and the coach scale from a wide desktop down to a phone. The table reflows, the sidebar becomes a menu and the whole board stays readable at a glance.
+        </SectionHead>
         <ClipPlayer src={bpClip} webm={bpWebm} label="Screen recording of the game resizing from 1920 pixels down to 390 pixels" caption="The same game resized from 1920px down to 390px, with the breakpoint named as it changes." />
       </div>
     </Section>
@@ -399,10 +389,9 @@ const GAPS: [string, string][] = [
 function Why() {
   return (
     <Section>
-      <Head label="Why a mahjong AI coach?" title="People want to learn, and nothing teaches them." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="Why a mahjong AI coach?" title="People want to learn, and nothing teaches them.">
         Hong Kong style mahjong is having a moment, and a lot of people in my city want to learn it. The same question shows up across Reddit and social media: how do I even start? Rules are passed down at the table, and most beginners don't have a table. And even if you're familiar with mahjong, there's still a biiig learning curve. It takes a couple of games before the rules and the hand combinations start to feel familiar.
-      </p>
+      </SectionHead>
       <SocialProof posts={POSTS} cols={2} />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {QUOTES.map(([q, src]) => (
@@ -452,8 +441,8 @@ function Why() {
 function InMotion() {
   return (
     <Section>
-      <Head label="The product" title="A tour of how it plays." />
-      <div className="grid grid-cols-1 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="The product" title="A tour of how it plays." />
+        <div className="grid grid-cols-1 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         <ClipPlayer src={playClip} webm={playWebm} label="Screen recording of a turn" caption="A turn: pick the coach's tile, discard, and a bot calls pong. The coach explains each move." />
       </div>
     </Section>
@@ -471,8 +460,8 @@ function Decisions() {
   ];
   return (
     <Section>
-      <Head label="Design decisions" title="The choices that shaped it." />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="Design decisions" title="The choices that shaped it." />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {items.map((i) => (
           <div key={i.h} className={`${PANEL} p-space-4 md:p-space-5 flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-space-4 md:gap-space-5 md:items-center' : `flex-col gap-space-3 sm:gap-space-4 ${i.wide ? 'md:col-span-2' : ''}`} ${FONT}`}>
             <div className={`flex flex-col gap-space-3 sm:gap-space-4 ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
@@ -533,8 +522,8 @@ function Stack() {
   ];
   return (
     <Section>
-      <Head label="Tech stack" title="Plain, small and testable." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="Tech stack" title="Plain, small and testable." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {groups.map((g) => (
           <div key={g.h} className={`${PANEL} p-space-4 flex flex-col gap-space-4 ${FONT} ${g.logos.length > 3 ? 'sm:col-span-2' : ''}`}>
             <p role="heading" aria-level={3} className="text-text text-small sm:text-body leading-heading m-0">{g.h}</p>
@@ -594,10 +583,9 @@ const MORE: [string, string][] = [
 function Prompts() {
   return (
     <Section>
-      <Head label="Prompt to product" title="How I brief the engineer." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="Prompt to product" title="How I brief the engineer.">
         I write prompts as short design specs, using the vocabulary I'd use with a developer: tokens, states, hierarchy, breakpoints and motion timing. Each one below is paraphrased from a real change, shown with the screens before and after. Drag the handle to compare.
-      </p>
+      </SectionHead>
       <div className="flex flex-col gap-space-4 w-full">
         {CASES.map((c) => <PromptDemo key={c.area} c={c} />)}
       </div>
@@ -624,8 +612,8 @@ function Next() {
   ];
   return (
     <Section>
-      <Head label="Next steps" title="What I'd consider next." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="Next steps" title="What I'd consider next." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {rows.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-space-4 flex flex-col gap-space-2 ${FONT}`}>
             <p role="heading" aria-level={3} className="text-text text-small sm:text-body leading-heading m-0">{h}</p>

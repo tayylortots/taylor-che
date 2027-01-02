@@ -11,21 +11,12 @@ import mostlyModal from "../../assets/hc_mostly_modal.webp";
 import unsPage from "../../assets/hc_unsupported_page.webp";
 import unsModal from "../../assets/hc_unsupported_modal.webp";
 import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Users } from 'lucide-react';
+import { SectionHead } from './SectionHead';
 import type { LucideIcon } from 'lucide-react';
 
 const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
-const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
 const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-
-function Head({ label, title }: { label: string; title: string }) {
-  return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-      <p className={LABEL}>{label}</p>
-      <p role="heading" aria-level={2} className={BIG}>{title}</p>
-    </div>
-  );
-}
 
 function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
   return (
@@ -54,8 +45,6 @@ function Frame() {
     </div>
   );
 }
-
-
 
 // ---- Case study content ----
 function OverviewGroup() {
@@ -106,8 +95,9 @@ function OverviewGroup() {
 function Problem() {
   return (
     <Section>
-      <Head label="The problem" title="Removing the guesswork from handheld gaming." />
-      <p className={`${BODY} w-full`}>Players were spending time working out whether a game would run well on their handheld, instead of playing it. The program created a way to evaluate compatibility. The design question was how to share that technical information so it feels simple, trustworthy and actionable.</p>
+      <SectionHead label="The problem" title="Removing the guesswork from handheld gaming.">
+        Players were spending time working out whether a game would run well on their handheld, instead of playing it. The program created a way to evaluate compatibility. The design question was how to share that technical information so it feels simple, trustworthy and actionable.
+      </SectionHead>
     </Section>
   );
 }
@@ -120,8 +110,8 @@ function Challenge() {
   const questions = ["What matters most?", "Which signal wins when they conflict?", "When does a player need more context?"];
   return (
     <Section>
-      <Head label="The challenge" title="Compatibility isn't a yes or no." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="The challenge" title="Compatibility isn't a yes or no." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {cases.map((c) => (
           <div key={c.t} className={`${PANEL} p-space-4 md:p-space-5 flex items-center gap-space-4`}>
             <Icon icon={c.icon} tone="white" />
@@ -147,8 +137,8 @@ function Design() {
   ];
   return (
     <Section>
-      <Head label="What I designed" title="Technical detail, kept simple." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="What I designed" title="Technical detail, kept simple." />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {parts.map((p) => (
           <div key={p.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 sm:gap-space-5`}>
             <Icon icon={p.icon} tone="white" />
@@ -162,7 +152,6 @@ function Design() {
     </Section>
   );
 }
-
 
 // The three rating states, each shown on the handheld, with the page and the details modal
 type StateKey = 'optimized' | 'mostly' | 'unsupported';
@@ -183,8 +172,8 @@ function RatingStates() {
   const pill = (active: boolean) => `font-['Work_Sans'] text-caption sm:text-small tracking-body touch h-control-md pressable rounded-full px-space-3 sm:px-space-4 border cursor-pointer flex items-center gap-space-2 ${active ? 'bg-text border-text text-white' : 'bg-transparent border-border-strong text-text-muted hover:border-icon hover:text-text-strong'}`;
   return (
     <Section>
-      <Head label="The ratings" title="Three ratings, one consistent pattern." />
-      <div className="flex flex-wrap gap-space-2" role="group" aria-label="Compatibility rating">
+      <SectionHead label="The ratings" title="Three ratings, one consistent pattern." />
+        <div className="flex flex-wrap gap-space-2" role="group" aria-label="Compatibility rating">
         {STATES.map((st) => (
           <button key={st.key} type="button" aria-pressed={key === st.key} onClick={() => { setKey(st.key); setView('page'); }} className={pill(key === st.key)}>
             <span aria-hidden className="size-space-2 rounded-full" style={{ background: st.dot }} />
@@ -221,7 +210,6 @@ function RatingStates() {
   );
 }
 
-
 function Collaboration() {
   const partners = [
     { icon: Compass, who: "Engineering", t: "Built the indicators and player-facing experiences, and integrated certification data." },
@@ -231,8 +219,8 @@ function Collaboration() {
   ];
   return (
     <Section>
-      <Head label="How I worked" title="Making complicated information easy to read." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="How I worked" title="Making complicated information easy to read." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {partners.map((x) => (
           <div key={x.who} className={`${PANEL} p-space-4 md:p-space-5 flex items-start gap-space-4`}>
             <Icon icon={x.icon} tone="white" />
@@ -263,7 +251,6 @@ function Impact() {
     />
   );
 }
-
 
 // Same corner notch as the index cards: a page-white tab cut into the panel's corner with the springy arrow.
 function CornerNotch() {

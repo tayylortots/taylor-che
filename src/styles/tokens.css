@@ -11,6 +11,7 @@
   --color-text: #666666;            /* titles, labels, anything to read first */
   --color-text-strong: #555555;     /* small text that needs extra weight */
   --color-text-muted: #707070;      /* body text; passes 4.5:1 on bg, surface and surface-subtle. On surface-strong use --color-text */
+  --color-text-faint: #767676;      /* small labels above titles. The lightest gray that passes 4.5:1, on --color-bg only. On panels use --color-text-muted */
   --color-text-soft: #8c8c8c;       /* LARGE text only (24px and up) and icons: too light for small text */
   --color-icon: #989898;            /* thin lines and decorative icons, never text */
 
@@ -97,6 +98,7 @@
   --color-text: var(--color-text);
   --color-text-strong: var(--color-text-strong);
   --color-text-muted: var(--color-text-muted);
+  --color-text-faint: var(--color-text-faint);
   --color-text-soft: var(--color-text-soft);
   --color-icon: var(--color-icon);
   --color-border: var(--color-border);

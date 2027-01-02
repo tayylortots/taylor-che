@@ -15,6 +15,7 @@ import imgDsDropdown from "../../assets/ucla_ds_dropdown.webp";
 import imgDsControls from "../../assets/ucla_ds_controls.webp";
 import imgDsCriteria from "../../assets/ucla_ds_criteria.webp";
 import imgDsAccess from "../../assets/ucla_ds_access.webp";
+import { Eyebrow, SectionHead } from './SectionHead';
 import imgDsResults from "../../assets/ucla_ds_results.webp";
 
 function Frame5() {
@@ -111,7 +112,7 @@ function Frame6() {
 function Frame23() {
   return (
     <div className="content-stretch flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4 items-start relative w-full sm:flex-[1_0_0]">
-      <p className="leading-body relative shrink-0 text-text text-small md:text-body">The problem</p>
+      <Eyebrow>The problem</Eyebrow>
       <p role="heading" aria-level={2} className="leading-heading relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-full">Search results lack relevance, context, and error support</p>
     </div>
   );
@@ -154,7 +155,7 @@ function Frame25() {
 function Frame22() {
   return (
     <div className="content-stretch flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4 items-start relative w-full sm:flex-[1_0_0]">
-      <p className="leading-body relative shrink-0 text-text text-small md:text-body">User research</p>
+      <Eyebrow>User research</Eyebrow>
       <p role="heading" aria-level={2} className="leading-heading relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-full">In fact, here are what users say about the current experience...</p>
     </div>
   );
@@ -225,7 +226,7 @@ function Frame18() {
   return (
     <div className="bg-surface-subtle min-h-[160px] sm:min-h-[220px] md:min-h-[280px] overflow-clip relative rounded-sm sm:rounded-md shrink-0 w-full p-space-4 md:p-space-5">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic tracking-body whitespace-pre-wrap">
-        <p role="heading" aria-level={2} className="leading-body relative shrink-0 text-text text-small md:text-body w-full">Balancing the needs of two audiences</p>
+        <p role="heading" aria-level={2} className="leading-body relative shrink-0 text-text-muted text-small md:text-body w-full">Balancing the needs of two audiences</p>
         <p className="leading-[0] relative text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-full">
           <span className="leading-heading text-text">Students</span>
           <span className="leading-heading">{` wanted a simple search experience, as if performing a Google Search, but`}</span>
@@ -239,15 +240,11 @@ function Frame18() {
 
 function Frame47() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-      <p className="leading-body relative shrink-0 text-text text-small md:text-body">Ideating</p>
-      <p role="heading" aria-level={2} className="leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap">Initial proposed ideas</p>
-      <p className="leading-[0] min-w-full relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">
-        <span className="leading-body ">{`From looking at `}</span>
-        <span className="leading-body text-text">11 different library sites</span>
-        <span className="leading-body ">{` and user testing their search engines, I noted 3 reoccurring features that we lacked and might improve our own engine.`}</span>
-      </p>
-    </div>
+    <SectionHead label="Ideating" title="Initial proposed ideas">
+      <span className="leading-body ">{`From looking at `}</span>
+      <span className="leading-body text-text">11 different library sites</span>
+      <span className="leading-body ">{` and user testing their search engines, I noted 3 reoccurring features that we lacked and might improve our own engine.`}</span>
+    </SectionHead>
   );
 }
 
@@ -300,7 +297,7 @@ function Frame27() {
   return (
     <div className="bg-surface-subtle min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-sm sm:rounded-md shrink-0 w-full p-space-4 md:p-space-5">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic tracking-body whitespace-pre-wrap">
-        <p role="heading" aria-level={2} className="leading-body relative shrink-0 text-text text-small md:text-body w-full">A surprise constraint</p>
+        <p role="heading" aria-level={2} className="leading-body relative shrink-0 text-text-muted text-small md:text-body w-full">A surprise constraint</p>
         <p className="leading-[0] relative text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-full">
           <span className="leading-heading">{`Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that `}</span>
           <span className="leading-heading text-text">Primo's backend limitations would prevent the implementation of a "suggestions" feature</span>
@@ -313,11 +310,9 @@ function Frame27() {
 
 function Frame36() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-      <p className="leading-body relative shrink-0 text-text text-small md:text-body">The solution</p>
-      <p role="heading" aria-level={2} className="leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap">Prioritizing impact within a smaller design scope</p>
-      <p className="leading-body min-w-full relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Returning to the drawing board, we focused on two shippable features that would still provide students with guidance when navigating Primo's search.</p>
-    </div>
+    <SectionHead label="The solution" title="Prioritizing impact within a smaller design scope">
+      Returning to the drawing board, we focused on two shippable features that would still provide students with guidance when navigating Primo's search.
+    </SectionHead>
   );
 }
 
@@ -405,11 +400,9 @@ function DsTile({ src, alt, caption, label, className = '' }: { src: string; alt
 function FrameDesignSystem() {
   return (
     <div className="content-stretch flex flex-col gap-space-7 sm:gap-space-8 items-start relative shrink-0 w-full">
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-        <p className="leading-body relative shrink-0 text-text text-small md:text-body">Design system</p>
-        <p role="heading" aria-level={2} className="leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap">Aligning Primo with the new UCLA Library design system</p>
-        <p className="leading-body min-w-full relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.</p>
-      </div>
+      <SectionHead label="Design system" title="Aligning Primo with the new UCLA Library design system">
+        Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.
+      </SectionHead>
       <div className="flex flex-col gap-space-4 md:gap-space-5 w-full">
         <p role="heading" aria-level={3} className="leading-body font-['Work_Sans'] text-text text-small md:text-body tracking-body">Components</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-space-3 sm:gap-x-space-4 md:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 w-full">

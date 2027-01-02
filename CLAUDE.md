@@ -65,6 +65,8 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - Added to the list above: `--color-surface-subtle`, `--color-surface-strong`, `--color-text-strong`, `--color-text-soft`, `--color-icon`, `--color-border-strong`.
 - Status colors: `--color-success` #2e7d4f, `--color-warning` #8a5a00, `--color-error` #c62a2f. Always with words or an icon.
 - `--color-text-soft` is for text of 24px and up, and for icons. Smaller text uses `--color-text-muted`, or `--color-text` on `--color-surface-strong`.
+- `--color-text-faint` #767676 is for the small labels above section titles. It's the lightest gray that passes, and only on white. On gray panels use `--color-text-muted`.
+- **Section headers** use `SectionHead` (label, title, and the paragraph as its children), so the paragraph sits close to its title. Use `Eyebrow` alone when the layout is different.
 
 - Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.4, `--leading-heading` 1.25.
 - Weights: regular and bold only. Medium isn't loaded.
