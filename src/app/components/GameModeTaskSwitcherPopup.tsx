@@ -1,4 +1,5 @@
 import { motion, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
+import { Gamepad2, Scaling, Users } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { ResultPanel, Summary } from './ResultPanel';
 import { useState, useRef, useEffect } from 'react';
@@ -11,7 +12,7 @@ import switcherImg from "../../assets/ts_switcher.webp";
 import redditImg from "../../assets/ts_reddit_post.webp";
 import similarImg from "../../assets/ts_similar.webp";
 import { HEIGHT as EDGE } from './GlassEdge';
-import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Item, Callout, Coverage } from './CaseParts';
+import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage } from './CaseParts';
 import { Eyebrow, SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -444,12 +445,25 @@ function Solution() {
   );
 }
 
-// Considerations section — styled like "A surprise constraint"
+// What shaped the design
 function Considerations() {
+  const items = [
+    { icon: Gamepad2, h: "Multiple input methods", t: "Supporting controller, touch and mouse." },
+    { icon: Scaling, h: "Handheld screen constraints", t: "Designing for a small screen without breaking the desktop experience." },
+    { icon: Users, h: "Two separate teams", t: "Navigating the technical and organizational realities of collaborating across them." },
+  ];
   return (
-    <Callout label="Considerations">
-      Three things shaped the design: supporting multiple input methods (controller, touch, and mouse), designing for handheld screen constraints without breaking the desktop experience, and navigating the technical and organizational realities of collaborating across two separate teams.
-    </Callout>
+    <Section>
+      <SectionHead label="Considerations" title="Three things shaped the design." />
+      <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-3`}>
+        {items.map((i) => (
+          <div key={i.h} className={CARD}>
+            <Icon icon={i.icon} onPanel />
+            <Item card title={i.h}>{i.t}</Item>
+          </div>
+        ))}
+      </div>
+    </Section>
   );
 }
 

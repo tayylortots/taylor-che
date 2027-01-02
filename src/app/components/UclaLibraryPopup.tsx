@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { BookOpen, GraduationCap } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { ResultPanel } from './ResultPanel';
 import svgPaths from "../../imports/svg-o69cactyx9";
@@ -15,7 +16,7 @@ import imgDsDropdown from "../../assets/ucla_ds_dropdown.webp";
 import imgDsControls from "../../assets/ucla_ds_controls.webp";
 import imgDsCriteria from "../../assets/ucla_ds_criteria.webp";
 import imgDsAccess from "../../assets/ucla_ds_access.webp";
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Callout } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Section, Icon, Item, Callout } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import imgDsResults from "../../assets/ucla_ds_results.webp";
 
@@ -190,12 +191,19 @@ function Frame44() {
 
 function Frame18() {
   return (
-    <Callout label="Balancing the needs of two audiences">
-          <span className="text-text">Students</span>
-          {` wanted a simple search experience, as if performing a Google Search, but`}
-          <span className="text-text">{` librarians`}</span>
-          {` and researchers want to maintain traditional research practices.`}
-    </Callout>
+    <Section>
+      <SectionHead label="The challenge" title="Balancing the needs of two audiences" />
+      <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
+        <div className={CARD}>
+          <Icon icon={GraduationCap} onPanel />
+          <Item card title="Students">Wanted a simple search experience, as if performing a Google Search.</Item>
+        </div>
+        <div className={CARD}>
+          <Icon icon={BookOpen} onPanel />
+          <Item card title="Librarians and researchers">Wanted to maintain traditional research practices.</Item>
+        </div>
+      </div>
+    </Section>
   );
 }
 
@@ -256,10 +264,8 @@ function Frame19() {
 
 function Frame27() {
   return (
-    <Callout label="A surprise constraint">
-          {`Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that `}
-          <span className="text-text">Primo's backend limitations would prevent the implementation of a "suggestions" feature</span>
-          , requiring us to explore alternative solutions.
+    <Callout label="A surprise constraint" title="Primo's backend couldn't support suggestions.">
+      Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that its limitations would prevent us from building a "suggestions" feature, so we had to explore alternative solutions.
     </Callout>
   );
 }
