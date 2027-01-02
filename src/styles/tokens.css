@@ -36,9 +36,28 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
+  --space-section: clamp(4rem, 10vw, 7.5rem); /* between big sections: 64px on phones, 120px on desktop */
+
+  /* ---- Type: 7 sizes ---- */
+  --text-caption: 0.75rem;   /* 12px: captions, tags */
+  --text-small: 0.875rem;    /* 14px: supporting text, body text on phones */
+  --text-body: 1rem;         /* 16px: body text */
+  --text-lead: 1.125rem;     /* 18px: card titles, section titles on phones */
+  --text-title: 1.5rem;      /* 24px */
+  --text-heading: 2rem;      /* 32px: section titles */
+  --text-display: clamp(3.75rem, 10vw, 8rem); /* 60 to 128px: "Index" */
+  --leading-body: 1.4;
+  --leading-heading: 1.25;
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  /* ---- Corners ---- */
+  --radius-sm: 0.75rem;      /* 12px: images, small cards, icon tiles */
+  --radius-md: 1.25rem;      /* 20px: project cards, panels */
+  --radius-full: 624.9375rem; /* pills, round buttons */
 }
 
-/* Gives Tailwind a class for each token: bg-surface, text-text-muted, border-border, shadow-card… */
+/* Gives Tailwind a class for each token: bg-surface, text-text-muted, text-body, p-space-4, rounded-md, shadow-card… */
 @theme reference inline {
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);
@@ -57,4 +76,35 @@
   --color-error: var(--color-error);
   --shadow-card: var(--shadow-card);
   --shadow-inset: var(--shadow-inset);
+
+  --spacing-space-1: var(--space-1);
+  --spacing-space-2: var(--space-2);
+  --spacing-space-3: var(--space-3);
+  --spacing-space-4: var(--space-4);
+  --spacing-space-5: var(--space-5);
+  --spacing-space-6: var(--space-6);
+  --spacing-space-7: var(--space-7);
+  --spacing-space-8: var(--space-8);
+  --spacing-space-section: var(--space-section);
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: var(--leading-body);
+  --text-small: var(--text-small);
+  --text-small--line-height: var(--leading-body);
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--leading-body);
+  --text-lead: var(--text-lead);
+  --text-lead--line-height: var(--leading-body);
+  --text-title: var(--text-title);
+  --text-title--line-height: var(--leading-heading);
+  --text-heading: var(--text-heading);
+  --text-heading--line-height: var(--leading-heading);
+  --text-display: var(--text-display);
+  --text-display--line-height: var(--leading-heading);
+  --leading-body: var(--leading-body);
+  --leading-heading: var(--leading-heading);
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-bold: var(--weight-bold);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-full: var(--radius-full);
 }

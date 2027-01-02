@@ -8,8 +8,8 @@ import { useEffect } from 'react';
 
 function Frame() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Exhibit piece</p>
+    <div className="content-stretch flex flex-col sm:flex-row gap-space-2 sm:gap-space-3 items-start sm:items-center relative shrink-0 w-full">
+      <p className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Exhibit piece</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 734 1">
@@ -17,7 +17,7 @@ function Frame() {
           </svg>
         </div>
       </div>
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Bobs Entertainment</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Bobs Entertainment</p>
     </div>
   );
 }
@@ -45,8 +45,8 @@ function ExternalLink() {
 
 function Frame4() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] sm:gap-[40px] md:gap-[48px] items-start justify-center relative shrink-0">
-      <div className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[13px] sm:text-[14px] md:text-[16px] whitespace-nowrap">
+    <div className="content-stretch flex flex-col gap-space-6 sm:gap-space-7 items-start justify-center relative shrink-0">
+      <div className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body whitespace-nowrap">
         <p className="mb-0">Bobs Entertainment.</p>
         <p className="mb-0">Web, projection, graphic, video.</p>
         <p>2024.</p>
@@ -104,10 +104,10 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
     if (!isOpen) return null;
     return (
       <motion.div
-        className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
+        className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
       >
         <Reveal><Frame /></Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-x-[48px] gap-y-[16px] sm:gap-y-[20px] md:gap-y-[24px] w-full">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-x-space-7 gap-y-space-4 md:gap-y-space-5 w-full">
           <Reveal className="relative shrink-0 w-full aspect-square max-w-[455px] md:col-start-1">
             <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid1} />
           </Reveal>
@@ -117,7 +117,7 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
           </Reveal>
 
           {/* Video with controls */}
-          <Reveal className="relative shrink-0 w-full max-w-[455px] rounded-[12px] overflow-hidden bg-black md:col-start-1">
+          <Reveal className="relative shrink-0 w-full max-w-[455px] rounded-sm overflow-hidden bg-black md:col-start-1">
             <video
               controls
               className="w-full h-auto"
@@ -130,7 +130,7 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
           </Reveal>
 
           {/* Text and link: beside the first image on desktop, centered on it; below the media on small screens */}
-          <div className="md:col-start-2 md:row-start-1 md:self-center mt-[8px] md:mt-0">
+          <div className="md:col-start-2 md:row-start-1 md:self-center mt-space-2 md:mt-0">
             <Reveal full={false} delay={0.15}><Frame4 /></Reveal>
           </div>
         </div>
@@ -160,23 +160,23 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[85vw] sm:w-[85vw] max-w-[900px] h-[55vh] sm:h-[85vh]"
           >
-            <div className="bg-bg h-full content-stretch flex flex-col items-start relative rounded-[20px] sm:rounded-[30px] md:rounded-[40px]">
-              <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-[20px] sm:rounded-[30px] md:rounded-[40px] shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
+            <div className="bg-bg h-full content-stretch flex flex-col items-start relative rounded-md ">
+              <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-md shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
               
               {/* Fixed header section */}
-              <div className="w-full pt-[50px] sm:pt-[60px] md:pt-[70px] px-[24px] sm:px-[40px] md:px-[60px] pb-[16px] sm:pb-[20px] md:pb-[24px]">
+              <div className="w-full pt-space-8 px-space-5 sm:px-space-7 md:px-space-8 pb-space-4 md:pb-space-5">
                 <Frame />
               </div>
               
               {/* Content area */}
-              <div className="flex flex-col md:flex-row gap-[24px] sm:gap-[36px] md:gap-[48px] px-[24px] sm:px-[40px] md:px-[60px] pb-[32px] sm:pb-[36px] md:pb-[40px] flex-1 overflow-hidden w-full">
+              <div className="flex flex-col md:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 px-space-5 sm:px-space-7 md:px-space-8 pb-space-6 md:pb-space-7 flex-1 overflow-hidden w-full">
                 {/* Scrollable images/video section */}
                 <div 
                   className="flex-1 overflow-y-auto"
                   style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                 >
                   <style>{`.overflow-y-auto::-webkit-scrollbar { display: none; }`}</style>
-                  <div className="flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px]">
+                  <div className="flex flex-col gap-space-4 md:gap-space-5">
                     <div className="relative shrink-0 w-full aspect-square max-w-[455px]">
                       <ImageWithFallback loading="lazy" decoding="async" alt="Bobs Entertainment exhibit piece" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPolaroid1} />
                     </div>
@@ -186,7 +186,7 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
                     </div>
 
                     {/* Video with controls */}
-                    <div className="relative shrink-0 w-full max-w-[455px] rounded-[12px] overflow-hidden bg-black">
+                    <div className="relative shrink-0 w-full max-w-[455px] rounded-sm overflow-hidden bg-black">
                       <video
                         controls
                         className="w-full h-auto"

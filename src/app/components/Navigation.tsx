@@ -23,7 +23,7 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
         data-menu
         role="navigation"
         aria-label="Main"
-        className="flex gap-[4px] items-center justify-center p-[5px] relative rounded-[60px] border border-border bg-bg/50 backdrop-blur-sm"
+        className="flex gap-space-1 items-center justify-center p-space-1 relative rounded-full border border-border bg-bg/50 backdrop-blur-sm"
         style={{
           backgroundImage: "linear-gradient(100.227deg, rgba(255, 255, 255, 0.2) 8.6627%, rgba(255, 255, 255, 0) 105.84%)"
         }}
@@ -104,7 +104,7 @@ function CursorSwitch() {
       aria-pressed={on}
       title={on ? 'Turn bubble cursor off' : 'Turn bubble cursor on'}
       onClick={() => { bubbleCursor.set(!on); setOn(!on); }}
-      className="absolute left-full top-0 ml-[14px] h-full aspect-square rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm transition-colors duration-300 cursor-pointer hidden [@media(hover:hover)_and_(pointer:fine)]:flex items-center justify-center p-0"
+      className="absolute left-full top-0 ml-space-4 h-full aspect-square rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm transition-colors duration-300 cursor-pointer hidden [@media(hover:hover)_and_(pointer:fine)]:flex items-center justify-center p-0"
     >
       <SmallBubble on={on} />
     </button>
@@ -118,14 +118,14 @@ function NavItem({ label, isActive, onClick }: { label: string; isActive: boolea
       onClick={onClick}
       aria-current={isActive ? 'true' : undefined}
       className={`
-        relative px-[16px] py-[7px] rounded-[60px] after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[7px] transition-all duration-300 cursor-pointer
+        relative px-space-4 py-space-2 rounded-full after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[7px] transition-all duration-300 cursor-pointer
         ${isActive
           ? 'bg-surface-strong shadow-inset'
           : 'hover:bg-surface bg-transparent'
         }
       `}
     >
-      <span className={`font-['Work_Sans'] block leading-[normal] not-italic text-[14px] tracking-wide ${isActive ? 'text-text' : 'text-text-muted'}`}>
+      <span className={`font-['Work_Sans'] block leading-heading not-italic text-small tracking-wide ${isActive ? 'text-text' : 'text-text-muted'}`}>
         {label}
       </span>
     </button>

@@ -223,7 +223,7 @@ export default function App() {
       {/* Main Card */}
       <motion.div
         layout
-        className="relative w-[95vw] sm:w-[90vw] max-w-[1829px] h-[95dvh] sm:h-[90dvh] max-h-[972px] bg-bg rounded-[12px] sm:rounded-[20px] shadow-card isolate" style={{ overflow: "clip" }} 
+        className="relative w-[95vw] sm:w-[90vw] max-w-[1829px] h-[95dvh] sm:h-[90dvh] max-h-[972px] bg-bg rounded-sm sm:rounded-md shadow-card isolate" style={{ overflow: "clip" }} 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
@@ -232,7 +232,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => { const to = document.querySelector<HTMLElement>(isPopupOpen ? '[data-page-title]' : '[data-projects]'); to?.scrollIntoView({ block: isPopupOpen ? 'nearest' : 'center', behavior: 'instant' as ScrollBehavior }); quietFocus(to); }}
-          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-[60] focus-visible:top-[40px] focus-visible:left-[24px] focus-visible:px-[16px] focus-visible:py-[11px] rounded-[60px] border border-border bg-bg font-['Work_Sans'] text-text text-[14px] tracking-wide focus-visible:outline-2 focus-visible:outline-text-muted"
+          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-[60] focus-visible:top-[40px] focus-visible:left-[24px] focus-visible:px-space-4 focus-visible:py-space-3 rounded-full border border-border bg-bg font-['Work_Sans'] text-text text-small tracking-wide focus-visible:outline-2 focus-visible:outline-text-muted"
         >
           {isPopupOpen ? 'Skip to case study' : 'Skip to projects'}
         </button>

@@ -5,8 +5,8 @@ import { useEffect } from 'react';
 
 function Frame() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Figma Plugin</p>
+    <div className="content-stretch flex flex-col sm:flex-row gap-space-2 sm:gap-space-3 items-start sm:items-center relative shrink-0 w-full">
+      <p className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Figma Plugin</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 712 1">
@@ -14,7 +14,7 @@ function Frame() {
           </svg>
         </div>
       </div>
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Xbox game art updater</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Xbox game art updater</p>
     </div>
   );
 }
@@ -101,14 +101,14 @@ export function XboxGameArtPopup({ isOpen, onClose, inline = false }: XboxGameAr
     if (!isOpen) return null;
     return (
       <motion.div
-        className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
+        className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
       >
         <Reveal><Frame /></Reveal>
-        <div className="flex flex-col md:flex-row gap-[24px] sm:gap-[36px] md:gap-[48px] w-full items-start">
-          <Reveal className="relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full md:w-[574px] h-[280px] sm:h-[400px] md:h-[560px]">
-            <img loading="lazy" decoding="async" alt="Xbox Game Art Updater plugin interface" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] sm:rounded-[16px] md:rounded-[20px] size-full" src={imgGameArtUpdater1} />
+        <div className="flex flex-col md:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 w-full items-start">
+          <Reveal className="relative rounded-sm sm:rounded-md shrink-0 w-full md:w-[574px] h-[280px] sm:h-[400px] md:h-[560px]">
+            <img loading="lazy" decoding="async" alt="Xbox Game Art Updater plugin interface" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-sm sm:rounded-md size-full" src={imgGameArtUpdater1} />
           </Reveal>
-          <Reveal className="flex-1 font-['Work_Sans'] leading-[normal] not-italic text-text-muted text-[14px] sm:text-[15px] md:text-[16px]">
+          <Reveal className="flex-1 font-['Work_Sans'] leading-heading not-italic text-text-muted text-small sm:text-body ">
             Accelerating personal workflow to update game cards within Figma.
           </Reveal>
         </div>
@@ -138,23 +138,23 @@ export function XboxGameArtPopup({ isOpen, onClose, inline = false }: XboxGameAr
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[92vw] sm:w-[85vw] max-w-[900px] h-[92vh] sm:h-[85vh]"
           >
-            <div className="bg-bg h-full content-stretch flex flex-col items-start relative rounded-[20px] sm:rounded-[40px]">
-              <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-[20px] sm:rounded-[40px] shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
+            <div className="bg-bg h-full content-stretch flex flex-col items-start relative rounded-md ">
+              <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-md shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
               
               {/* Fixed header section */}
-              <div className="w-full pt-[40px] sm:pt-[60px] md:pt-[70px] px-[24px] sm:px-[40px] md:px-[60px] pb-[16px] sm:pb-[20px] md:pb-[24px]">
+              <div className="w-full pt-space-7 sm:pt-space-8 px-space-5 sm:px-space-7 md:px-space-8 pb-space-4 md:pb-space-5">
                 <Frame />
               </div>
               
               {/* Content area - flex column on mobile, row on desktop */}
-              <div className="flex flex-col md:flex-row gap-[24px] sm:gap-[36px] md:gap-[48px] px-[24px] sm:px-[40px] md:px-[60px] pb-[24px] sm:pb-[32px] md:pb-[40px] flex-1 overflow-auto w-full items-center">
+              <div className="flex flex-col md:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 px-space-5 sm:px-space-7 md:px-space-8 pb-space-5 sm:pb-space-6 md:pb-space-7 flex-1 overflow-auto w-full items-center">
                 {/* Image */}
-                <div className="relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full md:w-[574px] h-[280px] sm:h-[400px] md:h-[560px]">
-                  <img loading="lazy" decoding="async" alt="Xbox Game Art Updater plugin interface" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] sm:rounded-[16px] md:rounded-[20px] size-full" src={imgGameArtUpdater1} />
+                <div className="relative rounded-sm sm:rounded-md shrink-0 w-full md:w-[574px] h-[280px] sm:h-[400px] md:h-[560px]">
+                  <img loading="lazy" decoding="async" alt="Xbox Game Art Updater plugin interface" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-sm sm:rounded-md size-full" src={imgGameArtUpdater1} />
                 </div>
                 
                 {/* Text */}
-                <div className="flex-1 font-['Work_Sans'] leading-[normal] not-italic text-text-muted text-[14px] sm:text-[15px] md:text-[16px]">
+                <div className="flex-1 font-['Work_Sans'] leading-heading not-italic text-text-muted text-small sm:text-body ">
                   Accelerating personal workflow to update game cards within Figma.
                 </div>
               </div>

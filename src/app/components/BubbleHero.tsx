@@ -75,8 +75,8 @@ export function BubbleHero() {
       <div hidden>{[['Taylor', 0], ['good puzzle', 11], ['messy systems', 14], ['slow crafts', 19]].map(([key, at]) => <span key={at} id={`about-${at}`}>{PEEKS[key].about || `Opens the ${PEEKS[key].note} case study`}</span>)}</div>
 
 
-      <button type="button" data-ink style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="intro-scroll absolute bottom-[48px] sm:bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-[12px] bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-text-muted">
-        <span className="font-['Work_Sans'] text-text-muted text-[14px] tracking-wide">Scroll down</span>
+      <button type="button" data-ink style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="intro-scroll absolute bottom-[48px] sm:bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-sm bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-text-muted">
+        <span className="font-['Work_Sans'] text-text-muted text-small tracking-wide">Scroll down</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M4 11l6 6 6-6" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <style>{`${HEADLINE}${INTRO_CSS}

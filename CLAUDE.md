@@ -65,13 +65,19 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - Status colors: `--color-success` #2e7d4f, `--color-warning` #8a5a00, `--color-error` #c62a2f. Always with words or an icon.
 - `--color-text-soft` is for text of 24px and up, and for icons. Smaller text uses `--color-text-muted`, or `--color-text` on `--color-surface-strong`.
 
+- Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.4, `--leading-heading` 1.25.
+- Weights: regular and bold only. Medium isn't loaded.
+- Spacing: `--space-1` to `--space-8`, plus `--space-section` (64px on phones to 120px on desktop) between big sections.
+- Radius: `--radius-sm` 12, `--radius-md` 20, `--radius-full`.
+- Classes: `text-body`, `p-space-4`, `gap-space-3`, `mt-space-section`, `rounded-md`, `text-text-muted`, `bg-surface`. Use `space-4`, not Tailwind's plain `4`: they aren't the same size.
+
 ## Proposed, not decided yet
 - Colors inside artwork and product demos (the mahjong palette, project card gradients, app screens) are still hard-coded, because they belong to the work being shown.
 
 ## Where the move to tokens stands
-- Done: the site's grays.
-- Next: spacing, type sizes and radius. Components still use pixel classes, and the type and radius tokens aren't chosen yet.
-- Then: remove unused components and the unused `ui` folder.
+- Done: the site's grays, type, spacing and corners.
+- Still in pixels on purpose: widths, heights and positions of specific things, the hero's own spacing, and tiny corners and labels inside the mahjong artwork.
+- Next: remove unused components and the unused `ui` folder, then review hover, active and other states.
 
 ## Good to know
 - Headings in case studies are `<p role="heading" aria-level>` so the theme's default heading styles don't change how they look.

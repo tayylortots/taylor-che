@@ -15,14 +15,14 @@ import unsModal from "../../assets/hc_unsupported_modal.webp";
 import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Library, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
-const BIG = "leading-[normal] min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
-const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-text-muted text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
-const PANEL = "bg-surface-subtle rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
+const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-[0.42px]";
+const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-[0.42px]";
+const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
 
 function Head({ label, title }: { label: string; title: string }) {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
+    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className={LABEL}>{label}</p>
       <p role="heading" aria-level={2} className={BIG}>{title}</p>
     </div>
@@ -31,20 +31,20 @@ function Head({ label, title }: { label: string; title: string }) {
 
 function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
   return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] ${tone === 'white' ? 'bg-bg' : 'bg-surface-strong'} text-text-soft`}>
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-sm size-[34px] sm:size-[40px] ${tone === 'white' ? 'bg-bg' : 'bg-surface-strong'} text-text-soft`}>
       <I className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
     </span>
   );
 }
 
 function Section({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">{children}</div>;
+  return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
 }
 
 function Frame() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Shipped</p>
+    <div className="content-stretch flex flex-col sm:flex-row gap-space-2 sm:gap-space-3 items-start sm:items-center relative shrink-0 w-full">
+      <p className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Shipped</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 681 1">
@@ -52,7 +52,7 @@ function Frame() {
           </svg>
         </div>
       </div>
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Handheld Compatibility Program</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-heading not-italic relative shrink-0 text-text-muted text-small md:text-body">Handheld Compatibility Program</p>
     </div>
   );
 }
@@ -87,34 +87,34 @@ function OverviewGroup() {
     { icon: BadgeCheck, h: "The result", lead: "800,000+ players, 1,000+ games", t: "Players can tell whether a game will work on handheld before they play it." },
   ];
   return (
-    <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
-      <div className="content-stretch flex flex-col sm:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
-        <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full sm:flex-[1_0_0]">
+    <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
+      <div className="content-stretch flex flex-col sm:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
+        <div className="flex flex-col gap-space-2 items-start w-full sm:flex-[1_0_0]">
           <p role="heading" aria-level={2} className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>I designed how handheld compatibility shows up in the Xbox app: the ratings and icons, a quick modal, and a details panel. Players can tell whether a game will work before they play it.</p>
         </div>
-        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
-          <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
+        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-[0.42px]">
+          <div className="flex flex-col gap-space-2 items-start w-[140px] sm:w-[150px] md:w-[170px]">
             <p className="text-text">Role</p>
             <p className="text-text-muted">Product Designer, Xbox</p>
           </div>
-          <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
+          <div className="flex flex-col gap-space-2 items-start w-[140px] sm:w-[150px] md:w-[170px]">
             <p className="text-text">Where</p>
             <p className="text-text-muted">Xbox app, on handhelds</p>
           </div>
-          <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
+          <div className="flex flex-col gap-space-2 items-start w-[140px] sm:w-[150px] md:w-[170px]">
             <p className="text-text">Year</p>
             <p className="text-text-muted">2025</p>
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] sm:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[56px] w-full border-t border-border pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-[0.42px]">
         {items.map((i) => i.h === "The result" ? (
           <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
-          <div key={i.h} className="flex sm:flex-col gap-[12px] sm:gap-[14px] items-start">
+          <div key={i.h} className="flex sm:flex-col gap-space-3 sm:gap-space-4 items-start">
             <Icon icon={i.icon} />
-            <div className="flex flex-col gap-[4px]">
+            <div className="flex flex-col gap-space-1">
               <p role="heading" aria-level={3} className={LABEL}>{i.h}</p>
               <p className={BODY}>{i.t}</p>
             </div>
@@ -143,18 +143,18 @@ function Challenge() {
   return (
     <Section>
       <Head label="The challenge" title="Compatibility isn't a yes or no." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {cases.map((c) => (
-          <div key={c.t} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex items-center gap-[14px]`}>
+          <div key={c.t} className={`${PANEL} p-space-4 md:p-space-5 flex items-center gap-space-4`}>
             <Icon icon={c.icon} tone="white" />
-            <p className="font-['Work_Sans'] text-text text-[14px] sm:text-[14px] md:text-[16px] leading-[1.35] tracking-[0.42px]">{c.t}</p>
+            <p className="font-['Work_Sans'] text-text text-small md:text-body leading-body tracking-[0.42px]">{c.t}</p>
           </div>
         ))}
       </div>
       <p className={`${BODY} w-full`}>On a small handheld screen, I couldn't show everything. I had to decide:</p>
-      <div className="flex flex-wrap gap-[8px] w-full">
+      <div className="flex flex-wrap gap-space-2 w-full">
         {questions.map((q) => (
-          <span key={q} className="font-['Work_Sans'] text-text-muted text-[12px] sm:text-[14px] tracking-[0.42px] border border-border rounded-full px-[14px] py-[7px]">{q}</span>
+          <span key={q} className="font-['Work_Sans'] text-text-muted text-caption sm:text-small tracking-[0.42px] border border-border rounded-full px-space-4 py-space-2">{q}</span>
         ))}
       </div>
     </Section>
@@ -170,13 +170,13 @@ function Design() {
   return (
     <Section>
       <Head label="What I designed" title="Technical detail, kept simple." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {parts.map((p) => (
-          <div key={p.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[14px] sm:gap-[26px]`}>
+          <div key={p.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 sm:gap-space-5`}>
             <Icon icon={p.icon} tone="white" />
-            <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.42px]">
-              <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] md:text-[18px] leading-[1.2]">{p.h}</p>
-              <p className="text-text-muted text-[12px] sm:text-[12px] md:text-[14px] leading-[1.35]">{p.t}</p>
+            <div className="flex flex-col gap-space-1 font-['Work_Sans'] tracking-[0.42px]">
+              <p role="heading" aria-level={3} className="text-text text-small sm:text-body md:text-lead leading-heading">{p.h}</p>
+              <p className="text-text-muted text-caption md:text-small leading-body">{p.t}</p>
             </div>
           </div>
         ))}
@@ -202,11 +202,11 @@ function RatingStates() {
   const { frame, w, h, screen } = ROG;
   const pad = 2;
   const pct = (v: number, t: number) => `${(v / t) * 100}%`;
-  const pill = (active: boolean) => `font-['Work_Sans'] text-[12px] sm:text-[14px] tracking-[0.42px] rounded-full px-[12px] sm:px-[16px] py-[7px] sm:py-[8px] border transition-colors cursor-pointer flex items-center gap-[8px] ${active ? 'bg-text border-text text-white' : 'bg-transparent border-border-strong text-text-muted hover:border-[#bdbdbd]'}`;
+  const pill = (active: boolean) => `font-['Work_Sans'] text-caption sm:text-small tracking-[0.42px] rounded-full px-space-3 sm:px-space-4 py-space-2 border transition-colors cursor-pointer flex items-center gap-space-2 ${active ? 'bg-text border-text text-white' : 'bg-transparent border-border-strong text-text-muted hover:border-[#bdbdbd]'}`;
   return (
     <Section>
       <Head label="The ratings" title="Three ratings, one consistent pattern." />
-      <div className="flex flex-wrap gap-[8px]" role="tablist" aria-label="Compatibility rating">
+      <div className="flex flex-wrap gap-space-2" role="tablist" aria-label="Compatibility rating">
         {STATES.map((st) => (
           <button key={st.key} role="tab" aria-selected={key === st.key} onClick={() => { setKey(st.key); setView('page'); }} className={pill(key === st.key)}>
             <span aria-hidden className="size-[8px] rounded-full" style={{ background: st.dot }} />
@@ -214,7 +214,7 @@ function RatingStates() {
           </button>
         ))}
       </div>
-      <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-surface p-[16px] sm:p-[28px] md:p-[40px] box-border">
+      <div className="relative w-full rounded-sm sm:rounded-md bg-surface p-space-4 sm:p-space-5 md:p-space-7 box-border">
         <div className="relative w-full mx-auto max-w-[760px]" style={{ aspectRatio: `${w} / ${h}` }}>
           <div
             className="absolute bg-black overflow-hidden"
@@ -227,12 +227,12 @@ function RatingStates() {
           <img src={frame} alt="" width={w} height={h} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full pointer-events-none" />
         </div>
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[12px] w-full">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-3 w-full">
         <p className={BODY}>{cur.note}</p>
         {cur.modal && (
-          <div className="flex gap-[4px] p-[3px] rounded-full bg-surface-strong self-start sm:self-auto shrink-0">
+          <div className="flex gap-space-1 p-space-1 rounded-full bg-surface-strong self-start sm:self-auto shrink-0">
             {(['page', 'modal'] as const).map((v) => (
-              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-[12px] sm:text-[12px] tracking-[0.42px] rounded-full px-[14px] py-[6px] cursor-pointer transition-colors ${activeView === v ? 'bg-bg text-text shadow-sm' : 'text-text'}`}>
+              <button key={v} onClick={() => setView(v)} className={`font-['Work_Sans'] text-caption tracking-[0.42px] rounded-full px-space-4 py-space-2 cursor-pointer transition-colors ${activeView === v ? 'bg-bg text-text shadow-sm' : 'text-text'}`}>
                 {v === 'page' ? 'On the page' : 'Details'}
               </button>
             ))}
@@ -254,13 +254,13 @@ function Collaboration() {
   return (
     <Section>
       <Head label="How I worked" title="Making complicated information easy to read." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {partners.map((x) => (
-          <div key={x.who} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex items-start gap-[14px]`}>
+          <div key={x.who} className={`${PANEL} p-space-4 md:p-space-5 flex items-start gap-space-4`}>
             <Icon icon={x.icon} tone="white" />
-            <div className="flex flex-col gap-[4px]">
-              <p className="font-['Work_Sans'] text-text text-[14px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">{x.who}</p>
-              <p className="font-['Work_Sans'] text-text-muted text-[12px] sm:text-[14px] leading-[1.4] tracking-[0.42px]">{x.t}</p>
+            <div className="flex flex-col gap-space-1">
+              <p className="font-['Work_Sans'] text-text text-small md:text-body tracking-[0.42px]">{x.who}</p>
+              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-[0.42px]">{x.t}</p>
             </div>
           </div>
         ))}
@@ -322,7 +322,7 @@ function HeroLink() {
       aria-label="View the Handheld Compatibility page on xbox.com (opens in a new tab)"
       initial="initial"
       whileHover="hover"
-      className="relative block w-full overflow-hidden isolate rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-surface p-[16px] sm:p-[28px] md:p-[40px] box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="relative block w-full overflow-hidden isolate rounded-sm sm:rounded-md bg-surface p-space-4 sm:p-space-5 md:p-space-7 box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <div className="w-full mx-auto max-w-[760px]">
         <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
@@ -335,7 +335,7 @@ function HeroLink() {
 function CaseContent() {
   return (
     <>
-      <div className="flex flex-col gap-[24px] sm:gap-[32px] w-full">
+      <div className="flex flex-col gap-space-5 sm:gap-space-6 w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><HeroLink /></Reveal>
       </div>
@@ -432,7 +432,7 @@ export function HandheldPopup({ isOpen, onClose, inline = false }: HandheldPopup
     if (!isOpen) return null;
     return (
       <motion.div
-        className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-stretch w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]"
+        className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-stretch w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
       >
         <CaseContent />
       </motion.div>
@@ -481,8 +481,8 @@ export function HandheldPopup({ isOpen, onClose, inline = false }: HandheldPopup
                 background: rgba(0,0,0,0.3);
               }
             `}</style>
-            <div className="bg-bg content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end pb-[32px] sm:pb-[36px] md:pb-[40px] pt-[50px] sm:pt-[60px] md:pt-[70px] px-[24px] sm:px-[40px] md:px-[60px] relative rounded-[20px] sm:rounded-[30px] md:rounded-[40px]">
-              <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-[20px] sm:rounded-[30px] md:rounded-[40px] shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
+            <div className="bg-bg content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end pb-space-6 md:pb-space-7 pt-space-8 px-space-5 sm:px-space-7 md:px-space-8 relative rounded-md ">
+              <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-md shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
               
               <Frame />
               

@@ -30,16 +30,16 @@ import baChatA from '../../assets/ba_chat_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
-const BIG = "leading-[normal] min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
-const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-text-muted text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
-const PANEL = "bg-surface-subtle rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
-const IMG = "block w-full h-auto rounded-[10px] sm:rounded-[14px]";
+const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-[0.42px]";
+const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-[0.42px]";
+const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
+const IMG = "block w-full h-auto rounded-sm ";
 const FONT = "font-['Work_Sans'] tracking-[0.42px]";
 
 function Head({ label, title }: { label: string; title: string }) {
   return (
-    <div className={`flex flex-col ${FONT} gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 w-full`}>
+    <div className={`flex flex-col ${FONT} gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 w-full`}>
       <p className={LABEL}>{label}</p>
       <p role="heading" aria-level={2} className={BIG}>{title}</p>
     </div>
@@ -47,22 +47,22 @@ function Head({ label, title }: { label: string; title: string }) {
 }
 function Icon({ icon: I }: { icon: LucideIcon }) {
   return (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] bg-surface-strong text-text-soft">
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-[34px] sm:size-[40px] bg-surface-strong text-text-soft">
       <I className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
     </span>
   );
 }
 function Section({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">{children}</div>;
+  return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
 }
 
 // ---------- header + hero ----------
 function Frame() {
   return (
-    <div className="flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className={`${FONT} flex items-center gap-[8px] leading-[normal] text-text-muted text-[12px] sm:text-[14px] md:text-[16px]`}>Shipped · ongoing</p>
+    <div className="flex flex-col sm:flex-row gap-space-2 sm:gap-space-3 items-start sm:items-center relative shrink-0 w-full">
+      <p className={`${FONT} flex items-center gap-space-2 leading-heading text-text-muted text-small md:text-body`}>Shipped · ongoing</p>
       <div className="h-px bg-icon flex-1 hidden sm:block" />
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className={`${FONT} leading-[normal] text-text-muted text-[12px] sm:text-[14px] md:text-[16px]`}>Mahjong coach</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className={`${FONT} leading-heading text-text-muted text-small md:text-body`}>Mahjong coach</p>
     </div>
   );
 }
@@ -95,9 +95,9 @@ function Hero() {
   const [hovered, setHovered] = useState(false);
   const [live, setLive] = useState(false);
   return (
-    <div className="relative isolate overflow-hidden w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-surface box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px]">
-      <div className="p-[10px] sm:p-[14px] md:p-[18px] pb-0">
-        <div className="relative w-full h-[560px] sm:h-auto sm:aspect-[16/10] overflow-hidden rounded-[10px] sm:rounded-[14px] bg-[#f2ebdb]">
+    <div className="relative isolate overflow-hidden w-full rounded-sm sm:rounded-md bg-surface box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px]">
+      <div className="p-space-2 sm:p-space-4 pb-0">
+        <div className="relative w-full h-[560px] sm:h-auto sm:aspect-[16/10] overflow-hidden rounded-sm bg-[#f2ebdb]">
           <img src={gameShot} alt="The Mahjong coach table: three bots, the discard pond, your hand with the coach's pick tagged, and the coach's tips on the right" className="absolute inset-0 size-full object-cover object-top" width={1600} height={1000} loading="eager" />
           {live ? (
             <iframe src={LIVE_URL} title="Mahjong coach, the live app" allow="fullscreen" referrerPolicy="no-referrer"
@@ -105,15 +105,15 @@ function Hero() {
           ) : (
             <button type="button" onClick={() => setLive(true)} aria-label="Play it here: the Mahjong coach, in this page"
               className="absolute inset-0 grid place-items-center bg-black/10 hover:bg-black/15 transition-colors cursor-pointer">
-              <span className="inline-flex items-center gap-[8px] rounded-full bg-bg px-[18px] py-[10px] text-text text-[14px] sm:text-[14px] shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-[0.42px]">
+              <span className="inline-flex items-center gap-space-2 rounded-full bg-bg px-space-4 py-space-2 text-text text-small shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-[0.42px]">
                 <Play className="size-[16px]" strokeWidth={2} fill="currentColor" />Play it here
               </span>
             </button>
           )}
         </div>
       </div>
-      <div className="flex items-center pl-[14px] sm:pl-[18px] md:pl-[22px] pr-[calc(var(--t)+12px)] font-['Work_Sans'] tracking-[0.42px]" style={{ height: 'var(--t)' }}>
-        <span className="text-text-muted text-[11px] sm:text-[12px] md:text-[14px] leading-[normal]">Playable demo. Start it here, or open it full page.</span>
+      <div className="flex items-center pl-space-4 md:pl-space-5 pr-[calc(var(--t)+12px)] font-['Work_Sans'] tracking-[0.42px]" style={{ height: 'var(--t)' }}>
+        <span className="text-text-muted text-caption md:text-small leading-heading">Playable demo. Start it here, or open it full page.</span>
       </div>
       <CornerNotch hovered={hovered} />
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the Mahjong coach full page (opens in a new tab)"
@@ -137,9 +137,9 @@ function Overview() {
     { icon: Rocket, h: "What it is", t: "A playable game against three bots, built and iterated on in 3 days." },
   ];
   return (
-    <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
-      <div className="flex flex-col lg:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start w-full">
-        <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full lg:flex-[1_0_0]">
+    <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
+      <div className="flex flex-col lg:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start w-full">
+        <div className="flex flex-col gap-space-2 items-start w-full lg:flex-[1_0_0]">
           <p role="heading" aria-level={2} className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>
             I'm designing and shipping a Hong Kong mahjong trainer for total beginners. You play a hand against three bots while a coach explains each decision, with Traditional Chinese and English side by side. I own the product direction, the design system, the tiles and every screen. Claude acts as PM and engineer: I direct it with design specs, review what it builds in the browser, and decide what ships.
@@ -148,21 +148,21 @@ function Overview() {
             It's a side project and a deliberately scrappy one. I wanted to see how far one designer can take an idea from first sketch to a working product with AI and code, keeping design quality as the constraint.
           </p>
         </div>
-        <div className={`grid grid-cols-1 sm:grid-cols-2 ${FONT} gap-x-[24px] md:gap-x-[32px] gap-y-[20px] sm:gap-y-[24px] items-start leading-[normal] text-[12px] sm:text-[14px] md:text-[16px] lg:w-[360px]`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${FONT} gap-x-space-5 md:gap-x-space-6 gap-y-space-4 sm:gap-y-space-5 items-start leading-heading text-small md:text-body lg:w-[360px]`}>
           {meta.map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px]">
+            <div key={k} className="flex flex-col gap-space-2 ">
               <p className="text-text">{k}</p>
               <p className="text-text-muted">{v}</p>
             </div>
           ))}
         </div>
       </div>
-      <div className={`grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-border pt-[20px] sm:pt-[24px] ${FONT}`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5 ${FONT}`}>
         {items.map((i) => (
-          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[14px] ${FONT}`}>
+          <div key={i.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-3 sm:gap-space-4 ${FONT}`}>
             <Icon icon={i.icon} />
-            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
-            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.t}</p>
+            <p role="heading" aria-level={3} className="text-text text-small sm:text-body md:text-lead leading-heading m-0">{i.h}</p>
+            <p className="text-text-muted text-caption sm:text-small leading-body m-0">{i.t}</p>
           </div>
         ))}
       </div>
@@ -184,12 +184,12 @@ function Process() {
       <p className={`${BODY} w-full`}>
         The project has 69 commits in its first three days. The rhythm is the point: short specs, a running build to react to, and small reversible steps. It's how I work when there's no team, no tickets and no handoff.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {steps.map((s) => (
-          <div key={s.h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[10px] sm:gap-[12px] ${FONT}`}>
+          <div key={s.h} className={`${PANEL} p-space-4 flex flex-col gap-space-2 sm:gap-space-3 ${FONT}`}>
             <Icon icon={s.icon} />
-            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal]">{s.h}</p>
-            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{s.t}</p>
+            <p role="heading" aria-level={3} className="text-text text-small sm:text-body leading-heading">{s.h}</p>
+            <p className="text-text-muted text-caption sm:text-small leading-body ">{s.t}</p>
           </div>
         ))}
       </div>
@@ -207,11 +207,11 @@ const SWATCHES: { name: string; hex: string; use: string; ink?: boolean }[] = [
 
 function Sw({ s }: { s: (typeof SWATCHES)[number] }) {
   return (
-    <div className="flex flex-col gap-[8px] min-w-0">
-      <div className="h-[56px] sm:h-[72px] rounded-[10px] sm:rounded-[12px] border border-[#00000010]" style={{ background: s.hex }} />
-      <div className={`${FONT} flex flex-col gap-[2px]`}>
-        <p className="text-text text-[12px] sm:text-[14px] leading-[normal]">{s.name}</p>
-        <p className="text-text-muted text-[11px] sm:text-[12px] leading-[normal]">{s.hex} · {s.use}</p>
+    <div className="flex flex-col gap-space-2 min-w-0">
+      <div className="h-[56px] sm:h-[72px] rounded-sm border border-[#00000010]" style={{ background: s.hex }} />
+      <div className={`${FONT} flex flex-col gap-space-1`}>
+        <p className="text-text text-caption sm:text-small leading-heading">{s.name}</p>
+        <p className="text-text-muted text-caption leading-heading">{s.hex} · {s.use}</p>
       </div>
     </div>
   );
@@ -221,7 +221,7 @@ const TS_VARS = { '--hk-green': '#1f6e4a', '--hk-red': '#c62a2f', '--suit-dots':
 
 function TileChip({ tile, w }: { tile: number; w: number }) {
   return (
-    <span className="inline-block rounded-[6px] border border-[#cdbf9f] bg-[#fffaf0] p-[2px] shadow-[0_3px_0_#cdbf9f]" style={{ width: w, height: Math.round(w * 1.34) }}>
+    <span className="inline-block rounded-[6px] border border-[#cdbf9f] bg-[#fffaf0] p-space-1 shadow-[0_3px_0_#cdbf9f]" style={{ width: w, height: Math.round(w * 1.34) }}>
       <TileArt tile={tile} className="size-full" />
     </span>
   );
@@ -248,7 +248,7 @@ function ActionSign({ kind, zh, en }: { kind: 'banner' | 'oval' | 'burst'; zh: s
   const cy = kind === 'burst' ? 86 : kind === 'banner' ? 54 : 55;
   const star = starPoints(113, 86, 104, 74);
   return (
-    <figure className={`m-0 flex flex-col items-center gap-[8px] ${FONT}`}>
+    <figure className={`m-0 flex flex-col items-center gap-space-2 ${FONT}`}>
       <svg viewBox={vb} role="img" aria-label={`${en} sign`} className={kind === 'burst' ? 'w-[150px] sm:w-[170px]' : 'w-[130px] sm:w-[150px]'}>
         {kind === 'burst' && (<><polygon points={star} fill={INK} transform="translate(6 6)" /><polygon points={star} fill={CREAM} stroke={INK} strokeWidth="4" strokeLinejoin="round" /></>)}
         {kind === 'banner' && (<>
@@ -269,12 +269,12 @@ function ActionSign({ kind, zh, en }: { kind: 'banner' | 'oval' | 'burst'; zh: s
 }
 function ActionSigns() {
   return (
-    <div className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[16px] ${FONT}`}>
-      <div className="flex flex-col gap-[8px]">
+    <div className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 ${FONT}`}>
+      <div className="flex flex-col gap-space-2">
         <p role="heading" aria-level={3} className={LABEL}>Action signs</p>
         <p className={`${BODY} w-full`}>When someone claims a tile, a sign stamps onto the table, borrowed from Hong Kong shopfront boards. A maroon banner for pong and kong, a green oval for chow and flower, and a red starburst with a print shadow for a win. Each is bilingual and plays for under half a second.</p>
       </div>
-      <div className="flex flex-wrap items-end gap-x-[24px] gap-y-[16px]">
+      <div className="flex flex-wrap items-end gap-x-space-5 gap-y-space-4">
         <ActionSign kind="banner" zh="碰" en="Pong!" />
         <ActionSign kind="banner" zh="槓" en="Kong!" />
         <ActionSign kind="oval" zh="上" en="Chow!" />
@@ -299,60 +299,60 @@ function DesignSystem() {
       <p className={`${BODY} w-full`}>
         The system is built on shadcn/ui and customized into a Hong Kong signage look: cream paper, signboard green, vermilion, double-rule frames, round seals and a circle lattice. I defined the tokens and motifs, then wrote the rules down as a short spec that Claude reads before it touches any UI, so each new screen is checked against the same system.
       </p>
-      <div className={`${PANEL} p-[16px] sm:p-[24px] md:p-[32px] flex flex-col gap-[28px] sm:gap-[36px]`} style={TS_VARS}>
-        <div className="flex flex-col gap-[12px]">
+      <div className={`${PANEL} p-space-4 sm:p-space-5 md:p-space-6 flex flex-col gap-space-5 sm:gap-space-6`} style={TS_VARS}>
+        <div className="flex flex-col gap-space-3">
           <p role="heading" aria-level={3} className={LABEL}>Color</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-[12px] sm:gap-[16px] md:gap-[24px]">{SWATCHES.map((s) => <Sw key={s.name} s={s} />)}</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-space-3 sm:gap-space-4 md:gap-space-5">{SWATCHES.map((s) => <Sw key={s.name} s={s} />)}</div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-[28px] sm:gap-[36px]">
-          <div className="flex flex-col gap-[12px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-space-5 sm:gap-space-6">
+          <div className="flex flex-col gap-space-3">
             <p role="heading" aria-level={3} className={LABEL}>Tiles</p>
             <p className={`${BODY} w-full`}>Flat vector faces redrawn in the palette, in four sizes: hand, pond, melds and inline in text.</p>
-            <div className="flex items-end gap-[8px] flex-wrap">
+            <div className="flex items-end gap-space-2 flex-wrap">
               <TileChip tile={18} w={46} /><TileChip tile={13} w={46} /><TileChip tile={25} w={46} /><TileChip tile={33} w={46} />
               <TileChip tile={13} w={28} /><TileChip tile={25} w={22} />
               <span className="inline-block rounded-[6px] border border-[#2f7d57] bg-[#2f7d57] shadow-[0_3px_0_#cdbf9f]" style={{ width: 46, height: 62 }} />
             </div>
           </div>
-          <div className="flex flex-col gap-[12px]">
+          <div className="flex flex-col gap-space-3">
             <p role="heading" aria-level={3} className={LABEL}>Spacing</p>
             <p className={`${BODY} w-full`}>A 4px grid with four steps. One exception is documented: 20px above the hand so a lifted tile and its coach tag aren't clipped.</p>
-            <div className="flex items-end gap-[16px]">
+            <div className="flex items-end gap-space-4">
               {steps.map((s) => (
-                <div key={s} className={`flex flex-col items-center gap-[6px] ${FONT} text-text-muted text-[12px]`}>
+                <div key={s} className={`flex flex-col items-center gap-space-2 ${FONT} text-text-muted text-caption`}>
                   <span className="block bg-[#1f6e4a] rounded-[3px]" style={{ width: s * 2, height: s * 2 }} />{s}
                 </div>
               ))}
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-[28px] sm:gap-[36px]">
-          <div className="flex flex-col gap-[12px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-space-5 sm:gap-space-6">
+          <div className="flex flex-col gap-space-3">
             <p role="heading" aria-level={3} className={LABEL}>Motifs</p>
             <p className={`${BODY} w-full`}>A round seal marks seats and turns. A double-rule frame is the signboard, and a red one marks the active turn.</p>
-            <div className="flex items-center gap-[16px] flex-wrap">
-              <span className="inline-flex items-center justify-center size-[44px] rounded-full bg-[#c62a2f] text-[#fbf6ea] text-[20px] font-bold" style={{ boxShadow: 'inset 0 0 0 2px #fbf6ea, 0 0 0 1.5px #c62a2f' }}>東</span>
-              <span className="inline-flex items-center justify-center size-[44px] rounded-full bg-[#1f6e4a] text-[#fbf6ea] text-[20px] font-bold" style={{ boxShadow: 'inset 0 0 0 2px #fbf6ea, 0 0 0 1.5px #1f6e4a' }}>南</span>
+            <div className="flex items-center gap-space-4 flex-wrap">
+              <span className="inline-flex items-center justify-center size-[44px] rounded-full bg-[#c62a2f] text-[#fbf6ea] text-lead font-bold" style={{ boxShadow: 'inset 0 0 0 2px #fbf6ea, 0 0 0 1.5px #c62a2f' }}>東</span>
+              <span className="inline-flex items-center justify-center size-[44px] rounded-full bg-[#1f6e4a] text-[#fbf6ea] text-lead font-bold" style={{ boxShadow: 'inset 0 0 0 2px #fbf6ea, 0 0 0 1.5px #1f6e4a' }}>南</span>
               <span className="inline-block w-[120px] h-[44px] rounded-[4px] bg-[#fffaf0] border-[1.5px] border-[#1f6e4a]" style={{ boxShadow: 'inset 0 0 0 3px #fffaf0, inset 0 0 0 4.5px #1f6e4a' }} />
               <span className="inline-block w-[120px] h-[44px] rounded-[4px] bg-[#fffaf0] border-[1.5px] border-[#c62a2f]" style={{ boxShadow: 'inset 0 0 0 3px #fffaf0, inset 0 0 0 4.5px #c62a2f' }} />
             </div>
           </div>
-          <div className="flex flex-col gap-[12px]">
+          <div className="flex flex-col gap-space-3">
             <p role="heading" aria-level={3} className={LABEL}>Type</p>
             <p className={`${BODY} w-full`}>Noto Serif TC for large Chinese display, Noto Sans TC for tiles and labels, Archivo for English display and Inter for body text.</p>
           </div>
         </div>
       </div>
       <ActionSigns />
-      <div className={`grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full`}>
         {rules.map(([h, t]) => (
-          <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[6px] ${FONT}`}>
-            <p className="text-text text-[14px] sm:text-[16px] leading-[normal]">{h}</p>
-            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{t}</p>
+          <div key={h} className={`${PANEL} p-space-4 flex flex-col gap-space-2 ${FONT}`}>
+            <p className="text-text text-small sm:text-body leading-heading">{h}</p>
+            <p className="text-text-muted text-caption sm:text-small leading-body ">{t}</p>
           </div>
         ))}
       </div>
-      <div className="flex flex-col gap-[12px] w-full">
+      <div className="flex flex-col gap-space-3 w-full">
         <Head label="Responsive" title="One system, every breakpoint." />
         <p className={`${BODY} w-full`}>Tiles, panels and the coach scale from a wide desktop down to a phone. The table reflows, the sidebar becomes a menu and the whole board stays readable at a glance.</p>
         <ClipPlayer src={bpClip} webm={bpWebm} label="Screen recording of the game resizing from 1920 pixels down to 390 pixels" caption="The same game resized from 1920px down to 390px, with the breakpoint named as it changes." />
@@ -394,41 +394,41 @@ function Why() {
         Hong Kong style mahjong is having a moment, and a lot of people in my city want to learn it. The same question shows up across Reddit and social media: how do I even start? Rules are passed down at the table, and most beginners don't have a table. And even if you're familiar with mahjong, there's still a biiig learning curve. It takes a couple of games before the rules and the hand combinations start to feel familiar.
       </p>
       <SocialProof posts={POSTS} cols={2} />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {QUOTES.map(([q, src]) => (
-          <figure key={q} className={`${PANEL} p-[16px] sm:p-[20px] m-0 flex flex-col justify-between gap-[12px] ${FONT}`}>
-            <blockquote className="m-0 text-text text-[14px] sm:text-[14px] leading-[22px] sm:leading-[24px]">“{q}”</blockquote>
-            <figcaption className="text-text text-[11px] sm:text-[12px] tracking-[0.42px]">{src}</figcaption>
+          <figure key={q} className={`${PANEL} p-space-4 m-0 flex flex-col justify-between gap-space-3 ${FONT}`}>
+            <blockquote className="m-0 text-text text-small leading-body ">“{q}”</blockquote>
+            <figcaption className="text-text text-caption tracking-[0.42px]">{src}</figcaption>
           </figure>
         ))}
       </div>
-      <div className="flex flex-col gap-[16px] w-full">
+      <div className="flex flex-col gap-space-4 w-full">
         <p role="heading" aria-level={3} className={LABEL}>What exists today</p>
         <p className={`${BODY} w-full`}>A few web apps already teach Hong Kong style. From my own review of them, they leave the same gaps.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
           {COMPS.map((c) => (
-            <figure key={c.source} className={`${PANEL} bg-surface p-[10px] sm:p-[12px] m-0 flex flex-col gap-[8px] ${FONT}`}>
-              <img src={c.src} alt={c.alt} className="block w-full h-auto rounded-[10px]" loading="lazy" />
-              <figcaption className="text-text-muted text-[11px] sm:text-[12px] px-[2px]"><span className="text-text-muted tracking-[0.42px] text-[11px] sm:text-[11px]">{c.source}</span><br />{c.caption}</figcaption>
+            <figure key={c.source} className={`${PANEL} bg-surface p-space-2 sm:p-space-3 m-0 flex flex-col gap-space-2 ${FONT}`}>
+              <img src={c.src} alt={c.alt} className="block w-full h-auto rounded-sm" loading="lazy" />
+              <figcaption className="text-text-muted text-caption px-space-1"><span className="text-text-muted tracking-[0.42px] text-caption ">{c.source}</span><br />{c.caption}</figcaption>
             </figure>
           ))}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
           {GAPS.map(([h, t]) => (
-            <div key={h} className={`${PANEL} p-[14px] sm:p-[18px] flex flex-col gap-[6px] ${FONT}`}>
-              <p className="m-0 text-text text-[14px] sm:text-[14px] leading-[normal]">{h}</p>
-              <p className="m-0 text-text-muted text-[12px] sm:text-[12px] leading-[18px] sm:leading-[20px]">{t}</p>
+            <div key={h} className={`${PANEL} p-space-4 flex flex-col gap-space-2 ${FONT}`}>
+              <p className="m-0 text-text text-small leading-heading">{h}</p>
+              <p className="m-0 text-text-muted text-caption leading-body ">{t}</p>
             </div>
           ))}
         </div>
       </div>
-      <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] w-full">
+      <div className="flex flex-col gap-space-2 w-full">
         <p role="heading" aria-level={3} className={LABEL}>Why I built it this way</p>
         <p className={`${BODY} w-full`}>
           Those gaps pointed me toward a game you play rather than a guide you read. You sit at a table against three bots while a coach explains each move as it happens, so you learn by playing instead of reading first, every suggestion arrives with its reason, the opening is part of the game, and terms open beside the board right when you need them. I also built it around learning instead of ranking, since that is the part the existing apps leave out.
         </p>
       </div>
-      <p className={`${BODY} w-full text-[11px] sm:text-[12px]`}>
+      <p className={`${BODY} w-full text-caption `}>
         Press has been tracking the revival too: {' '}
         <a className="underline decoration-dotted" href="https://www.scmp.com/postmag/culture/article/3342450/how-mahjong-keeps-finding-new-tables-one-tile-time" target="_blank" rel="noreferrer">SCMP PostMag</a>,{' '}
         <a className="underline decoration-dotted" href="https://ctvnews.ca/lifestyle/article/how-mahjong-a-centuries-old-chinese-game-is-gaining-new-fans-in-canada" target="_blank" rel="noreferrer">CTV News</a> and{' '}
@@ -443,7 +443,7 @@ function InMotion() {
   return (
     <Section>
       <Head label="The product" title="A tour of how it plays." />
-      <div className="grid grid-cols-1 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         <ClipPlayer src={playClip} webm={playWebm} label="Screen recording of a turn" caption="A turn: pick the coach's tile, discard, and a bot calls pong. The coach explains each move." />
       </div>
     </Section>
@@ -462,19 +462,19 @@ function Decisions() {
   return (
     <Section>
       <Head label="Design decisions" title="The choices that shaped it." />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {items.map((i) => (
-          <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-[16px] md:gap-[24px] md:items-center' : `flex-col gap-[12px] sm:gap-[14px] ${i.wide ? 'md:col-span-2' : ''}`} ${FONT}`}>
-            <div className={`flex flex-col gap-[12px] sm:gap-[14px] ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
+          <div key={i.h} className={`${PANEL} p-space-4 md:p-space-5 flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-space-4 md:gap-space-5 md:items-center' : `flex-col gap-space-3 sm:gap-space-4 ${i.wide ? 'md:col-span-2' : ''}`} ${FONT}`}>
+            <div className={`flex flex-col gap-space-3 sm:gap-space-4 ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
               <Icon icon={i.icon} />
-              <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
-              <div className="flex flex-col gap-[4px]">
-                <p className="text-text text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">What I changed</p>
-                <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.change}</p>
+              <p role="heading" aria-level={3} className="text-text text-small sm:text-body md:text-lead leading-heading m-0">{i.h}</p>
+              <div className="flex flex-col gap-space-1">
+                <p className="text-text text-caption tracking-[0.42px] leading-heading m-0">What I changed</p>
+                <p className="text-text-muted text-caption sm:text-small leading-body m-0">{i.change}</p>
               </div>
-              <div className="flex flex-col gap-[4px]">
-                <p className="text-text text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">Why</p>
-                <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.why}</p>
+              <div className="flex flex-col gap-space-1">
+                <p className="text-text text-caption tracking-[0.42px] leading-heading m-0">Why</p>
+                <p className="text-text-muted text-caption sm:text-small leading-body m-0">{i.why}</p>
               </div>
             </div>
             {i.img && (
@@ -495,20 +495,20 @@ function Logo({ name }: { name: string }) {
   const img = IMAGE_LOGOS[name];
   if (!l && img) {
     return (
-      <div className={`flex flex-col items-center gap-[8px] ${FONT}`} title={name}>
-        <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-bg">
+      <div className={`flex flex-col items-center gap-space-2 ${FONT}`} title={name}>
+        <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-sm bg-bg">
           <img src={img} alt={name} className="size-[28px] sm:size-[32px] object-contain" />
         </span>
-        <span className="text-text-muted text-[11px] sm:text-[12px] leading-[normal] text-center">{name}</span>
+        <span className="text-text-muted text-caption leading-heading text-center">{name}</span>
       </div>
     );
   }
   return (
-    <div className={`flex flex-col items-center gap-[8px] ${FONT}`} title={name}>
-      <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-bg">
+    <div className={`flex flex-col items-center gap-space-2 ${FONT}`} title={name}>
+      <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-sm bg-bg">
         <svg viewBox="0 0 24 24" role="img" aria-label={name} className="size-[28px] sm:size-[32px]" fill={l.hex === '#000000' ? '#1a1a1a' : l.hex}><path d={l.path} /></svg>
       </span>
-      <span className="text-text-muted text-[11px] sm:text-[12px] leading-[normal] text-center">{name}</span>
+      <span className="text-text-muted text-caption leading-heading text-center">{name}</span>
     </div>
   );
 }
@@ -524,14 +524,14 @@ function Stack() {
   return (
     <Section>
       <Head label="Tech stack" title="Plain, small and testable." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {groups.map((g) => (
-          <div key={g.h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[14px] ${FONT} ${g.logos.length > 3 ? 'sm:col-span-2' : ''}`}>
-            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal] m-0">{g.h}</p>
-            <div className="flex flex-wrap gap-x-[16px] sm:gap-x-[22px] gap-y-[14px]">
+          <div key={g.h} className={`${PANEL} p-space-4 flex flex-col gap-space-4 ${FONT} ${g.logos.length > 3 ? 'sm:col-span-2' : ''}`}>
+            <p role="heading" aria-level={3} className="text-text text-small sm:text-body leading-heading m-0">{g.h}</p>
+            <div className="flex flex-wrap gap-x-space-4 sm:gap-x-space-5 gap-y-space-4">
               {g.logos.map((n) => <Logo key={n} name={n} />)}
             </div>
-            {g.note && <p className="m-0 text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{g.note}</p>}
+            {g.note && <p className="m-0 text-text-muted text-caption sm:text-small leading-body ">{g.note}</p>}
           </div>
         ))}
       </div>
@@ -588,14 +588,14 @@ function Prompts() {
       <p className={`${BODY} w-full`}>
         I write prompts as short design specs, using the vocabulary I'd use with a developer: tokens, states, hierarchy, breakpoints and motion timing. Each one below is paraphrased from a real change, shown with the screens before and after. Drag the handle to compare.
       </p>
-      <div className="flex flex-col gap-[16px] w-full">
+      <div className="flex flex-col gap-space-4 w-full">
         {CASES.map((c) => <PromptDemo key={c.area} c={c} />)}
       </div>
-      <div className="flex flex-col gap-[12px] w-full">
+      <div className="flex flex-col gap-space-3 w-full">
         {MORE.map(([h, t]) => (
-          <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[10px] ${FONT}`}>
-            <p className="text-text text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal]">{h}</p>
-            <p className="text-text text-[12px] sm:text-[14px] md:text-[16px] leading-[20px] sm:leading-[22px] md:leading-[24px]">“{t}”</p>
+          <div key={h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-2 ${FONT}`}>
+            <p className="text-text text-caption tracking-[0.42px] leading-heading">{h}</p>
+            <p className="text-text text-small md:text-body leading-body ">“{t}”</p>
           </div>
         ))}
       </div>
@@ -615,18 +615,18 @@ function Next() {
   return (
     <Section>
       <Head label="Next steps" title="What I'd consider next." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {rows.map(([h, t]) => (
-          <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[6px] ${FONT}`}>
-            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal] m-0">{h}</p>
-            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] m-0">{t}</p>
+          <div key={h} className={`${PANEL} p-space-4 flex flex-col gap-space-2 ${FONT}`}>
+            <p role="heading" aria-level={3} className="text-text text-small sm:text-body leading-heading m-0">{h}</p>
+            <p className="text-text-muted text-caption sm:text-small leading-body m-0">{t}</p>
           </div>
         ))}
-        <div className={`${PANEL} p-[16px] sm:p-[20px] sm:col-span-2 flex flex-col gap-[12px] ${FONT}`}>
-          <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal] m-0">What to build</p>
-          <ul className="m-0 pl-[20px] flex flex-col gap-[6px] list-disc marker:text-text-soft">
+        <div className={`${PANEL} p-space-4 sm:col-span-2 flex flex-col gap-space-3 ${FONT}`}>
+          <p role="heading" aria-level={3} className="text-text text-small sm:text-body leading-heading m-0">What to build</p>
+          <ul className="m-0 pl-space-4 flex flex-col gap-space-2 list-disc marker:text-text-soft">
             {build.map((t) => (
-              <li key={t} className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{t}</li>
+              <li key={t} className="text-text-muted text-caption sm:text-small leading-body ">{t}</li>
             ))}
           </ul>
         </div>
@@ -640,11 +640,11 @@ interface Props { isOpen: boolean; onClose: () => void; inline?: boolean }
 export function MahjongCoachPopup({ isOpen, inline = false }: Props) {
   if (!isOpen || !inline) return null;
   return (
-    <div className="content-stretch flex flex-col tracking-[0.42px] gap-[80px] sm:gap-[120px] md:gap-[170px] items-start relative shrink-0 w-full">
-      <div className="flex flex-col gap-[24px] sm:gap-[32px] w-full">
+    <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
+      <div className="flex flex-col gap-space-5 sm:gap-space-6 w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><Hero /></Reveal>
-        <div className="mt-[16px] sm:mt-[24px] md:mt-[32px]"><Reveal><Overview /></Reveal></div>
+        <div className="mt-space-4 sm:mt-space-5 md:mt-space-6"><Reveal><Overview /></Reveal></div>
       </div>
       <Reveal><Why /></Reveal>
       <Reveal><InMotion /></Reveal>
