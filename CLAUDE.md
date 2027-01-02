@@ -1,0 +1,74 @@
+# Front-end rules
+
+Follow these on every UI task. I'm a product designer who builds with AI agents, so explain tradeoffs in plain language and flag anything you couldn't follow.
+
+## 1. Design tokens (CSS custom properties)
+- Define all tokens as CSS variables in one file (`src/styles/tokens.css`) on `:root`. Keep the set small:
+  - Color: `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-border`, `--color-success`, `--color-warning`, `--color-error`
+  - Spacing: `--space-1` to `--space-8` = 4, 8, 12, 16, 24, 32, 48, 64px (in rem)
+  - Type: a fixed scale of 5–7 sizes, 2–3 weights, and set line-heights
+  - Radius: `--radius-sm`, `--radius-md`, `--radius-full`. Shadows: at most 2
+- Components use only `var(--token)`. No raw hex, rgb or pixel values in component styles.
+- If a design needs a value that doesn't exist, don't invent a one-off. Ask me, or propose adding a token and explain why.
+- If using Tailwind, map the theme to these CSS variables and avoid arbitrary values like `bg-[#...]` or `p-[13px]`.
+- Keep token names in the shipped CSS (no compiling them away) so they're visible in DevTools.
+
+## 2. Accessibility (WCAG 2.2 AA)
+- Use semantic HTML: `<button>` for actions, `<a>` for navigation, `<nav>`, `<main>`, `<header>`, `<footer>`, `<label>` for every input. Never make a clickable `<div>` or `<span>`.
+- Headings go in order, with one `<h1>` per page.
+- Contrast: 4.5:1 for normal text, 3:1 for large text and UI elements. Check every token pairing you use.
+- Keyboard: everything interactive is reachable with Tab in a logical order, has a clearly visible `:focus-visible` style (never `outline: none` without a replacement), and works with Enter or Space. Modals trap focus, close with Esc, and return focus when closed.
+- Screen readers: meaningful `alt` text (or `alt=""` for decorative images), `aria-label` on icon-only buttons, errors connected to fields and announced. Use ARIA only when no native element works.
+- Never rely on color alone for meaning. Pair it with text or an icon.
+- Wrap animations in `@media (prefers-reduced-motion: reduce)` with a calm fallback.
+- Layout must still work at 200% zoom.
+
+## 3. Responsive
+- Mobile-first. Check at 375px, 768px and 1280px, and at widths in between.
+- Use rem, %, flexbox and grid, not fixed pixel widths.
+- Touch targets are at least 44×44px.
+- No accidental horizontal scrolling. Long text wraps or truncates cleanly.
+
+## 4. States
+Every interactive element needs hover, focus-visible, active and disabled styles (and selected where relevant). Every data view needs empty, loading, error and success states. Test with very long text, missing images, zero items and many items.
+
+## 5. Performance
+- Images: compressed, correctly sized, `loading="lazy"` below the fold, WebP or AVIF where possible, with width and height set to avoid layout shift.
+- Load only the font weights actually used, with `font-display: swap`.
+
+## 6. Code quality
+- Repeated UI becomes a reusable component. Don't copy and paste markup.
+- Remove unused code, console logs and placeholder text before finishing.
+- Use clear names for files, components and classes.
+
+## Before you say a task is done
+Check your work and report back briefly:
+- [ ] No hard-coded colors or spacing in components (search for `#`, `rgb(` and raw `px` values)
+- [ ] Keyboard-only walkthrough works, with focus visible throughout
+- [ ] Contrast passes for the color pairs used
+- [ ] Layout checked at 375, 768 and 1280px
+- [ ] All states are covered
+- [ ] Anything you couldn't follow, and why
+
+If a rule conflicts with something I asked for, point out the conflict and ask. Don't silently pick one.
+
+---
+
+# Notes for this project
+
+## Agreed exceptions
+- **Clickable words in the hero** (`BubbleHero.tsx`) stay `<span>`s with a role, so the gray gradient runs through them. Never position them or give them opacity or a transform: Safari then drops them from the gradient and they vanish.
+- **Bubble motion and drawing** (`PuddingCursor.tsx`, `BubbleCursor.tsx`, `FooterLinks.tsx`, `GlassEdge.tsx`, `headline.ts`, `sheen.ts`, `intro.ts`): sizes, springs and the colors drawn on canvas stay as named numbers in the code.
+
+## Proposed, not decided yet
+- Colors inside artwork and product demos (the mahjong palette, project card gradients, app screens) are still hard-coded, because they belong to the work being shown.
+- Tokens added beyond the list above: `--color-surface-subtle`, `--color-surface-strong`, `--color-text-strong`, `--color-text-soft`, `--color-icon`, `--color-border-strong`.
+
+## Where the move to tokens stands
+- Done: the site's grays.
+- Next: spacing, type sizes and radius. Components still use pixel classes, and the type and radius tokens aren't chosen yet.
+- Then: remove unused components and the unused `ui` folder.
+
+## Good to know
+- Headings in case studies are `<p role="heading" aria-level>` so the theme's default heading styles don't change how they look.
+- `main` goes live through Vercel. Work on a branch and let me merge.

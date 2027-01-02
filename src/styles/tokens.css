@@ -1,0 +1,60 @@
+/* Design tokens: the one place where the site's look is defined.
+   Change a value here and it changes everywhere it is used. Names stay as they are in the browser, so they show up in DevTools. */
+
+:root {
+  /* ---- Color ---- */
+  --color-bg: #ffffff;              /* the page, cards, buttons */
+  --color-surface: #f6f6f6;         /* project cards, panels behind images */
+  --color-surface-subtle: #f9f8f8;  /* the lightest panels, in case studies */
+  --color-surface-strong: #f0f0f0;  /* around the page, selected tabs, icon tiles */
+
+  --color-text: #666666;            /* titles, labels, anything to read first */
+  --color-text-strong: #555555;     /* small text that needs extra weight */
+  --color-text-muted: #707070;      /* body text; passes 4.5:1 on white, surface and surface-subtle */
+  --color-text-soft: #8c8c8c;       /* LARGE text only (24px and up) and icons: too light for small text */
+  --color-icon: #989898;            /* thin lines and decorative icons, never text */
+
+  --color-border: #e8e8e8;          /* hairlines around and between things */
+  --color-border-strong: #d6d6d6;   /* dashed outlines, steps, unselected pills */
+  --color-accent: #4a4a4a;          /* focus outlines */
+
+  /* Status. Always paired with words, never color alone. */
+  --color-success: #2e7d4f;
+  --color-warning: #8a5a00;
+  --color-error: #c62a2f;
+
+  /* ---- Shadow ---- */
+  --shadow-card: 0 4px 27.1px 2px rgba(200, 200, 200, 0.12);
+  --shadow-inset: inset 1px -2px 11.2px 0 rgba(0, 0, 0, 0.04);
+
+  /* ---- Spacing: 4, 8, 12, 16, 24, 32, 48, 64px ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+}
+
+/* Gives Tailwind a class for each token: bg-surface, text-text-muted, border-border, shadow-card… */
+@theme reference inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-surface-strong: var(--color-surface-strong);
+  --color-text: var(--color-text);
+  --color-text-strong: var(--color-text-strong);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-soft: var(--color-text-soft);
+  --color-icon: var(--color-icon);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-accent: var(--color-accent);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --shadow-card: var(--shadow-card);
+  --shadow-inset: var(--shadow-inset);
+}

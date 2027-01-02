@@ -21,11 +21,11 @@ import phoneFrame from "../../assets/phone_frame.webp";
 import mobileVideo from "../../assets/settings_mobile.mp4";
 import mobilePoster from "../../assets/settings_mobile_poster.webp";
 
-const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
-const BIG = "leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
-const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
+const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
+const BIG = "leading-[normal] min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-text-muted text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
 const IMG = "block w-full h-auto rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
-const PANEL = "bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
+const PANEL = "bg-surface-subtle rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
 
 function Head({ label, title }: { label: string; title: string }) {
   return (
@@ -39,7 +39,7 @@ function Head({ label, title }: { label: string; title: string }) {
 // Small rounded tile that holds a line icon
 function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
   return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] ${tone === 'white' ? 'bg-white' : 'bg-[#f1f1f1]'} text-[#8c8c8c]`}>
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] ${tone === 'white' ? 'bg-bg' : 'bg-surface-strong'} text-text-soft`}>
       <I className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
     </span>
   );
@@ -53,15 +53,15 @@ function Section({ children }: { children: React.ReactNode }) {
 function Header() {
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 675 1">
-            <line stroke="#989898" x2="675" y1="0.5" y2="0.5" />
+            <line stroke="var(--color-icon)" x2="675" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">PC app, Smart TV and web</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">PC app, Smart TV and web</p>
     </div>
   );
 }
@@ -69,7 +69,7 @@ function Header() {
 // Hero: the shipped PC app settings on a laptop
 function Hero() {
   return (
-    <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[16px] sm:p-[28px] md:p-[40px] box-border">
+    <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-surface p-[16px] sm:p-[28px] md:p-[40px] box-border">
       <div className="mx-auto w-full max-w-[860px]">
         <img src={laptopImg} alt="The redesigned Xbox Settings in the PC app, with six categories in the left navigation" width={1109} height={609} className="block w-full h-auto" />
       </div>
@@ -87,16 +87,16 @@ function Overview() {
       </div>
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
         <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
-          <p className="text-[#666]">Role</p>
-          <p className="text-[#767676]">Product Designer, Xbox</p>
+          <p className="text-text">Role</p>
+          <p className="text-text-muted">Product Designer, Xbox</p>
         </div>
         <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
-          <p className="text-[#666]">Platforms</p>
-          <p className="text-[#767676]">PC app, Smart TV, web app</p>
+          <p className="text-text">Platforms</p>
+          <p className="text-text-muted">PC app, Smart TV, web app</p>
         </div>
         <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-[140px] sm:w-[150px] md:w-[170px]">
-          <p className="text-[#666]">Year</p>
-          <p className="text-[#767676]">2026</p>
+          <p className="text-text">Year</p>
+          <p className="text-text-muted">2026</p>
         </div>
       </div>
     </div>
@@ -110,7 +110,7 @@ function Summary() {
     { icon: Rocket, h: "The result", lead: "Shipped to millions of players", t: "On PC, web and Smart TV, with one structure that scales across devices. NoobFeed and Geeky Gadgets called the reorganized Settings an improvement." },
   ];
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] sm:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[56px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] sm:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[56px] w-full border-t border-border pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
       {items.map((i) => i.h === "The result" ? (
           <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
@@ -176,15 +176,15 @@ function Research() {
           <div key={w.h} className={`${PANEL} p-[14px] sm:p-[18px] md:p-[22px] flex flex-col gap-[14px] sm:gap-[22px]`}>
             <Icon icon={w.icon} tone="white" />
             <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.42px]">
-              <p role="heading" aria-level={3} className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px] leading-[1.25]">{w.h}</p>
-              <p className="text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] leading-[1.35]">{w.t}</p>
+              <p role="heading" aria-level={3} className="text-text text-[12px] sm:text-[14px] md:text-[16px] leading-[1.25]">{w.h}</p>
+              <p className="text-text-muted text-[11px] sm:text-[12px] md:text-[14px] leading-[1.35]">{w.t}</p>
             </div>
           </div>
         ))}
       </div>
       <div className="flex flex-wrap gap-[8px] sm:gap-[10px]">
         {questions.map((q) => (
-          <span key={q} className="font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] border border-[#e6e6e6] rounded-full px-[14px] py-[8px]">{q}</span>
+          <span key={q} className="font-['Work_Sans'] text-text text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] border border-border rounded-full px-[14px] py-[8px]">{q}</span>
         ))}
       </div>
       <p className={`${BODY} w-full`}>The real question wasn't how Settings should look on one device. It was what the underlying model should be, wherever it appears.</p>
@@ -216,14 +216,14 @@ function Design() {
           <div key={c.h} className={`${PANEL} p-[14px] sm:p-[20px] md:p-[24px] flex flex-col gap-[14px] sm:gap-[26px]`}>
             <Icon icon={c.icon} tone="white" />
             <div className="flex flex-col gap-[4px] font-['Work_Sans'] tracking-[0.42px]">
-              <p role="heading" aria-level={3} className="text-[#666] text-[12px] sm:text-[16px] md:text-[18px] leading-[1.2]">{c.h}</p>
-              <p className="text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] leading-[1.35]">{c.t}</p>
+              <p role="heading" aria-level={3} className="text-text text-[12px] sm:text-[16px] md:text-[18px] leading-[1.2]">{c.h}</p>
+              <p className="text-text-muted text-[11px] sm:text-[12px] md:text-[14px] leading-[1.35]">{c.t}</p>
             </div>
           </div>
         ))}
       </div>
       <p className={`${BODY} w-full`}>The hardest part was aligning teams on what earns top-level placement. When one team wanted their feature at the top, we weighed the contexts where that made sense. Audits, competitive analysis and scenario testing settled it.</p>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px] sm:gap-[24px] w-full border-t border-border pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
         {principles.map((p) => (
           <div key={p.h} className="flex gap-[12px] items-start">
             <Icon icon={p.icon} />
@@ -259,24 +259,24 @@ function Devices() {
       <div className={`${PANEL} p-[16px] sm:p-[28px] md:p-[36px] flex flex-col gap-[20px] sm:gap-[28px]`}>
         <div className="flex flex-wrap gap-[6px] sm:gap-[8px]">
           {["Account", "Devices & connections", "System", "Play & social", "Apps", "Accessibility"].map((c) => (
-            <span key={c} className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] bg-white rounded-full px-[12px] py-[6px] tracking-[0.42px]">{c}</span>
+            <span key={c} className="font-['Work_Sans'] text-text text-[11px] sm:text-[12px] bg-bg rounded-full px-[12px] py-[6px] tracking-[0.42px]">{c}</span>
           ))}
         </div>
         <div className="grid grid-cols-5 gap-[12px] sm:gap-[16px] md:gap-[24px]">
           {devices.map((d) => (
             <div key={d.h} className="flex flex-col items-center gap-[8px] sm:gap-[10px]">
-              <span aria-hidden className="w-full aspect-[4/3] rounded-[10px] sm:rounded-[14px] bg-white flex items-center justify-center text-[#8c8c8c]">
+              <span aria-hidden className="w-full aspect-[4/3] rounded-[10px] sm:rounded-[14px] bg-bg flex items-center justify-center text-text-soft">
                 <d.icon className="size-[20px] sm:size-[30px]" strokeWidth={1.25} />
               </span>
-              <span className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] tracking-[0.42px] text-center leading-[1.2]">{d.h}</span>
+              <span className="font-['Work_Sans'] text-text-muted text-[11px] sm:text-[12px] tracking-[0.42px] text-center leading-[1.2]">{d.h}</span>
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-[8px] sm:gap-[10px] pt-[16px] sm:pt-[20px] border-t border-[#ececec]">
-          <span className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] tracking-[0.42px] mr-[4px]">Every device supports the inputs it has:</span>
+        <div className="flex flex-wrap items-center gap-[8px] sm:gap-[10px] pt-[16px] sm:pt-[20px] border-t border-border">
+          <span className="font-['Work_Sans'] text-text-muted text-[11px] sm:text-[12px] tracking-[0.42px] mr-[4px]">Every device supports the inputs it has:</span>
           {inputs.map((i) => (
-            <span key={i.h} className="inline-flex items-center gap-[6px] font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] bg-white rounded-full pl-[10px] pr-[12px] py-[6px] tracking-[0.42px]">
-              <i.icon className="size-[14px] text-[#8c8c8c]" strokeWidth={1.5} aria-hidden />{i.h}
+            <span key={i.h} className="inline-flex items-center gap-[6px] font-['Work_Sans'] text-text text-[11px] sm:text-[12px] bg-bg rounded-full pl-[10px] pr-[12px] py-[6px] tracking-[0.42px]">
+              <i.icon className="size-[14px] text-text-soft" strokeWidth={1.5} aria-hidden />{i.h}
             </span>
           ))}
         </div>
@@ -380,10 +380,10 @@ function Scenarios() {
           <div key={s.who} className={`${PANEL} ${s.span ?? ''} p-[18px] sm:p-[22px] md:p-[26px] flex flex-col gap-[16px] sm:gap-[32px] justify-between`}>
             <div className="flex items-center gap-[10px]">
               <Icon icon={s.icon} tone="white" />
-              <span className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px]">{s.who}</span>
+              <span className="font-['Work_Sans'] text-text text-[11px] sm:text-[12px] tracking-[0.42px]">{s.who}</span>
             </div>
             {s.media && <div className="flex-1 flex items-center justify-center w-full">{s.media}</div>}
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[1.35] tracking-[0.42px]">{s.text}</p>
+            <p className="font-['Work_Sans'] text-text text-[14px] sm:text-[16px] md:text-[18px] leading-[1.35] tracking-[0.42px]">{s.text}</p>
           </div>
         ))}
       </div>
@@ -400,8 +400,8 @@ function Workflow() {
       <div className="flex flex-wrap items-center gap-x-[6px] gap-y-[8px]">
         {steps.map((st, i) => (
           <div key={st} className="flex items-center gap-[6px]">
-            <span className={`font-['Work_Sans'] text-[11px] sm:text-[12px] md:text-[14px] tracking-[0.42px] rounded-full px-[12px] py-[6px] ${accent ? 'bg-[#e9f2ec] text-[#4f6a58]' : 'bg-white text-[#767676]'}`}>{st}</span>
-            {i < steps.length - 1 && <span className="text-[#b5b5b5] text-[12px]" aria-hidden>→</span>}
+            <span className={`font-['Work_Sans'] text-[11px] sm:text-[12px] md:text-[14px] tracking-[0.42px] rounded-full px-[12px] py-[6px] ${accent ? 'bg-[#e9f2ec] text-[#4f6a58]' : 'bg-bg text-text-muted'}`}>{st}</span>
+            {i < steps.length - 1 && <span className="text-icon text-[12px]" aria-hidden>→</span>}
           </div>
         ))}
       </div>
@@ -447,9 +447,9 @@ function Learnings() {
       <Head label="Overall learnings" title="Three takeaways." />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full font-['Work_Sans'] tracking-[0.42px]">
         {learn.map((l) => (
-          <div key={l.h} className="flex flex-col gap-[12px] sm:gap-[16px] border-t border-[#ebebeb] pt-[16px] sm:pt-[20px]">
+          <div key={l.h} className="flex flex-col gap-[12px] sm:gap-[16px] border-t border-border pt-[16px] sm:pt-[20px]">
             <Icon icon={l.icon} />
-            <p role="heading" aria-level={3} className="leading-[1.25] text-[#666] text-[14px] sm:text-[16px] md:text-[18px]">{l.h}</p>
+            <p role="heading" aria-level={3} className="leading-[1.25] text-text text-[14px] sm:text-[16px] md:text-[18px]">{l.h}</p>
             <p className={BODY}>{l.t}</p>
           </div>
         ))}
@@ -462,15 +462,15 @@ function Learnings() {
 function PressLink({ outlet, title, snippet, url }: { outlet: string; title: string; snippet: string; url: string }) {
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className="group block w-full">
-      <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-[#ebebeb] group-hover:opacity-70 transition-opacity">
+      <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-border group-hover:opacity-70 transition-opacity">
         <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[14px] not-italic tracking-[0.42px]">{outlet}</p>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#767676] shrink-0">
+          <p className="font-['Work_Sans'] text-text text-[11px] sm:text-[12px] md:text-[14px] not-italic tracking-[0.42px]">{outlet}</p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-muted shrink-0">
             <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] md:text-[18px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
-        <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
+        <p className="font-['Work_Sans'] text-text-muted text-[12px] sm:text-[14px] md:text-[18px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
+        <p className="font-['Work_Sans'] text-text-muted text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
       </div>
     </a>
   );
@@ -505,7 +505,7 @@ function Reception() {
         <p role="heading" aria-level={2} className={BIG}>Coverage of the redesigned Xbox app</p>
         <p className={`${BODY} min-w-full w-[min-content] whitespace-pre-wrap`}>The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign, and the reorganized Settings was described as an improvement in their write-ups.</p>
       </div>
-      <div className="w-full border-t border-[#ebebeb]">
+      <div className="w-full border-t border-border">
         {pressLinks.map((link, i) => (
           <PressLink key={i} {...link} />
         ))}
@@ -526,7 +526,7 @@ export function SettingsRedesignPopup({ isOpen }: SettingsRedesignPopupProps) {
     <motion.div className="content-stretch flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] items-end w-full max-w-[900px] mx-auto pb-[32px] sm:pb-[36px] md:pb-[40px]">
       <Reveal><Header /></Reveal>
 
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Redesigning Xbox Settings across every device</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Redesigning Xbox Settings across every device</p>
 
       <Reveal><Hero /></Reveal>
 

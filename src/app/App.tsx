@@ -216,14 +216,14 @@ export default function App() {
 
   return (
     <div
-      className="relative w-full h-dvh bg-[#f0f0f0] overflow-hidden flex items-center justify-center cursor-default"
+      className="relative w-full h-dvh bg-surface-strong overflow-hidden flex items-center justify-center cursor-default"
     >
       <PuddingCursor active={!isPopupOpen} />
 
       {/* Main Card */}
       <motion.div
         layout
-        className="relative w-[95vw] sm:w-[90vw] max-w-[1829px] h-[95dvh] sm:h-[90dvh] max-h-[972px] bg-white rounded-[12px] sm:rounded-[20px] shadow-[0px_4px_27.1px_2px_rgba(200,200,200,0.12)] isolate" style={{ overflow: "clip" }} 
+        className="relative w-[95vw] sm:w-[90vw] max-w-[1829px] h-[95dvh] sm:h-[90dvh] max-h-[972px] bg-bg rounded-[12px] sm:rounded-[20px] shadow-card isolate" style={{ overflow: "clip" }} 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
@@ -232,7 +232,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => { const to = document.querySelector<HTMLElement>(isPopupOpen ? '[data-page-title]' : '[data-projects]'); to?.scrollIntoView({ block: isPopupOpen ? 'nearest' : 'center', behavior: 'instant' as ScrollBehavior }); quietFocus(to); }}
-          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-[60] focus-visible:top-[40px] focus-visible:left-[24px] focus-visible:px-[16px] focus-visible:py-[11px] rounded-[60px] border border-[#e5e5e5] bg-white font-['Work_Sans'] text-[#686868] text-[14px] tracking-wide focus-visible:outline-2 focus-visible:outline-[#767676]"
+          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-[60] focus-visible:top-[40px] focus-visible:left-[24px] focus-visible:px-[16px] focus-visible:py-[11px] rounded-[60px] border border-border bg-bg font-['Work_Sans'] text-text text-[14px] tracking-wide focus-visible:outline-2 focus-visible:outline-text-muted"
         >
           {isPopupOpen ? 'Skip to case study' : 'Skip to projects'}
         </button>
@@ -277,13 +277,13 @@ export default function App() {
                 )}
 
                 {/* Section 2 — Work list */}
-                <div className="relative bg-white min-h-[90vh] z-20">
+                <div className="relative bg-bg min-h-[90vh] z-20">
                   <WorkSection isVisible={workSectionRevealed} onPopupChange={setIsPopupOpen} />
                 </div>
                 </main>
 
                 {/* Footer: just the end of the page */}
-                <div className="relative bg-white w-full h-[95dvh] sm:h-[90dvh] max-h-[972px]">
+                <div className="relative bg-bg w-full h-[95dvh] sm:h-[90dvh] max-h-[972px]">
                   <FooterLinks onTop={handleScrollToTop} isRevealed={footerRevealed} onReach={() => goTo('contact')} />
                 </div>
               </motion.div>

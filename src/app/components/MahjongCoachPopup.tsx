@@ -30,10 +30,10 @@ import baChatA from '../../assets/ba_chat_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
-const BIG = "leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
-const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
-const PANEL = "bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
+const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] tracking-[0.42px]";
+const BIG = "leading-[normal] min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-text-muted text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
+const PANEL = "bg-surface-subtle rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
 const IMG = "block w-full h-auto rounded-[10px] sm:rounded-[14px]";
 const FONT = "font-['Work_Sans'] tracking-[0.42px]";
 
@@ -47,7 +47,7 @@ function Head({ label, title }: { label: string; title: string }) {
 }
 function Icon({ icon: I }: { icon: LucideIcon }) {
   return (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] bg-[#f1f1f1] text-[#8c8c8c]">
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] size-[34px] sm:size-[40px] bg-surface-strong text-text-soft">
       <I className="size-[17px] sm:size-[20px]" strokeWidth={1.5} />
     </span>
   );
@@ -60,9 +60,9 @@ function Section({ children }: { children: React.ReactNode }) {
 function Frame() {
   return (
     <div className="flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className={`${FONT} flex items-center gap-[8px] leading-[normal] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]`}>Shipped · ongoing</p>
-      <div className="h-px bg-[#989898] flex-1 hidden sm:block" />
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className={`${FONT} leading-[normal] text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]`}>Mahjong coach</p>
+      <p className={`${FONT} flex items-center gap-[8px] leading-[normal] text-text-muted text-[12px] sm:text-[14px] md:text-[16px]`}>Shipped · ongoing</p>
+      <div className="h-px bg-icon flex-1 hidden sm:block" />
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className={`${FONT} leading-[normal] text-text-muted text-[12px] sm:text-[14px] md:text-[16px]`}>Mahjong coach</p>
     </div>
   );
 }
@@ -76,11 +76,11 @@ function CornerNotch({ hovered }: { hovered: boolean }) {
   const filletLeft = 'radial-gradient(circle at 2px 0, transparent calc(var(--r) - 1px), #fff calc(var(--r) - 0.3px))';
   return (
     <div aria-hidden="true" className="pointer-events-none">
-      <div className="absolute right-[-1px] bottom-[-1px] bg-white" style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}>
+      <div className="absolute right-[-1px] bottom-[-1px] bg-bg" style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}>
         <motion.div className="absolute inset-0 flex items-center justify-center" animate={{ rotate: hovered && !reduceMotion ? 45 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
           <svg className="size-[24px] md:size-[28px]" fill="none" viewBox="0 0 60 60">
-            <path d="M17.5 42.5L42.5 17.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
-            <path d="M17.5 17.5H42.5V42.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+            <path d="M17.5 42.5L42.5 17.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+            <path d="M17.5 17.5H42.5V42.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
           </svg>
         </motion.div>
       </div>
@@ -95,7 +95,7 @@ function Hero() {
   const [hovered, setHovered] = useState(false);
   const [live, setLive] = useState(false);
   return (
-    <div className="relative isolate overflow-hidden w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px]">
+    <div className="relative isolate overflow-hidden w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-surface box-border [--t:44px] [--r:12px] sm:[--r:16px] md:[--t:52px] md:[--r:20px]">
       <div className="p-[10px] sm:p-[14px] md:p-[18px] pb-0">
         <div className="relative w-full h-[560px] sm:h-auto sm:aspect-[16/10] overflow-hidden rounded-[10px] sm:rounded-[14px] bg-[#f2ebdb]">
           <img src={gameShot} alt="The Mahjong coach table: three bots, the discard pond, your hand with the coach's pick tagged, and the coach's tips on the right" className="absolute inset-0 size-full object-cover object-top" width={1600} height={1000} loading="eager" />
@@ -105,7 +105,7 @@ function Hero() {
           ) : (
             <button type="button" onClick={() => setLive(true)} aria-label="Play it here: the Mahjong coach, in this page"
               className="absolute inset-0 grid place-items-center bg-black/10 hover:bg-black/15 transition-colors cursor-pointer">
-              <span className="inline-flex items-center gap-[8px] rounded-full bg-white px-[18px] py-[10px] text-[#666] text-[14px] sm:text-[14px] shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-[0.42px]">
+              <span className="inline-flex items-center gap-[8px] rounded-full bg-bg px-[18px] py-[10px] text-text text-[14px] sm:text-[14px] shadow-[0_2px_12px_rgba(0,0,0,.18)] font-['Work_Sans'] tracking-[0.42px]">
                 <Play className="size-[16px]" strokeWidth={2} fill="currentColor" />Play it here
               </span>
             </button>
@@ -113,12 +113,12 @@ function Hero() {
         </div>
       </div>
       <div className="flex items-center pl-[14px] sm:pl-[18px] md:pl-[22px] pr-[calc(var(--t)+12px)] font-['Work_Sans'] tracking-[0.42px]" style={{ height: 'var(--t)' }}>
-        <span className="text-[#8c8c8c] text-[11px] sm:text-[12px] md:text-[14px] leading-[normal]">Playable demo. Start it here, or open it full page.</span>
+        <span className="text-text-soft text-[11px] sm:text-[12px] md:text-[14px] leading-[normal]">Playable demo. Start it here, or open it full page.</span>
       </div>
       <CornerNotch hovered={hovered} />
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the Mahjong coach full page (opens in a new tab)"
         onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)}
-        className="absolute right-0 bottom-0 z-10 rounded-tl-[var(--r)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4a4a4a]" style={{ width: 'var(--t)', height: 'var(--t)' }} />
+        className="absolute right-0 bottom-0 z-10 rounded-tl-[var(--r)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" style={{ width: 'var(--t)', height: 'var(--t)' }} />
     </div>
   );
 }
@@ -151,18 +151,18 @@ function Overview() {
         <div className={`grid grid-cols-1 sm:grid-cols-2 ${FONT} gap-x-[24px] md:gap-x-[32px] gap-y-[20px] sm:gap-y-[24px] items-start leading-[normal] text-[12px] sm:text-[14px] md:text-[16px] lg:w-[360px]`}>
           {meta.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px]">
-              <p className="text-[#666]">{k}</p>
-              <p className="text-[#767676]">{v}</p>
+              <p className="text-text">{k}</p>
+              <p className="text-text-muted">{v}</p>
             </div>
           ))}
         </div>
       </div>
-      <div className={`grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] ${FONT}`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-border pt-[20px] sm:pt-[24px] ${FONT}`}>
         {items.map((i) => (
           <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[14px] ${FONT}`}>
             <Icon icon={i.icon} />
-            <p role="heading" aria-level={3} className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
-            <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.t}</p>
+            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
+            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.t}</p>
           </div>
         ))}
       </div>
@@ -188,8 +188,8 @@ function Process() {
         {steps.map((s) => (
           <div key={s.h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[10px] sm:gap-[12px] ${FONT}`}>
             <Icon icon={s.icon} />
-            <p role="heading" aria-level={3} className="text-[#666] text-[14px] sm:text-[16px] leading-[normal]">{s.h}</p>
-            <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{s.t}</p>
+            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal]">{s.h}</p>
+            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{s.t}</p>
           </div>
         ))}
       </div>
@@ -210,8 +210,8 @@ function Sw({ s }: { s: (typeof SWATCHES)[number] }) {
     <div className="flex flex-col gap-[8px] min-w-0">
       <div className="h-[56px] sm:h-[72px] rounded-[10px] sm:rounded-[12px] border border-[#00000010]" style={{ background: s.hex }} />
       <div className={`${FONT} flex flex-col gap-[2px]`}>
-        <p className="text-[#666] text-[12px] sm:text-[14px] leading-[normal]">{s.name}</p>
-        <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] leading-[normal]">{s.hex} · {s.use}</p>
+        <p className="text-text text-[12px] sm:text-[14px] leading-[normal]">{s.name}</p>
+        <p className="text-text-soft text-[11px] sm:text-[12px] leading-[normal]">{s.hex} · {s.use}</p>
       </div>
     </div>
   );
@@ -319,7 +319,7 @@ function DesignSystem() {
             <p className={`${BODY} w-full`}>A 4px grid with four steps. One exception is documented: 20px above the hand so a lifted tile and its coach tag aren't clipped.</p>
             <div className="flex items-end gap-[16px]">
               {steps.map((s) => (
-                <div key={s} className={`flex flex-col items-center gap-[6px] ${FONT} text-[#8c8c8c] text-[12px]`}>
+                <div key={s} className={`flex flex-col items-center gap-[6px] ${FONT} text-text-soft text-[12px]`}>
                   <span className="block bg-[#1f6e4a] rounded-[3px]" style={{ width: s * 2, height: s * 2 }} />{s}
                 </div>
               ))}
@@ -347,8 +347,8 @@ function DesignSystem() {
       <div className={`grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full`}>
         {rules.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[6px] ${FONT}`}>
-            <p className="text-[#666] text-[14px] sm:text-[16px] leading-[normal]">{h}</p>
-            <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{t}</p>
+            <p className="text-text text-[14px] sm:text-[16px] leading-[normal]">{h}</p>
+            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{t}</p>
           </div>
         ))}
       </div>
@@ -397,8 +397,8 @@ function Why() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {QUOTES.map(([q, src]) => (
           <figure key={q} className={`${PANEL} p-[16px] sm:p-[20px] m-0 flex flex-col justify-between gap-[12px] ${FONT}`}>
-            <blockquote className="m-0 text-[#666] text-[14px] sm:text-[14px] leading-[22px] sm:leading-[24px]">“{q}”</blockquote>
-            <figcaption className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px]">{src}</figcaption>
+            <blockquote className="m-0 text-text text-[14px] sm:text-[14px] leading-[22px] sm:leading-[24px]">“{q}”</blockquote>
+            <figcaption className="text-text text-[11px] sm:text-[12px] tracking-[0.42px]">{src}</figcaption>
           </figure>
         ))}
       </div>
@@ -407,17 +407,17 @@ function Why() {
         <p className={`${BODY} w-full`}>A few web apps already teach Hong Kong style. From my own review of them, they leave the same gaps.</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
           {COMPS.map((c) => (
-            <figure key={c.source} className={`${PANEL} bg-[#f6f6f6] p-[10px] sm:p-[12px] m-0 flex flex-col gap-[8px] ${FONT}`}>
+            <figure key={c.source} className={`${PANEL} bg-surface p-[10px] sm:p-[12px] m-0 flex flex-col gap-[8px] ${FONT}`}>
               <img src={c.src} alt={c.alt} className="block w-full h-auto rounded-[10px]" loading="lazy" />
-              <figcaption className="text-[#767676] text-[11px] sm:text-[12px] px-[2px]"><span className="text-[#8c8c8c] tracking-[0.42px] text-[11px] sm:text-[11px]">{c.source}</span><br />{c.caption}</figcaption>
+              <figcaption className="text-text-muted text-[11px] sm:text-[12px] px-[2px]"><span className="text-text-soft tracking-[0.42px] text-[11px] sm:text-[11px]">{c.source}</span><br />{c.caption}</figcaption>
             </figure>
           ))}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
           {GAPS.map(([h, t]) => (
             <div key={h} className={`${PANEL} p-[14px] sm:p-[18px] flex flex-col gap-[6px] ${FONT}`}>
-              <p className="m-0 text-[#666] text-[14px] sm:text-[14px] leading-[normal]">{h}</p>
-              <p className="m-0 text-[#767676] text-[12px] sm:text-[12px] leading-[18px] sm:leading-[20px]">{t}</p>
+              <p className="m-0 text-text text-[14px] sm:text-[14px] leading-[normal]">{h}</p>
+              <p className="m-0 text-text-muted text-[12px] sm:text-[12px] leading-[18px] sm:leading-[20px]">{t}</p>
             </div>
           ))}
         </div>
@@ -467,14 +467,14 @@ function Decisions() {
           <div key={i.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex ${i.img ? 'flex-col md:flex-row md:col-span-2 gap-[16px] md:gap-[24px] md:items-center' : `flex-col gap-[12px] sm:gap-[14px] ${i.wide ? 'md:col-span-2' : ''}`} ${FONT}`}>
             <div className={`flex flex-col gap-[12px] sm:gap-[14px] ${i.img ? 'md:w-[38%] shrink-0' : ''}`}>
               <Icon icon={i.icon} />
-              <p role="heading" aria-level={3} className="text-[#666] text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
+              <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] md:text-[18px] leading-[normal] m-0">{i.h}</p>
               <div className="flex flex-col gap-[4px]">
-                <p className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">What I changed</p>
-                <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.change}</p>
+                <p className="text-text text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">What I changed</p>
+                <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.change}</p>
               </div>
               <div className="flex flex-col gap-[4px]">
-                <p className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">Why</p>
-                <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.why}</p>
+                <p className="text-text text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal] m-0">Why</p>
+                <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] md:leading-[22px] m-0">{i.why}</p>
               </div>
             </div>
             {i.img && (
@@ -496,19 +496,19 @@ function Logo({ name }: { name: string }) {
   if (!l && img) {
     return (
       <div className={`flex flex-col items-center gap-[8px] ${FONT}`} title={name}>
-        <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-white">
+        <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-bg">
           <img src={img} alt={name} className="size-[28px] sm:size-[32px] object-contain" />
         </span>
-        <span className="text-[#767676] text-[11px] sm:text-[12px] leading-[normal] text-center">{name}</span>
+        <span className="text-text-muted text-[11px] sm:text-[12px] leading-[normal] text-center">{name}</span>
       </div>
     );
   }
   return (
     <div className={`flex flex-col items-center gap-[8px] ${FONT}`} title={name}>
-      <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-white">
+      <span className="inline-flex size-[56px] sm:size-[64px] items-center justify-center rounded-[14px] bg-bg">
         <svg viewBox="0 0 24 24" role="img" aria-label={name} className="size-[28px] sm:size-[32px]" fill={l.hex === '#000000' ? '#1a1a1a' : l.hex}><path d={l.path} /></svg>
       </span>
-      <span className="text-[#767676] text-[11px] sm:text-[12px] leading-[normal] text-center">{name}</span>
+      <span className="text-text-muted text-[11px] sm:text-[12px] leading-[normal] text-center">{name}</span>
     </div>
   );
 }
@@ -527,11 +527,11 @@ function Stack() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {groups.map((g) => (
           <div key={g.h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[14px] ${FONT} ${g.logos.length > 3 ? 'sm:col-span-2' : ''}`}>
-            <p role="heading" aria-level={3} className="text-[#666] text-[14px] sm:text-[16px] leading-[normal] m-0">{g.h}</p>
+            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal] m-0">{g.h}</p>
             <div className="flex flex-wrap gap-x-[16px] sm:gap-x-[22px] gap-y-[14px]">
               {g.logos.map((n) => <Logo key={n} name={n} />)}
             </div>
-            {g.note && <p className="m-0 text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{g.note}</p>}
+            {g.note && <p className="m-0 text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{g.note}</p>}
           </div>
         ))}
       </div>
@@ -594,8 +594,8 @@ function Prompts() {
       <div className="flex flex-col gap-[12px] w-full">
         {MORE.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[10px] ${FONT}`}>
-            <p className="text-[#666] text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal]">{h}</p>
-            <p className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px] leading-[20px] sm:leading-[22px] md:leading-[24px]">“{t}”</p>
+            <p className="text-text text-[11px] sm:text-[12px] tracking-[0.42px] leading-[normal]">{h}</p>
+            <p className="text-text text-[12px] sm:text-[14px] md:text-[16px] leading-[20px] sm:leading-[22px] md:leading-[24px]">“{t}”</p>
           </div>
         ))}
       </div>
@@ -618,15 +618,15 @@ function Next() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {rows.map(([h, t]) => (
           <div key={h} className={`${PANEL} p-[16px] sm:p-[20px] flex flex-col gap-[6px] ${FONT}`}>
-            <p role="heading" aria-level={3} className="text-[#666] text-[14px] sm:text-[16px] leading-[normal] m-0">{h}</p>
-            <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] m-0">{t}</p>
+            <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal] m-0">{h}</p>
+            <p className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px] m-0">{t}</p>
           </div>
         ))}
         <div className={`${PANEL} p-[16px] sm:p-[20px] sm:col-span-2 flex flex-col gap-[12px] ${FONT}`}>
-          <p role="heading" aria-level={3} className="text-[#666] text-[14px] sm:text-[16px] leading-[normal] m-0">What to build</p>
-          <ul className="m-0 pl-[20px] flex flex-col gap-[6px] list-disc marker:text-[#8c8c8c]">
+          <p role="heading" aria-level={3} className="text-text text-[14px] sm:text-[16px] leading-[normal] m-0">What to build</p>
+          <ul className="m-0 pl-[20px] flex flex-col gap-[6px] list-disc marker:text-text-soft">
             {build.map((t) => (
-              <li key={t} className="text-[#767676] text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{t}</li>
+              <li key={t} className="text-text-muted text-[12px] sm:text-[14px] leading-[18px] sm:leading-[20px]">{t}</li>
             ))}
           </ul>
         </div>

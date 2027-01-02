@@ -171,7 +171,7 @@ function CornerNotch() {
   return (
     <div aria-hidden="true" className="pointer-events-none">
       <div
-        className="absolute right-[-1px] bottom-[-1px] bg-white"
+        className="absolute right-[-1px] bottom-[-1px] bg-bg"
         style={{ width: 'calc(var(--t) + 2px)', height: 'calc(var(--t) + 2px)', borderTopLeftRadius: 'var(--r)' }}
       >
         <motion.div
@@ -180,8 +180,8 @@ function CornerNotch() {
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >
           <svg className="size-[24px] md:size-[28px]" fill="none" viewBox="0 0 60 60">
-            <path d="M17.5 42.5L42.5 17.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
-            <path d="M17.5 17.5H42.5V42.5" stroke="#8c8c8c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+            <path d="M17.5 42.5L42.5 17.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
+            <path d="M17.5 17.5H42.5V42.5" stroke="var(--color-text-soft)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" />
           </svg>
         </motion.div>
       </div>
@@ -206,15 +206,15 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
       }`}
     >
       {/* Text (not a link) */}
-      <div className="lg:flex-[5] min-w-0 rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[18px] md:p-[24px] flex flex-col justify-between gap-[20px] font-['Work_Sans']">
-        <span className="text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">
+      <div className="lg:flex-[5] min-w-0 rounded-[16px] md:rounded-[20px] bg-surface p-[18px] md:p-[24px] flex flex-col justify-between gap-[20px] font-['Work_Sans']">
+        <span className="text-[11px] md:text-[12px] tracking-[0.06em] text-text">
           {project.label}
         </span>
         <div>
-          <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b]">
+          <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.2] tracking-[-0.01em] text-text">
             {project.title}
           </p>
-          <p className="mt-[8px] md:mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#5a5a5a]">
+          <p className="mt-[8px] md:mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-text-strong">
             {project.description}
           </p>
         </div>
@@ -231,7 +231,7 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
           e.preventDefault();
           onOpen();
         }}
-        className="group relative block lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a]"
+        className="group relative block lg:flex-[7] min-w-0 aspect-[16/10] md:aspect-[2/1] lg:aspect-auto overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] [--t:50px] [--r:16px] md:[--t:60px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {/* Resting glass: drifts slowly on hover */}
         <div
@@ -285,7 +285,7 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
         e.preventDefault();
         onOpen();
       }}
-      className="group relative flex flex-col gap-[10px] md:gap-[12px] overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[8px] md:p-[10px] font-['Work_Sans'] min-w-0 [--t:44px] [--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a4a4a]"
+      className="group relative flex flex-col gap-[10px] md:gap-[12px] overflow-hidden isolate cursor-pointer rounded-[16px] md:rounded-[20px] bg-surface p-[8px] md:p-[10px] font-['Work_Sans'] min-w-0 [--t:44px] [--r:16px] md:[--t:52px] md:[--r:20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <div className="relative aspect-[16/10] overflow-hidden isolate rounded-[10px] md:rounded-[14px]">
         <div
@@ -311,9 +311,9 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
         </div>
       </div>
       <div className="px-[6px] pt-[2px] pb-[8px] md:px-[8px] md:pb-[10px] pr-[52px] md:pr-[64px] min-h-[68px] md:min-h-[84px] flex flex-col gap-[4px]">
-        <span className="flex items-center gap-[6px] text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.label}</span>
-        <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-[#6b6b6b]">{project.title}</p>
-        {project.problem && <p className="mt-[2px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#6b6b6b]">{project.problem}</p>}
+        <span className="flex items-center gap-[6px] text-[11px] md:text-[12px] tracking-[0.06em] text-text">{project.label}</span>
+        <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-text">{project.title}</p>
+        {project.problem && <p className="mt-[2px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-text">{project.problem}</p>}
       </div>
       <CornerNotch />
     </motion.a>
@@ -414,7 +414,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         <div className="w-full max-w-[900px] mx-auto pt-[36px] sm:pt-0">
           <button
             onClick={closeCase}
-            className="group flex items-center gap-[8px] mb-[24px] sm:mb-[32px] font-['Work_Sans'] text-[#767676] text-[14px] sm:text-[16px] md:text-[18px] hover:opacity-70 transition-opacity cursor-pointer"
+            className="group flex items-center gap-[8px] mb-[24px] sm:mb-[32px] font-['Work_Sans'] text-text-muted text-[14px] sm:text-[16px] md:text-[18px] hover:opacity-70 transition-opacity cursor-pointer"
           >
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-[2px]">
               <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -440,7 +440,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <p role="heading" aria-level={2} tabIndex={-1} data-projects="" className="font-['Work_Sans'] leading-[normal] not-italic text-[#8c8c8c] text-[60px] sm:text-[90px] md:text-[128px] w-full">
+        <p role="heading" aria-level={2} tabIndex={-1} data-projects="" className="font-['Work_Sans'] leading-[normal] not-italic text-text-soft text-[60px] sm:text-[90px] md:text-[128px] w-full">
           Index
         </p>
       </motion.div>
@@ -486,7 +486,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
 
 export function WorkSection({ isVisible, onPopupChange }: { isVisible: boolean; onPopupChange: (isOpen: boolean) => void }) {
   return (
-    <div className="w-full relative px-[24px] sm:px-[40px] md:px-[60px] pb-[60px] sm:pb-[80px] md:pb-[100px] pt-[80px] sm:pt-[100px] md:pt-[120px] bg-white rounded-t-[20px]">
+    <div className="w-full relative px-[24px] sm:px-[40px] md:px-[60px] pb-[60px] sm:pb-[80px] md:pb-[100px] pt-[80px] sm:pt-[100px] md:pt-[120px] bg-bg rounded-t-[20px]">
       <WorkContent isVisible={isVisible} onPopupChange={onPopupChange} />
     </div>
   );

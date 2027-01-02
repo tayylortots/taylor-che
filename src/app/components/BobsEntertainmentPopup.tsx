@@ -9,15 +9,15 @@ import { useEffect } from 'react';
 function Frame() {
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Exhibit piece</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Exhibit piece</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 734 1">
-            <line stroke="#989898" x2="734" y1="0.5" y2="0.5" />
+            <line stroke="var(--color-icon)" x2="734" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Bobs Entertainment</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Bobs Entertainment</p>
     </div>
   );
 }
@@ -34,9 +34,9 @@ function ExternalLink() {
     >
       <svg aria-hidden="true" className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
         <g>
-          <path d={svgPaths.p1f4c3d00} stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-          <path d="M15 3H21V9" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-          <path d="M10 14L21 3" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+          <path d={svgPaths.p1f4c3d00} stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+          <path d="M15 3H21V9" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+          <path d="M10 14L21 3" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
         </g>
       </svg>
     </a>
@@ -46,7 +46,7 @@ function ExternalLink() {
 function Frame4() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] sm:gap-[40px] md:gap-[48px] items-start justify-center relative shrink-0">
-      <div className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[13px] sm:text-[14px] md:text-[16px] whitespace-nowrap">
+      <div className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[13px] sm:text-[14px] md:text-[16px] whitespace-nowrap">
         <p className="mb-0">Bobs Entertainment.</p>
         <p className="mb-0">Web, projection, graphic, video.</p>
         <p>2024.</p>
@@ -160,7 +160,7 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[85vw] sm:w-[85vw] max-w-[900px] h-[55vh] sm:h-[85vh]"
           >
-            <div className="bg-white h-full content-stretch flex flex-col items-start relative rounded-[20px] sm:rounded-[30px] md:rounded-[40px]">
+            <div className="bg-bg h-full content-stretch flex flex-col items-start relative rounded-[20px] sm:rounded-[30px] md:rounded-[40px]">
               <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-[20px] sm:rounded-[30px] md:rounded-[40px] shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
               
               {/* Fixed header section */}
@@ -214,9 +214,9 @@ export function BobsEntertainmentPopup({ isOpen, onClose, inline = false }: Bobs
               >
                 <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 28">
                   <g>
-                    <rect fill="#F0F0F0" height="28" rx="14" width="28" />
-                    <path d="M19 9L9 19" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                    <path d="M9 9L19 19" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                    <rect fill="var(--color-surface-strong)" height="28" rx="14" width="28" />
+                    <path d="M19 9L9 19" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                    <path d="M9 9L19 19" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
                   </g>
                 </svg>
               </button>

@@ -23,7 +23,7 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
         data-menu
         role="navigation"
         aria-label="Main"
-        className="flex gap-[4px] items-center justify-center p-[5px] relative rounded-[60px] border border-[#e5e5e5] bg-white/50 backdrop-blur-sm"
+        className="flex gap-[4px] items-center justify-center p-[5px] relative rounded-[60px] border border-border bg-bg/50 backdrop-blur-sm"
         style={{
           backgroundImage: "linear-gradient(100.227deg, rgba(255, 255, 255, 0.2) 8.6627%, rgba(255, 255, 255, 0) 105.84%)"
         }}
@@ -87,7 +87,7 @@ function SmallBubble({ on }: { on: boolean }) {
       </defs>
       {on
         ? <path ref={path} d={STILL} stroke="url(#switch-sheen)" strokeWidth="1.25" />
-        : <path d="M3.63 6.80C2.56 3.76 3.76 2.56 6.80 3.63L14.86 6.47C17.55 7.42 17.62 8.75 15.04 9.97L13.95 10.49C12.49 11.18 11.18 12.49 10.49 13.95L9.97 15.04C8.75 17.62 7.42 17.55 6.47 14.86Z" stroke="#949494" strokeWidth="1.25" strokeLinejoin="round" />}
+        : <path d="M3.63 6.80C2.56 3.76 3.76 2.56 6.80 3.63L14.86 6.47C17.55 7.42 17.62 8.75 15.04 9.97L13.95 10.49C12.49 11.18 11.18 12.49 10.49 13.95L9.97 15.04C8.75 17.62 7.42 17.55 6.47 14.86Z" stroke="var(--color-icon)" strokeWidth="1.25" strokeLinejoin="round" />}
     </svg>
   );
 }
@@ -104,7 +104,7 @@ function CursorSwitch() {
       aria-pressed={on}
       title={on ? 'Turn bubble cursor off' : 'Turn bubble cursor on'}
       onClick={() => { bubbleCursor.set(!on); setOn(!on); }}
-      className="absolute left-full top-0 ml-[14px] h-full aspect-square rounded-full border border-[#e5e5e5] bg-white/50 hover:bg-[#f5f5f5] backdrop-blur-sm transition-colors duration-300 cursor-pointer hidden [@media(hover:hover)_and_(pointer:fine)]:flex items-center justify-center p-0"
+      className="absolute left-full top-0 ml-[14px] h-full aspect-square rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm transition-colors duration-300 cursor-pointer hidden [@media(hover:hover)_and_(pointer:fine)]:flex items-center justify-center p-0"
     >
       <SmallBubble on={on} />
     </button>
@@ -120,12 +120,12 @@ function NavItem({ label, isActive, onClick }: { label: string; isActive: boolea
       className={`
         relative px-[16px] py-[7px] rounded-[60px] after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[7px] transition-all duration-300 cursor-pointer
         ${isActive
-          ? 'bg-[#efefef] shadow-[inset_1px_-2px_11.2px_0px_rgba(0,0,0,0.04)]'
-          : 'hover:bg-[#f5f5f5] bg-transparent'
+          ? 'bg-surface-strong shadow-inset'
+          : 'hover:bg-surface bg-transparent'
         }
       `}
     >
-      <span className={`font-['Work_Sans'] block leading-[normal] not-italic text-[14px] tracking-wide ${isActive ? 'text-[#686868]' : 'text-[#767676]'}`}>
+      <span className={`font-['Work_Sans'] block leading-[normal] not-italic text-[14px] tracking-wide ${isActive ? 'text-text' : 'text-text-muted'}`}>
         {label}
       </span>
     </button>

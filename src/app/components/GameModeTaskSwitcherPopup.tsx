@@ -17,15 +17,15 @@ import similarImg from "../../assets/ts_similar.webp";
 function Header() {
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[8px] sm:gap-[12px] items-start sm:items-center relative shrink-0 w-full">
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 675 1">
-            <line stroke="#989898" x2="675" y1="0.5" y2="0.5" />
+            <line stroke="var(--color-icon)" x2="675" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">ROG Xbox Ally</p>
+      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px]">ROG Xbox Ally</p>
     </div>
   );
 }
@@ -43,18 +43,18 @@ function OverviewOutcome() {
     <div className="content-stretch flex flex-col sm:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
       <div className="content-stretch flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] items-start justify-center relative w-full sm:flex-[1_0_0]">
         <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
-          <p role="heading" aria-level={2} className="leading-[normal] relative shrink-0 text-[#666]">Overview</p>
-          <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#767676] w-full">As the first designer to bridge the Xbox and Windows teams, I drove product vision for how players switch apps on Windows handheld devices over 4 months. I audited the existing Task Switcher hands-on with a controller, then designed and iterated a controller-first experience and handed the full design spec to the Windows team. It closely informed what was ultimately shipped. A huge shoutout to Christian Valencia, senior designer who took ownership and brought it across the finish line.</p>
+          <p role="heading" aria-level={2} className="leading-[normal] relative shrink-0 text-text">Overview</p>
+          <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text-muted w-full">As the first designer to bridge the Xbox and Windows teams, I drove product vision for how players switch apps on Windows handheld devices over 4 months. I audited the existing Task Switcher hands-on with a controller, then designed and iterated a controller-first experience and handed the full design spec to the Windows team. It closely informed what was ultimately shipped. A huge shoutout to Christian Valencia, senior designer who took ownership and brought it across the finish line.</p>
         </div>
       </div>
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[24px] sm:gap-[30px] md:gap-[38px] items-start leading-[normal] not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">
         <div className="content-stretch flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start relative shrink-0 w-[120px] sm:w-[140px] md:w-[160px]">
-          <p className="relative shrink-0 text-[#666]">Role</p>
-          <p className="relative shrink-0 text-[#767676]">Product Designer, Xbox × Windows</p>
+          <p className="relative shrink-0 text-text">Role</p>
+          <p className="relative shrink-0 text-text-muted">Product Designer, Xbox × Windows</p>
         </div>
         <div className="content-stretch flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start relative shrink-0">
-          <p className="relative shrink-0 text-[#666]">Year</p>
-          <p className="relative shrink-0 text-[#767676]">2025</p>
+          <p className="relative shrink-0 text-text">Year</p>
+          <p className="relative shrink-0 text-text-muted">2025</p>
         </div>
       </div>
     </div>
@@ -67,10 +67,10 @@ function Problem() {
     <div className="content-stretch flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
       <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-[20px] sm:gap-[28px] md:gap-[38px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
         <div className="content-stretch flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] items-start relative w-full sm:flex-[1_0_0]">
-          <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The problem</p>
-          <p role="heading" aria-level={2} className="leading-[normal] relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">Windows Task Switcher wasn't built for controller input.</p>
+          <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px]">The problem</p>
+          <p role="heading" aria-level={2} className="leading-[normal] relative shrink-0 text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-full">Windows Task Switcher wasn't built for controller input.</p>
         </div>
-        <p className="w-full sm:flex-[1_0_0] leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]">
+        <p className="w-full sm:flex-[1_0_0] leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-text-muted text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]">
           Windows Task Switcher was designed for a mouse, not a controller. On handheld devices, this meant the D-pad and buttons were completely non-functional in the switcher, leaving players no choice but to awkwardly tap and swipe on the screen to switch between apps. It's the equivalent of navigating your TV by touching it because half your remote's buttons stopped working!
         </p>
       </div>
@@ -80,9 +80,9 @@ function Problem() {
 }
 
 
-const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]";
-const BIG = "leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
-const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
+const LABEL = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px]";
+const BIG = "leading-[normal] min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap";
+const BODY = "leading-[18px] sm:leading-[20px] md:leading-[22px] relative text-text-muted text-[12px] sm:text-[14px] md:text-[16px] font-['Work_Sans'] not-italic tracking-[0.42px]";
 const IMG = "block w-full h-auto rounded-[12px] sm:rounded-[16px] md:rounded-[20px]";
 
 function Head({ label, title }: { label: string; title: string }) {
@@ -112,7 +112,7 @@ function Summary() {
     { h: "The result", lead: "Called \"a literal godsend\" by reviewers", t: "Shipped in the Xbox Full Screen Experience and has reached 800,000+ players." },
   ];
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] sm:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[56px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[20px] sm:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[56px] w-full border-t border-border pt-[20px] sm:pt-[24px] font-['Work_Sans'] tracking-[0.42px]">
       {items.map((i) => i.h === "The result" ? (
           <ResultHighlight key={i.h} icon={<ResultIcon />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
@@ -150,7 +150,7 @@ function MyRole() {
   return (
     <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
       <Head label="My role" title="I owned the audit and the design direction. The Windows team built and shipped it." />
-      <div className="bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px] flex flex-col sm:flex-row gap-[24px] sm:gap-[38px]">
+      <div className="bg-surface-subtle rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px] flex flex-col sm:flex-row gap-[24px] sm:gap-[38px]">
         <List title="What I did" items={mine} />
         <List title="What the Windows team did" items={theirs} />
       </div>
@@ -169,11 +169,11 @@ function Audit() {
   return (
     <div className="flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] w-full">
       <Head label="The audit" title="I used the Task Switcher on a handheld, with a controller, and mapped where it broke." />
-      <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-[#ebebeb] font-['Work_Sans'] tracking-[0.42px]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-border font-['Work_Sans'] tracking-[0.42px]">
         {steps.map((st) => (
           <div key={st.b} className="pt-[16px] pr-[16px] flex flex-col gap-[4px]">
             <p className={LABEL}>{st.b}</p>
-            <p className="text-[#8c8c8c] text-[11px] sm:text-[12px] leading-[16px]">{st.s}</p>
+            <p className="text-text-soft text-[11px] sm:text-[12px] leading-[16px]">{st.s}</p>
           </div>
         ))}
       </div>
@@ -210,7 +210,7 @@ function GapCard({ gap, index }: { gap: typeof GAPS[number]; index: number }) {
   return (
     <div className="bg-[#14161c] text-white rounded-[14px] sm:rounded-[18px] p-[16px] sm:p-[22px] flex flex-col gap-[10px] sm:gap-[14px] w-full font-['Work_Sans'] tracking-[0.2px]">
       <div className="flex items-center gap-[12px] sm:gap-[14px]">
-        <div className="size-[34px] sm:size-[44px] shrink-0 rounded-[10px] bg-white/10 border border-white/15 p-[8px] sm:p-[10px] text-white">{gap.icon}</div>
+        <div className="size-[34px] sm:size-[44px] shrink-0 rounded-[10px] bg-bg/10 border border-white/15 p-[8px] sm:p-[10px] text-white">{gap.icon}</div>
         <div className="flex flex-col">
           <p className="text-[11px] sm:text-[11px] text-white/55 tracking-[0.42px]">Gap {index + 1} of {GAPS.length}</p>
           <p role="heading" aria-level={3} className="text-[14px] sm:text-[19px] md:text-[21px] leading-[1.2]">{gap.title}</p>
@@ -337,9 +337,9 @@ function Gaps() {
       <div className="sticky top-0 flex flex-col items-center justify-center gap-[16px] sm:gap-[24px] w-full" style={{ height: vh }}>
         <div className="w-full flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] font-['Work_Sans'] tracking-[0.42px]">
           <p className={LABEL}>What I found</p>
-          <p role="heading" aria-level={2} className="leading-[normal] text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[22px] md:text-[28px]">Three gaps that made it feel like a desktop on a small screen.</p>
+          <p role="heading" aria-level={2} className="leading-[normal] text-text-muted sm:text-text-soft text-[18px] sm:text-[22px] md:text-[28px]">Three gaps that made it feel like a desktop on a small screen.</p>
         </div>
-        <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-[#f6f6f6] p-[12px] sm:p-[24px] md:p-[32px] box-border" style={{ maxWidth: maxW }}>
+        <div className="relative w-full rounded-[12px] sm:rounded-[16px] md:rounded-[20px] bg-surface p-[12px] sm:p-[24px] md:p-[32px] box-border" style={{ maxWidth: maxW }}>
           <div className="relative w-full" style={{ aspectRatio: `${ROG.w} / ${ROG.h}` }}>
             {/* Screen window: the zoom happens inside the ROG Ally's screen */}
             <div
@@ -364,7 +364,7 @@ function Gaps() {
           </div>
         </div>
         <div className="relative w-full" style={{ maxWidth: maxW, minHeight: 150 }}>
-          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-[12px] sm:text-[14px] text-[#8c8c8c] tracking-[0.42px]">The previous Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
+          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-[12px] sm:text-[14px] text-text-soft tracking-[0.42px]">The previous Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
           {GAPS.map((g, i) => (
             <motion.div key={g.title} className="absolute inset-x-0 top-0" style={{ opacity: cards[i] }}>
               <GapCard gap={g} index={i} />
@@ -373,8 +373,8 @@ function Gaps() {
         </div>
         <div className="flex gap-[6px] w-full" style={{ maxWidth: maxW }} aria-hidden>
           {fill.map((f, i) => (
-            <div key={i} className="h-[3px] flex-1 rounded-full bg-[#e6e6e6] overflow-hidden">
-              <motion.div className="h-full bg-[#8c8c8c] origin-left" style={{ scaleX: f }} />
+            <div key={i} className="h-[3px] flex-1 rounded-full bg-border overflow-hidden">
+              <motion.div className="h-full bg-text-soft origin-left" style={{ scaleX: f }} />
             </div>
           ))}
         </div>
@@ -389,15 +389,15 @@ function UserVoice() {
     <div className="flex flex-col sm:flex-row gap-[24px] sm:gap-[38px] items-start sm:items-center w-full font-['Work_Sans'] tracking-[0.42px]">
       <div className="flex flex-col gap-[10px] sm:gap-[14px] sm:flex-1 min-w-0">
         <p className={LABEL}>In the wild</p>
-        <p role="heading" aria-level={2} className="leading-[normal] text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[22px] md:text-[26px]">Players were noticing too.</p>
+        <p role="heading" aria-level={2} className="leading-[normal] text-text-muted sm:text-text-soft text-[18px] sm:text-[22px] md:text-[26px]">Players were noticing too.</p>
         <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen.</p>
-        <blockquote className="border-l-2 border-[#e2e2e2] pl-[14px] sm:pl-[18px] mt-[4px] flex flex-col gap-[8px]">
-          <p className="leading-[20px] sm:leading-[24px] text-[#666] text-[14px] sm:text-[16px] md:text-[18px]">"I don't need and have never needed virtual desktop on a gaming handheld."</p>
-          <p className="text-[#8c8c8c] text-[11px] sm:text-[12px]">Reddit post, r/MSIClaw</p>
+        <blockquote className="border-l-2 border-border pl-[14px] sm:pl-[18px] mt-[4px] flex flex-col gap-[8px]">
+          <p className="leading-[20px] sm:leading-[24px] text-text text-[14px] sm:text-[16px] md:text-[18px]">"I don't need and have never needed virtual desktop on a gaming handheld."</p>
+          <p className="text-text-soft text-[11px] sm:text-[12px]">Reddit post, r/MSIClaw</p>
         </blockquote>
       </div>
       <div className="w-full sm:flex-1 min-w-0">
-        <img src={redditImg} alt="Reddit post on r/MSIClaw titled Tapping on screen or taskbar brings up virtual desktop selection, with a video of a handheld screen and the owner's description of the problem" className={`${IMG} w-full sm:max-w-[420px] sm:ml-auto border border-[#ececec]`} loading="lazy" />
+        <img src={redditImg} alt="Reddit post on r/MSIClaw titled Tapping on screen or taskbar brings up virtual desktop selection, with a video of a handheld screen and the owner's description of the problem" className={`${IMG} w-full sm:max-w-[420px] sm:ml-auto border border-border`} loading="lazy" />
       </div>
     </div>
   );
@@ -432,8 +432,8 @@ function Iteration() {
       <Head label="Iteration" title="From first concept to something that fits Windows." />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full font-['Work_Sans'] tracking-[0.42px]">
         {steps.map((st) => (
-          <div key={st.h} className="flex flex-col gap-[6px] border-t border-[#ebebeb] pt-[14px] sm:pt-[16px]">
-            <p role="heading" aria-level={3} className="leading-[normal] text-[#666] text-[14px] sm:text-[16px]">{st.h}</p>
+          <div key={st.h} className="flex flex-col gap-[6px] border-t border-border pt-[14px] sm:pt-[16px]">
+            <p role="heading" aria-level={3} className="leading-[normal] text-text text-[14px] sm:text-[16px]">{st.h}</p>
             <p className={BODY}>{st.t}</p>
           </div>
         ))}
@@ -441,8 +441,8 @@ function Iteration() {
       <p role="heading" aria-level={2} className={`${LABEL} font-['Work_Sans'] tracking-[0.42px]`}>Learnings from auditing and iterating</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full font-['Work_Sans'] tracking-[0.42px]">
         {learn.map((l) => (
-          <div key={l.h} className="flex flex-col gap-[6px] bg-[#f9f8f8] rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px]">
-            <p role="heading" aria-level={3} className="leading-[normal] text-[#666] text-[14px] sm:text-[16px]">{l.h}</p>
+          <div key={l.h} className="flex flex-col gap-[6px] bg-surface-subtle rounded-[12px] sm:rounded-[16px] md:rounded-[20px] p-[16px] sm:p-[20px] md:p-[24px]">
+            <p role="heading" aria-level={3} className="leading-[normal] text-text text-[14px] sm:text-[16px]">{l.h}</p>
             <p className={BODY}>{l.t}</p>
           </div>
         ))}
@@ -456,9 +456,9 @@ function Solution() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The solution</p>
-        <p role="heading" aria-level={2} className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">An experience that truly feels like a gaming experience</p>
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Two things guided the design: making controller button mappings visible and intuitive, and keeping the experience uncluttered, surfacing a few options at a time rather than dumping a full desktop interface onto a small screen.</p>
+        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px]">The solution</p>
+        <p role="heading" aria-level={2} className="leading-[normal] min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">An experience that truly feels like a gaming experience</p>
+        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Two things guided the design: making controller button mappings visible and intuitive, and keeping the experience uncluttered, surfacing a few options at a time rather than dumping a full desktop interface onto a small screen.</p>
       </div>
       <div className="flex flex-col gap-[8px] w-full">
         <DeviceShot device={ROG} src={afterVideo} poster={afterPoster} video alt="Xbox Ally Task Switcher redesign" width={1004} height={562} />
@@ -466,7 +466,7 @@ function Solution() {
           href="https://www.youtube.com/watch?v=uvqOIDtKuGM"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[11px] md:text-[12px] not-italic tracking-[0.42px] hover:opacity-70 transition-opacity"
+          className="font-['Work_Sans'] text-text-muted text-[11px] sm:text-[11px] md:text-[12px] not-italic tracking-[0.42px] hover:opacity-70 transition-opacity"
         >
           YouTube review and clip ↗
         </a>
@@ -478,10 +478,10 @@ function Solution() {
 // Considerations section — styled like "A surprise constraint"
 function Considerations() {
   return (
-    <div className="bg-[#f9f8f8] min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[16px] sm:p-[20px] md:p-[24px]">
+    <div className="bg-surface-subtle min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[16px] sm:p-[20px] md:p-[24px]">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
-        <p role="heading" aria-level={2} className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">Considerations</p>
-        <p className="leading-[normal] relative text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">
+        <p role="heading" aria-level={2} className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-text text-[12px] sm:text-[14px] md:text-[16px] w-full">Considerations</p>
+        <p className="leading-[normal] relative text-text-muted sm:text-text-soft text-[18px] sm:text-[24px] md:text-[32px] w-full">
           Three things shaped the design: supporting multiple input methods (controller, touch, and mouse), designing for handheld screen constraints without breaking the desktop experience, and navigating the technical and organizational realities of collaborating across two separate teams.
         </p>
       </div>
@@ -498,15 +498,15 @@ function PressLink({ outlet, title, snippet, url }: { outlet: string; title: str
       rel="noopener noreferrer"
       className="group block w-full"
     >
-      <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-[#ebebeb] group-hover:opacity-70 transition-opacity">
+      <div className="flex flex-col gap-[6px] sm:gap-[8px] w-full py-[16px] sm:py-[20px] border-b border-border group-hover:opacity-70 transition-opacity">
         <div className="flex items-center justify-between w-full">
-          <p className="font-['Work_Sans'] text-[#666] text-[11px] sm:text-[12px] md:text-[14px] not-italic tracking-[0.42px]">{outlet}</p>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#767676] shrink-0">
+          <p className="font-['Work_Sans'] text-text text-[11px] sm:text-[12px] md:text-[14px] not-italic tracking-[0.42px]">{outlet}</p>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-muted shrink-0">
             <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] md:text-[18px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
-        <p className="font-['Work_Sans'] text-[#767676] text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
+        <p className="font-['Work_Sans'] text-text-muted text-[12px] sm:text-[14px] md:text-[18px] not-italic leading-[18px] sm:leading-[20px] md:leading-[22px]">{title}</p>
+        <p className="font-['Work_Sans'] text-text-muted text-[11px] sm:text-[12px] md:text-[14px] not-italic leading-[16px] sm:leading-[18px]">{snippet}</p>
       </div>
     </a>
   );
@@ -562,7 +562,7 @@ function Impact() {
         body={[`The redesigned Task Switcher shipped as a flagship feature of the Xbox Full Screen Experience, receiving widespread praise from reviewers. Outlets called it "a literal godsend" for handheld gaming, and the feature has since expanded beyond the ROG Xbox Ally to all Windows 11 PCs and handhelds, reaching 800,000+ players. The long-press task switcher interaction also influenced how Xbox controllers work on Windows 11 broadly, rolling out to all controller users system-wide.`]}
       />
       {/* Press links */}
-      <div className="w-full border-t border-[#ebebeb]">
+      <div className="w-full border-t border-border">
         {pressLinks.map((link, i) => (
           <PressLink key={i} {...link} />
         ))}
@@ -638,7 +638,7 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
       >
 <Reveal><Header /></Reveal>
 
-                <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Making Task Switcher a full-screen experience</p>
+                <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Making Task Switcher a full-screen experience</p>
 
                 <Reveal><HeroImage /></Reveal>
 
@@ -679,7 +679,7 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className={`fixed z-[100] bg-white shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)] overflow-hidden
+            className={`fixed z-[100] bg-bg shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)] overflow-hidden
               ${isExpanded
                 ? 'inset-0 m-0'
                 : 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[88vw] sm:w-[88vw] md:w-[85vw] max-w-[900px] h-[75vh] sm:h-[92vh] md:h-[85vh] rounded-[12px] sm:rounded-[20px] md:rounded-[30px] lg:rounded-[40px]'
@@ -703,7 +703,7 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
 
                 <Header />
 
-                <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Making Task Switcher a full-screen experience</p>
+                <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] min-w-full not-italic relative shrink-0 text-text-muted text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Making Task Switcher a full-screen experience</p>
 
                 <HeroImage />
 
@@ -739,9 +739,9 @@ export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: G
                   <div className="relative size-full">
                     <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
                       <g>
-                        <rect fill="#F0F0F0" height="24" rx="12" width="24" />
-                        <path d="M17 7L7 17" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-                        <path d="M7 7L17 17" stroke="#989898" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+                        <rect fill="var(--color-surface-strong)" height="24" rx="12" width="24" />
+                        <path d="M17 7L7 17" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+                        <path d="M7 7L17 17" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
                       </g>
                     </svg>
                   </div>

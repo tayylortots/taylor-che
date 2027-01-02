@@ -65,7 +65,7 @@ export function BubbleHero() {
   };
 
   return (
-    <section ref={root} aria-label="Introduction" className="pudding-hero relative h-[95dvh] sm:h-[90dvh] max-h-[972px] w-full bg-white overflow-hidden" style={{ containerType: 'inline-size' }}>
+    <section ref={root} aria-label="Introduction" className="pudding-hero relative h-[95dvh] sm:h-[90dvh] max-h-[972px] w-full bg-bg overflow-hidden" style={{ containerType: 'inline-size' }}>
       <div className="hero-say headline">
         <h1 ref={head} tabIndex={-1} data-page-title="">
           <span>{hot('Taylor', 0)} {words('is a designer based in San Francisco,', 1)}</span> <span>{words('who finds a', 8)} {hot('good puzzle', 11)} {words('in', 13)} {hot('messy systems', 14, ',')}</span> <span>{words('and calm in', 16)} {hot('slow crafts', 19)} <Fizz /></span>
@@ -75,19 +75,19 @@ export function BubbleHero() {
       <div hidden>{[['Taylor', 0], ['good puzzle', 11], ['messy systems', 14], ['slow crafts', 19]].map(([key, at]) => <span key={at} id={`about-${at}`}>{PEEKS[key].about || `Opens the ${PEEKS[key].note} case study`}</span>)}</div>
 
 
-      <button type="button" data-ink style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="intro-scroll absolute bottom-[48px] sm:bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-[12px] bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-[#767676]">
-        <span className="font-['Work_Sans'] text-[#767676] text-[14px] tracking-wide">Scroll down</span>
+      <button type="button" data-ink style={{ opacity: peek === 'slow crafts' ? 0 : 1, transition: 'opacity .3s' }} onClick={(e) => { const box = e.currentTarget.closest('.hide-scrollbar'); box?.scrollBy({ top: root.current!.offsetHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} className="intro-scroll absolute bottom-[48px] sm:bottom-[31px] left-1/2 -translate-x-1/2 px-[10px] py-[6px] rounded-[12px] bg-transparent border-0 cursor-pointer flex flex-col items-center gap-1 focus-visible:outline-2 focus-visible:outline-text-muted">
+        <span className="font-['Work_Sans'] text-text-muted text-[14px] tracking-wide">Scroll down</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M4 11l6 6 6-6" stroke="#afafaf" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <style>{`${HEADLINE}${INTRO_CSS}
         /* one phrase per line, set in the middle two thirds of the card, centred in the space between the menu and scroll down */
         .hero-say{position:absolute;inset:83px 0 88px;display:grid;place-items:center;padding:0 32px;text-align:center;text-wrap:balance;}
-        .hero-say h1{margin:0;font:inherit;line-height:inherit;letter-spacing:inherit;color:#6f6f6f;background:linear-gradient(90deg,${INK.map(([a, c]) => `${c} ${a * 100}%`).join(',')});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;padding-bottom:.1em}
+        .hero-say h1{margin:0;font:inherit;line-height:inherit;letter-spacing:inherit;color:var(--color-text);background:linear-gradient(90deg,${INK.map(([a, c]) => `${c} ${a * 100}%`).join(',')});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;padding-bottom:.1em}
         /* never position these: Safari then leaves them out of the headline's gradient and they vanish */
         .hero-say .hot{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;padding:0 .24em;margin:0 .03em;border-radius:99px}
-        .hero-say .hot:focus-visible{outline:2px solid #767676;outline-offset:6px;border-radius:8px}
+        .hero-say .hot:focus-visible{outline:2px solid var(--color-accent);outline-offset:6px;border-radius:8px}
         /* not see-through like the rest of the headline, or the emoji would vanish with it */
-        .hero-say .fizz{display:inline;white-space:nowrap;font-size:.58em;letter-spacing:0;color:#8c8c8c;-webkit-text-fill-color:#8c8c8c}
+        .hero-say .fizz{display:inline;white-space:nowrap;font-size:.58em;letter-spacing:0;color:var(--color-text-soft);-webkit-text-fill-color:var(--color-text-soft)}
         .hero-say .fizz>span{display:inline-block;text-align:center}.hero-say .fizz i{display:inline-block;font-style:normal;white-space:pre;margin:0 -2em}
         @media(hover:hover) and (pointer:fine){.has-pudding .pudding-hero{cursor:none}}
         @media(min-width:640px){.hero-say{bottom:71px}.hero-say h1>span{display:block}}
