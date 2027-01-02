@@ -196,11 +196,11 @@ function Frame18() {
       <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         <div className={CARD}>
           <Icon icon={GraduationCap} onPanel />
-          <Item card title="Students">Wanted a simple search experience, as if performing a Google Search.</Item>
+          <Item title="Students">Wanted a simple search experience, as if performing a Google Search.</Item>
         </div>
         <div className={CARD}>
           <Icon icon={BookOpen} onPanel />
-          <Item card title="Librarians and researchers">Wanted to maintain traditional research practices.</Item>
+          <Item title="Librarians and researchers">Wanted to maintain traditional research practices.</Item>
         </div>
       </div>
     </Section>

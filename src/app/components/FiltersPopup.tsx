@@ -269,10 +269,7 @@ function AcrossPages() {
         <div className={BIG_PANEL}>
         {pages.map((p) => (
           <div key={p.name} className="flex flex-col gap-space-4">
-            <div className="flex flex-col gap-space-2">
-              <p className={LABEL}>{p.name}, new PC app</p>
-              <p className={BODY}>{p.t}</p>
-            </div>
+            <Item title={`${p.name}, new PC app`}>{p.t}</Item>
             <LazyVideo src={p.src} poster={p.poster} label={`${p.name} filters, with each clicked control highlighted`} ratio={p.ratio} />
           </div>
         ))}
@@ -293,7 +290,7 @@ function Decisions() {
         {items.map((c) => (
           <div key={c.h} className={CARD}>
             <Icon icon={c.icon} onPanel />
-            <Item card title={c.h}>{c.t}</Item>
+            <Item title={c.h}>{c.t}</Item>
           </div>
         ))}
       </div>
@@ -329,7 +326,7 @@ function NorthStar() {
       <SectionHead label="The north star" title="A clear direction, and what could ship first." />
         <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {cols.map((c) => (
-          <div key={c.h} className={CARD}><Item card title={c.h}>{c.t}</Item></div>
+          <div key={c.h} className={CARD}><Item title={c.h}>{c.t}</Item></div>
         ))}
       </div>
       <div className="flex flex-col gap-space-2 w-full">

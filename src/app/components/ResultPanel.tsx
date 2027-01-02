@@ -31,7 +31,7 @@ export function Summary({ items }: { items: SummaryItem[] }) {
         {rest.map((i) => (
           <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
             {i.icon && <Icon icon={i.icon} />}
-            <Item title={i.h}>{i.t}</Item>
+            <Item label title={i.h}>{i.t}</Item>
           </div>
         ))}
       </div>

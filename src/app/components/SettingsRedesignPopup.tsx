@@ -137,7 +137,7 @@ function Research() {
         {work.map((w) => (
           <div key={w.h} className={CARD}>
             <Icon icon={w.icon} onPanel />
-            <Item card title={w.h}>{w.t}</Item>
+            <Item title={w.h}>{w.t}</Item>
           </div>
         ))}
       </div>
@@ -176,7 +176,7 @@ function Design() {
         {cats.map((c) => (
           <div key={c.h} className={CARD}>
             <Icon icon={c.icon} onPanel />
-            <Item card title={c.h}>{c.t}</Item>
+            <Item title={c.h}>{c.t}</Item>
           </div>
         ))}
       </div>
