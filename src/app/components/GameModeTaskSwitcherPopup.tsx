@@ -12,7 +12,7 @@ import switcherImg from "../../assets/ts_switcher.webp";
 import redditImg from "../../assets/ts_reddit_post.webp";
 import similarImg from "../../assets/ts_similar.webp";
 import { HEIGHT as EDGE } from './GlassEdge';
-import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group } from './CaseParts';
+import { BODY, LABEL, PANEL, CARD, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group, Intro } from './CaseParts';
 import { Eyebrow, SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -43,24 +43,10 @@ function HeroImage() {
 // Overview + Outcome
 function OverviewOutcome() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
-      <div className="content-stretch flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 items-start justify-center relative w-full sm:flex-[1_0_0]">
-        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 items-start not-italic relative shrink-0 text-small md:text-body tracking-body w-full">
-          <p role="heading" aria-level={2} className={LABEL}>Overview</p>
-          <p className={BODY}>As the first designer to bridge the Xbox and Windows teams, I drove product vision for how players switch apps on Windows handheld devices over 4 months. I audited the existing Task Switcher hands-on with a controller, then designed and iterated a controller-first experience and handed the full design spec to the Windows team. It closely informed what was ultimately shipped. A huge shoutout to Christian Valencia, senior designer who took ownership and brought it across the finish line.</p>
-        </div>
-      </div>
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
-        <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-          <p className={LABEL}>Role</p>
-          <p className="relative shrink-0 text-text-muted">Product Designer, Xbox × Windows</p>
-        </div>
-        <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0">
-          <p className={LABEL}>Year</p>
-          <p className="relative shrink-0 text-text-muted">2025</p>
-        </div>
-      </div>
-    </div>
+    <Intro
+      overview={["As the first designer to bridge the Xbox and Windows teams, I drove product vision for how players switch apps on Windows handheld devices over 4 months. I audited the existing Task Switcher hands-on with a controller, then designed and iterated a controller-first experience and handed the full design spec to the Windows team. It closely informed what was ultimately shipped. A huge shoutout to Christian Valencia, senior designer who took ownership and brought it across the finish line."]}
+      facts={[["Role", "Product Designer, Xbox × Windows"], ["Year", "2025"]]}
+    />
   );
 }
 

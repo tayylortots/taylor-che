@@ -11,7 +11,7 @@ import mostlyModal from "../../assets/hc_mostly_modal.webp";
 import unsPage from "../../assets/hc_unsupported_page.webp";
 import unsModal from "../../assets/hc_unsupported_modal.webp";
 import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Users } from 'lucide-react';
-import { BODY, LABEL, CARD_TITLE, PANEL, CARD, CHIP, CARD_GRID, Section, Icon, Item, Group } from './CaseParts';
+import { BODY, CARD_TITLE, PANEL, CARD, CHIP, CARD_GRID, Section, Icon, Item, Group, Intro } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import type { LucideIcon } from 'lucide-react';
 
@@ -40,26 +40,10 @@ function OverviewGroup() {
   ];
   return (
     <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
-      <div className="content-stretch flex flex-col sm:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
-        <div className="flex flex-col gap-space-2 items-start w-full sm:flex-[1_0_0]">
-          <p role="heading" aria-level={2} className={LABEL}>Overview</p>
-          <p className={`${BODY} w-full`}>I designed how handheld compatibility shows up in the Xbox app: the ratings and icons, a quick modal, and a details panel. Players can tell whether a game will work before they play it.</p>
-        </div>
-        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
-          <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className={LABEL}>Role</p>
-            <p className="text-text-muted">Product Designer, Xbox</p>
-          </div>
-          <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className={LABEL}>Where</p>
-            <p className="text-text-muted">Xbox app, on handhelds</p>
-          </div>
-          <div className="flex flex-col gap-space-2 items-start w-meta">
-            <p className={LABEL}>Year</p>
-            <p className="text-text-muted">2025</p>
-          </div>
-        </div>
-      </div>
+      <Intro
+        overview={["I designed how handheld compatibility shows up in the Xbox app: the ratings and icons, a quick modal, and a details panel. Players can tell whether a game will work before they play it."]}
+        facts={[["Role", "Product Designer, Xbox"], ["Where", "Xbox app, on handhelds"], ["Year", "2025"]]}
+      />
       <Summary items={items} />
     </div>
   );

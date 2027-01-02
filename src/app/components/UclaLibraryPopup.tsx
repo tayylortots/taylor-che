@@ -16,7 +16,7 @@ import imgDsDropdown from "../../assets/ucla_ds_dropdown.webp";
 import imgDsControls from "../../assets/ucla_ds_controls.webp";
 import imgDsCriteria from "../../assets/ucla_ds_criteria.webp";
 import imgDsAccess from "../../assets/ucla_ds_access.webp";
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Section, Icon, Item, Callout, Group } from './CaseParts';
+import { LABEL, CARD_TITLE, CARD_TEXT, CAPTION, CARD, CARD_GRID, Section, Icon, Item, Callout, Group, Intro } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import imgDsResults from "../../assets/ucla_ds_results.webp";
 
@@ -48,66 +48,13 @@ function Frame2() {
   );
 }
 
-function Frame7() {
+function UclaIntro() {
   return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 items-start not-italic relative shrink-0 text-small md:text-body tracking-body w-full">
-      <p role="heading" aria-level={2} className={LABEL}>Overview</p>
-      <p className={BODY}>As designers for the UCLA Library, we spent the year identifying pain points in Primo, the search engine that supports over 40,000 students, to improve the library search experience.</p>
-    </div>
-  );
-}
-
-function Frame8() {
-  return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 items-start not-italic relative shrink-0 text-small md:text-body tracking-body w-full">
-      <p role="heading" aria-level={3} className={LABEL}>Outcome</p>
-      <p className={BODY}>Over six months, I identified major areas for improvement and presented issues and recommendations for enhancing Primo to a UC board of 10+ representatives, receiving strong positive feedback.</p>
-    </div>
-  );
-}
-
-function Frame12() {
-  return (
-    <div className="content-stretch flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 items-start justify-center relative w-full sm:flex-[1_0_0]">
-      <Frame7 />
-      <Frame8 />
-    </div>
-  );
-}
-
-function Frame13() {
-  return (
-    <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-      <p className={LABEL}>Role</p>
-      <p className="relative shrink-0 text-text-muted">Design lead</p>
-    </div>
-  );
-}
-
-function Frame14() {
-  return (
-    <div className="content-stretch flex flex-col gap-space-2 items-start relative shrink-0 w-meta">
-      <p className={LABEL}>Year</p>
-      <p className="relative shrink-0 text-text-muted">2023</p>
-    </div>
-  );
-}
-
-function Frame10() {
-  return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
-      <Frame13 />
-      <Frame14 />
-    </div>
-  );
-}
-
-function Frame6() {
-  return (
-    <div className="content-stretch flex flex-col sm:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
-      <Frame12 />
-      <Frame10 />
-    </div>
+    <Intro
+      overview={["As designers for the UCLA Library, we spent the year identifying pain points in Primo, the search engine that supports over 40,000 students, to improve the library search experience."]}
+      outcome="Over six months, I identified major areas for improvement and presented issues and recommendations for enhancing Primo to a UC board of 10+ representatives, receiving strong positive feedback."
+      facts={[["Role", "Design lead"], ["Year", "2023"]]}
+    />
   );
 }
 
@@ -398,7 +345,7 @@ export function UclaLibraryPopup({ isOpen }: { isOpen: boolean }) {
               
               {/* All content sections */}
               <div className="content-stretch flex flex-col tracking-body gap-space-section items-start relative shrink-0 w-full pt-space-2 md:pt-space-5">
-                <Reveal><Frame6 /></Reveal>
+                <Reveal><UclaIntro /></Reveal>
                 <Reveal><Frame25 /></Reveal>
                 <Reveal><Frame44 /></Reveal>
                 <Reveal><Frame18 /></Reveal>
