@@ -4,7 +4,7 @@ import { Reveal } from './Reveal';
 import { BeforeGallery } from './BeforeGallery';
 import type { BeforeScreen } from './BeforeGallery';
 import { ResultPanel, ResultHighlight } from './ResultPanel';
-import { Layers, SlidersHorizontal, LayoutGrid, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass, Gauge } from 'lucide-react';
+import { Layers, SlidersHorizontal, Monitor, PanelLeft, CircleX, Shrink, Gamepad2, Smartphone, BadgeCheck, Compass } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import heroVideo from '../../assets/filters_hero.mp4';
 import heroPoster from '../../assets/filters_hero_poster.webp';
@@ -51,7 +51,6 @@ const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body 
 const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
 const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-[0.42px]";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-const IMGCLS = "block w-full h-auto rounded-sm sm:rounded-md ";
 
 function Head({ label, title }: { label: string; title: string }) {
   return (
@@ -182,24 +181,6 @@ const BEFORE_SCREENS: BeforeScreen[] = [
   { src: beforeWebImg, group: "Web", l: "Browse all games", note: "Sort and filters live in a sidebar of collapsible sections." },
 ];
 
-function BeforeGroup({ title, cols, items, ratio = '1600 / 1010', className = '' }: { title: string; cols: string; items: string[][]; ratio?: string; className?: string }) {
-  return (
-    <div className={`flex flex-col gap-space-3 w-full ${className}`}>
-      <p className={LABEL}>{title}, before</p>
-      <div className={`grid grid-cols-1 ${cols} gap-space-3 sm:gap-space-4 md:gap-space-5 w-full`}>
-        {items.map(([id, l, note]) => (
-          <div key={id} className="flex flex-col gap-space-2">
-            <Shot id={id} label={`${title} ${l}, before`} ratio={ratio} round={R_SMALL} alt={`${l} filtering on ${title}`} />
-            <div className="flex flex-col gap-space-1">
-              <p className="font-['Work_Sans'] text-text text-caption sm:text-small tracking-[0.42px]">{l}</p>
-              <p className="font-['Work_Sans'] text-text-muted text-caption leading-body tracking-[0.42px]">{note}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function Problem() {
   return (
@@ -580,14 +561,8 @@ function Reception() {
   );
 }
 
-interface FiltersPopupProps {
-  isOpen: boolean;
-  onClose: () => void;
-  inline?: boolean;
-}
-
 // Page mode only: the case study renders directly inside the page.
-export function FiltersPopup({ isOpen }: FiltersPopupProps) {
+export function FiltersPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
     <motion.div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-stretch w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7">

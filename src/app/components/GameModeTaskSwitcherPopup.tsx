@@ -1,9 +1,7 @@
-import { motion, AnimatePresence, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
+import { motion, useMotionValue, useTransform, useMotionTemplate, useReducedMotion, easeInOut } from 'motion/react';
 import { Reveal } from './Reveal';
 import { ResultPanel, ResultHighlight, ResultIcon } from './ResultPanel';
 import { useState, useRef, useEffect } from 'react';
-import Maximize from "../../imports/Maximize2";
-import Minimize from "../../imports/Minimize";
 import heroImage from "../../assets/hero_task_switcher.webp";
 import beforeImage from "../../assets/before_task_Switcher.webp";
 import afterVideo from "../../assets/task_switcher_card.mp4";
@@ -571,186 +569,31 @@ function Impact() {
   );
 }
 
-interface GameModeTaskSwitcherPopupProps {
-  isOpen: boolean;
-  onClose: () => void;
-  inline?: boolean;
-}
-
-export function GameModeTaskSwitcherPopup({ isOpen, onClose, inline = false }: GameModeTaskSwitcherPopupProps) {
-  const [hasScrolled, setHasScrolled] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = scrollContainerRef.current;
-    if (!scrollContainer) return;
-    const handleScroll = () => {
-      if (scrollContainer.scrollTop > 20 && !hasScrolled) setHasScrolled(true);
-      else if (scrollContainer.scrollTop <= 20 && hasScrolled) setHasScrolled(false);
-    };
-    scrollContainer.addEventListener('scroll', handleScroll);
-    return () => scrollContainer.removeEventListener('scroll', handleScroll);
-  }, [hasScrolled]);
-
-  useEffect(() => {
-    if (inline) return;
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) mainScrollContainer.style.overflow = 'hidden';
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) customScrollbar.style.display = 'none';
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) generateButton.style.display = 'none';
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) scrollIndicator.style.display = 'none';
-    } else {
-      document.body.style.overflow = '';
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) mainScrollContainer.style.overflow = '';
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) customScrollbar.style.display = '';
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) generateButton.style.display = '';
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) scrollIndicator.style.display = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) mainScrollContainer.style.overflow = '';
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) customScrollbar.style.display = '';
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) generateButton.style.display = '';
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) scrollIndicator.style.display = '';
-    };
-  }, [isOpen]);
-
-  // Page mode: render the case study directly inside the page (no modal)
-  if (inline) {
-    if (!isOpen) return null;
-    return (
-      <motion.div
-        className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
-      >
+export function GameModeTaskSwitcherPopup({ isOpen }: { isOpen: boolean }) {
+  if (!isOpen) return null;
+  return (
+    <motion.div
+      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
+    >
 <Reveal><Header /></Reveal>
 
-                <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-heading min-w-full not-italic relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Making Task Switcher a full-screen experience</p>
+              <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-heading min-w-full not-italic relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Making Task Switcher a full-screen experience</p>
 
-                <Reveal><HeroImage /></Reveal>
+              <Reveal><HeroImage /></Reveal>
 
-                <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
-                  <Reveal><OverviewGroup /></Reveal>
-                  <Reveal><MyRole /></Reveal>
-                  <Reveal><Problem /></Reveal>
-                  <Reveal><Audit /></Reveal>
-                  <Gaps />
-                  <Reveal><UserVoice /></Reveal>
-                  <Reveal><Benchmark /></Reveal>
-                  <Reveal><Iteration /></Reveal>
-                  <Reveal><Solution /></Reveal>
-                  <Reveal><Considerations /></Reveal>
-                  <Reveal><Impact /></Reveal>
-                </div>
-      </motion.div>
-    );
-  }
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/50 z-[100]"
-          />
-
-          {/* Modal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className={`fixed z-[100] bg-bg shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)] overflow-hidden
-              ${isExpanded
-                ? 'inset-0 m-0'
-                : 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[88vw] sm:w-[88vw] md:w-[85vw] max-w-[900px] h-[75vh] sm:h-[92vh] md:h-[85vh] rounded-sm sm:rounded-md md:rounded-md lg:rounded-md'
-              }`}
-          >
-            <div
-              ref={scrollContainerRef}
-              className="h-full overflow-auto scrollbar-thin"
-              style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(0,0,0,0.22) transparent' }}
-            >
-              <style>{`
-                .scrollbar-thin::-webkit-scrollbar { width: 8px; }
-                .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
-                .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(0,0,0,${hasScrolled ? '0.22' : '0'}); border-radius: 10px; transition: background 0.3s ease; }
-                .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
-              `}</style>
-
-              <div className={`content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end pb-space-6 md:pb-space-7 pt-space-8 relative ${
-                isExpanded ? 'px-space-5 sm:px-space-8 lg:px-space-section' : 'px-space-4 sm:px-space-7 md:px-space-8'
-              }`}>
-
-                <Header />
-
-                <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-heading min-w-full not-italic relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Making Task Switcher a full-screen experience</p>
-
-                <HeroImage />
-
-                <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
-                  <OverviewGroup />
-                  <MyRole />
-                  <Problem />
-                  <Audit />
-                  <Gaps />
-                  <UserVoice />
-                  <Benchmark />
-                  <Iteration />
-                  <Solution />
-                  <Considerations />
-                  <Impact />
-                </div>
-
-                {/* Expand/Minimize button */}
-                <button
-                  onClick={() => setIsExpanded(!isExpanded)}
-                  className="absolute left-[24px] sm:left-[40px] md:left-[60px] size-[24px] sm:size-[26px] md:size-[28px] top-[12px] sm:top-[14px] md:top-[16px] hover:opacity-70 transition-opacity"
-                  aria-label={isExpanded ? "Minimize" : "Expand fullscreen"}
-                >
-                  {isExpanded ? <Minimize /> : <Maximize />}
-                </button>
-
-                {/* Close button */}
-                <button
-                  onClick={onClose}
-                  className="absolute right-[24px] sm:right-[40px] md:right-[60px] size-[24px] sm:size-[26px] md:size-[28px] top-[12px] sm:top-[14px] md:top-[16px] hover:opacity-70 transition-opacity"
-                  aria-label="Close popup"
-                >
-                  <div className="relative size-full">
-                    <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
-                      <g>
-                        <rect fill="var(--color-surface-strong)" height="24" rx="12" width="24" />
-                        <path d="M17 7L7 17" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-                        <path d="M7 7L17 17" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-                      </g>
-                    </svg>
-                  </div>
-                </button>
+              <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
+                <Reveal><OverviewGroup /></Reveal>
+                <Reveal><MyRole /></Reveal>
+                <Reveal><Problem /></Reveal>
+                <Reveal><Audit /></Reveal>
+                <Gaps />
+                <Reveal><UserVoice /></Reveal>
+                <Reveal><Benchmark /></Reveal>
+                <Reveal><Iteration /></Reveal>
+                <Reveal><Solution /></Reveal>
+                <Reveal><Considerations /></Reveal>
+                <Reveal><Impact /></Reveal>
               </div>
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+    </motion.div>
   );
 }

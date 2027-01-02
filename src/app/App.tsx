@@ -4,42 +4,13 @@ import { motion, AnimatePresence } from 'motion/react';
 import { PuddingCursor } from './components/PuddingCursor';
 import { useCalmScroll } from './components/useCalmScroll';
 import { BubbleHero } from './components/BubbleHero';
-import { Bubble } from './components/Bubble';
 import { WorkSection } from './components/WorkSection';
 import { GlassEdge } from './components/GlassEdge';
 import { FooterLinks } from './components/FooterLinks';
 import { Navigation } from './components/Navigation';
 import { quietFocus } from './components/quietFocus';
-import characterOverlay from 'figma:asset/6cdd6409ae10b18f67dab84eac20a197e8d5b501.png';
-
-// The hero keeps its stage across a refresh (sessionStorage); the tags always start over.
-const HERO_KEY = 'hero-state-v1';
-type HeroStage = 'initial' | 'revealed' | 'generating';
-function loadHero(): { stage: HeroStage; bubbles: any[] } {
-  try {
-    const raw = sessionStorage.getItem(HERO_KEY);
-    if (raw) {
-      const d = JSON.parse(raw);
-      if (d && ['initial', 'revealed', 'generating'].includes(d.stage)) {
-        return { stage: d.stage, bubbles: [] }; // tags start over on refresh
-      }
-    }
-  } catch {}
-  return { stage: 'initial', bubbles: [] };
-}
 
 export default function App() {
-  const [stage, setStage] = useState<HeroStage>(() => loadHero().stage);
-  // the bubble is only blown up on the first screen: if a refresh lands past "click me", it just appears
-  const [introOnLoad] = useState(() => loadHero().stage === 'initial' && !window.location.pathname.startsWith('/work'));
-  const [isHoveringChar, setIsHoveringChar] = useState(false);
-  const [visibleBubbles, setVisibleBubbles] = useState<any[]>(() => loadHero().bubbles);
-
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(HERO_KEY, JSON.stringify({ stage }));
-    } catch {}
-  }, [stage]);
   const [footerRevealed, setFooterRevealed] = useState(false);
   const [workSectionRevealed, setWorkSectionRevealed] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(
@@ -57,7 +28,6 @@ export default function App() {
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   useCalmScroll(scrollContainerRef, !isPopupOpen); // slower, gentler wheel scrolling on desktop
-  const bubbleContainerRef = useRef<HTMLDivElement>(null);
 
 
   // One page: the menu scrolls to the top or down to the links in the footer (closing an open case study first)
@@ -131,88 +101,6 @@ export default function App() {
     else if (delta < -6) setNavHidden(false);
     lastScrollTopRef.current = scrollTop;
   };
-
-  const orderedBubbles = [
-    { text: "product designer @ microsoft", x: -250, y: -150, delay: 0 },
-    { text: "visual designer", x: 300, y: 80, delay: 0, hasArrow: true, href: "https://www.behance.net/taylorche" },
-    { text: "doodler", x: 200, y: 0, delay: 0, hasArrow: true, href: "https://www.instagram.com/tayylor.tots/" },
-    { text: "home barista", x: -300, y: 120, delay: 0, hasArrow: true, href: "https://www.instagram.com/taystea.cafe?igsh=NTc4MTIwNjQ2YQ%3D%3D" },
-    { text: "looking for her next design (eng) role!", x: -120, y: -235, delay: 0 },
-  ];
-
-  const randomBubblesPool = [
-    { text: "vibe-coder", x: 250, y: -40, delay: 0 },
-    { text: "depop-addict", x: -150, y: 40, delay: 0 },
-    { text: "bruin alumni", x: 280, y: -180, delay: 0 },
-    { text: "cat mom", x: 220, y: -150, delay: 0 },
-    { text: "constant learner", x: -250, y: -200, delay: 0 },
-    { text: "gamer", x: 150, y: -100, delay: 0 },
-    { text: "visual storyteller", x: -180, y: 100, delay: 0 },
-    { text: "clarity nerd 🤓☝️", x: 40, y: -190, delay: 0 },
-    { text: "interaction designer", x: 80, y: 140, delay: 0 },
-    { text: "san francisco native", x: -120, y: -150, delay: 0 },
-    { text: "infj", x: -200, y: -80, delay: 0 },
-    { text: "pokemon trainer", x: 180, y: 120, delay: 0 },
-    { text: "art museum enthusiast", x: -80, y: -40, delay: 0 },
-    { text: "night owl", x: 100, y: 60, delay: 0 },
-  ];
-
-  const handleInitialClick = () => {
-    if (stage === 'initial') setStage('revealed');
-  };
-
-  const handleGenerate = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (swapLocked || popping) return;
-    // Once every tag is out, the same button pops them one by one (newest first) so the cloud can start over
-    if (visibleBubbles.length >= orderedBubbles.length + randomBubblesPool.length) {
-      setPopping(true);
-      popTimerRef.current = window.setInterval(() => {
-        setVisibleBubbles(prev => {
-          if (prev.length <= 1) {
-            if (popTimerRef.current) window.clearInterval(popTimerRef.current);
-            popTimerRef.current = null;
-            setPopping(false);
-            return [];
-          }
-          return prev.slice(0, -1);
-        });
-      }, 220);
-      return;
-    }
-    setStage('generating');
-    const currentCount = visibleBubbles.length;
-    if (currentCount < orderedBubbles.length) {
-      setVisibleBubbles([...visibleBubbles, orderedBubbles[currentCount]]);
-    } else {
-      const available = randomBubblesPool.filter(
-        b => !visibleBubbles.some(vb => vb.text === b.text)
-      );
-      if (available.length > 0) {
-        const next = available[Math.floor(Math.random() * available.length)];
-        setVisibleBubbles([...visibleBubbles, next]);
-      }
-    }
-  };
-
-  const allBubblesGenerated = visibleBubbles.length >= orderedBubbles.length + randomBubblesPool.length;
-
-  // While tags pop away the button keeps showing replay, and it ignores clicks until the icon swap has finished
-  const [popping, setPopping] = useState(false);
-  const popTimerRef = useRef<number | null>(null);
-  useEffect(() => () => { if (popTimerRef.current) window.clearInterval(popTimerRef.current); }, []);
-  const showReplay = allBubblesGenerated || popping;
-  const [swapLocked, setSwapLocked] = useState(false);
-  useEffect(() => {
-    if (stage === 'initial') return;
-    setSwapLocked(true);
-    const t = setTimeout(() => setSwapLocked(false), showReplay ? 1300 : 550);
-    return () => clearTimeout(t);
-  }, [showReplay]);
-
-  // Fix for Safari: character uses two overlaid elements instead of backgroundImage transition
-  // to prevent blinking on hover
-  const showOverlay = stage !== 'initial' && isHoveringChar;
 
   return (
     <div

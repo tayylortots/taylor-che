@@ -421,7 +421,7 @@ export function PuddingCursor({ active = true }: { active?: boolean }) {
       mid = [tip.x + ax * full, tip.y + ay * full, Math.max(4, full)];
       if (note.current) { note.current.style.opacity = `${clamp(pic * 1.6 - 0.6, 0, 1)}`; note.current.style.transform = `translate(${tip.x + ax * full}px, ${tip.y + (ay - 0.9) * full}px) translate(-50%, -50%)`; if (looking && note.current.textContent !== label) note.current.textContent = label; }
       if (ok) {
-        const hero = pudding.hero, head = pudding.head; if (hero && hv.parentElement !== hero) hero.appendChild(hv);
+        const hero = pudding.hero; if (hero && hv.parentElement !== hero) hero.appendChild(hv);
         // who draws the cursor: the hero's canvas near the sentence (so it can merge), the travelling one everywhere else
         const sh = spot.head, hr = sh && { left: HX + sh.x, right: HX + sh.x + sh.w, top: HY + sh.y, bottom: HY + sh.y + sh.h }, m = full * 1.8 + 20;
         const own = !!o && !!hr && live.current && (big || pic > 0.03 || lift > 0.03 || (inHero && !(held && !word) && tip.x > hr.left - m && tip.x < hr.right + m && tip.y > hr.top - m && tip.y < hr.bottom + m));

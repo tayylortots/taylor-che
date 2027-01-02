@@ -34,7 +34,6 @@ const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body 
 const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
 const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-[0.42px]";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-const IMG = "block w-full h-auto rounded-sm ";
 const FONT = "font-['Work_Sans'] tracking-[0.42px]";
 
 function Head({ label, title }: { label: string; title: string }) {
@@ -635,10 +634,8 @@ function Next() {
   );
 }
 
-interface Props { isOpen: boolean; onClose: () => void; inline?: boolean }
-
-export function MahjongCoachPopup({ isOpen, inline = false }: Props) {
-  if (!isOpen || !inline) return null;
+export function MahjongCoachPopup({ isOpen }: { isOpen: boolean }) {
+  if (!isOpen) return null;
   return (
     <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
       <div className="flex flex-col gap-space-5 sm:gap-space-6 w-full">

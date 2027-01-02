@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { ResultPanel, ResultHighlight } from './ResultPanel';
-import { Shuffle, Compass, Rocket, Map as MapIcon, Scale, Users, Repeat, User, Bluetooth, Gamepad2, Monitor, Settings2, LayoutGrid, Accessibility, Tv, Smartphone, Globe, MousePointer2, Keyboard, Hand, Layers, Expand, Brain, Network } from 'lucide-react';
+import { Shuffle, Compass, Rocket, Scale, Users, Repeat, User, Bluetooth, Gamepad2, Monitor, Settings2, LayoutGrid, Accessibility, Tv, Smartphone, Globe, MousePointer2, Keyboard, Hand, Layers, Expand, Brain, Network } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import laptopImg from "../../assets/settings_laptop.webp";
 import beforeMobile from "../../assets/settings_before_mobile.webp";
@@ -514,13 +514,7 @@ function Reception() {
   );
 }
 
-interface SettingsRedesignPopupProps {
-  isOpen: boolean;
-  onClose: () => void;
-  inline?: boolean;
-}
-
-export function SettingsRedesignPopup({ isOpen }: SettingsRedesignPopupProps) {
+export function SettingsRedesignPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
     <motion.div className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7">

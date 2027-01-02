@@ -1,18 +1,16 @@
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { ResultPanel, ResultHighlight } from './ResultPanel';
-import { ImageWithFallback } from './figma/ImageWithFallback';
-import svgPaths from "../../imports/svg-8dvhuk7ghz";
 import imgHandheldCompatibilityGif from "figma:asset/a0bd4d9bfd5b68d04c56e87ed54843c28e9d1ecf.gif";
 import { DeviceShot, ROG } from './DeviceShot';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import optPage from "../../assets/hc_optimized_page.webp";
 import optModal from "../../assets/hc_optimized_modal.webp";
 import mostlyPage from "../../assets/hc_mostly_page.webp";
 import mostlyModal from "../../assets/hc_mostly_modal.webp";
 import unsPage from "../../assets/hc_unsupported_page.webp";
 import unsModal from "../../assets/hc_unsupported_modal.webp";
-import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Library, Users } from 'lucide-react';
+import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-[0.42px]";
@@ -57,26 +55,6 @@ function Frame() {
   );
 }
 
-function ExternalLink() {
-  return (
-    <a 
-      href="https://www.xbox.com/en-US/handhelds/handheld-compatibility"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="relative shrink-0 size-[24px] cursor-pointer hover:opacity-70 transition-opacity" 
-      data-name="external-link"
-      aria-label="View the Handheld Compatibility page on xbox.com (opens in a new tab)"
-    >
-      <svg aria-hidden="true" className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
-        <g>
-          <path d={svgPaths.p1f4c3d00} stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-          <path d="M15 3H21V9" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-          <path d="M10 14L21 3" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-        </g>
-      </svg>
-    </a>
-  );
-}
 
 
 // ---- Case study content ----
@@ -350,164 +328,13 @@ function CaseContent() {
   );
 }
 
-interface HandheldPopupProps {
-  isOpen: boolean;
-  onClose: () => void;
-  inline?: boolean;
-}
-
-export function HandheldPopup({ isOpen, onClose, inline = false }: HandheldPopupProps) {
-  // Hide main app scrollbar, generate button, and scroll indicator when modal is open
-  useEffect(() => {
-    if (inline) return;
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) {
-        mainScrollContainer.style.overflow = 'hidden';
-      }
-      
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) {
-        customScrollbar.style.display = 'none';
-      }
-      
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) {
-        generateButton.style.display = 'none';
-      }
-      
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) {
-        scrollIndicator.style.display = 'none';
-      }
-    } else {
-      document.body.style.overflow = '';
-      
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) {
-        mainScrollContainer.style.overflow = '';
-      }
-      
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) {
-        customScrollbar.style.display = '';
-      }
-      
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) {
-        generateButton.style.display = '';
-      }
-      
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) {
-        scrollIndicator.style.display = '';
-      }
-    }
-    
-    return () => {
-      document.body.style.overflow = '';
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) {
-        mainScrollContainer.style.overflow = '';
-      }
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) {
-        customScrollbar.style.display = '';
-      }
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) {
-        generateButton.style.display = '';
-      }
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) {
-        scrollIndicator.style.display = '';
-      }
-    };
-  }, [isOpen]);
-
-  // Page mode: render the case study directly inside the page (no modal)
-  if (inline) {
-    if (!isOpen) return null;
-    return (
-      <motion.div
-        className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-stretch w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
-      >
-        <CaseContent />
-      </motion.div>
-    );
-  }
-
+export function HandheldPopup({ isOpen }: { isOpen: boolean }) {
+  if (!isOpen) return null;
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/50 z-[100]"
-          />
-
-          {/* Popup */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[92vw] sm:w-[85vw] max-w-[900px] max-h-[85vh] overflow-auto scrollbar-thin"
-            style={{
-              scrollbarWidth: 'thin',
-              scrollbarColor: 'rgba(0,0,0,0.22) transparent',
-            }}
-          >
-            <style>{`
-              .scrollbar-thin::-webkit-scrollbar {
-                width: 8px;
-              }
-              .scrollbar-thin::-webkit-scrollbar-track {
-                background: transparent;
-              }
-              .scrollbar-thin::-webkit-scrollbar-thumb {
-                background: rgba(0,0,0,0.22);
-                border-radius: 10px;
-                transition: opacity 0.2s;
-              }
-              .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-                background: rgba(0,0,0,0.3);
-              }
-            `}</style>
-            <div className="bg-bg content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end pb-space-6 md:pb-space-7 pt-space-8 px-space-5 sm:px-space-7 md:px-space-8 relative rounded-md ">
-              <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-md shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)]" />
-              
-              <Frame />
-              
-              <DeviceShot device={ROG} src={imgHandheldCompatibilityGif} alt="Handheld Compatibility Program interface on an ROG Xbox Ally" width={1456} height={840} />
-              
-              <ExternalLink />
-              
-              {/* Close button */}
-              <button
-                onClick={onClose}
-                className="absolute right-[24px] sm:right-[40px] md:right-[60px] size-[24px] sm:size-[26px] md:size-[28px] top-[12px] sm:top-[14px] md:top-[16px] hover:opacity-70 transition-opacity"
-                aria-label="Close popup"
-              >
-                <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 28 28">
-                  <g>
-                    <rect fill="var(--color-surface-strong)" height="28" rx="14" width="28" />
-                    <path d="M19 9L9 19" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                    <path d="M9 9L19 19" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                  </g>
-                </svg>
-              </button>
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+    <motion.div
+      className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-stretch w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
+    >
+      <CaseContent />
+    </motion.div>
   );
 }

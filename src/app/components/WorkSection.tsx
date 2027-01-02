@@ -422,14 +422,14 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
             <span><span className="sr-only">Back to </span>index</span>
           </button>
 
-          <HandheldPopup inline isOpen={activeSlug === 'handheld-compatibility'} onClose={closeCase} />
-          <BobsEntertainmentPopup inline isOpen={activeSlug === 'bobs-entertainment'} onClose={closeCase} />
-          <XboxGameArtPopup inline isOpen={activeSlug === 'xbox-game-art'} onClose={closeCase} />
-          <UclaLibraryPopup inline isOpen={activeSlug === 'ucla-library'} onClose={closeCase} />
-          <SettingsRedesignPopup inline isOpen={activeSlug === 'settings-redesign'} onClose={closeCase} />
-          <FiltersPopup inline isOpen={activeSlug === 'filters'} onClose={closeCase} />
-          <MahjongCoachPopup inline isOpen={activeSlug === 'mahjong-coach'} onClose={closeCase} />
-          <GameModeTaskSwitcherPopup inline isOpen={activeSlug === 'task-switcher'} onClose={closeCase} />
+          <HandheldPopup isOpen={activeSlug === 'handheld-compatibility'} />
+          <BobsEntertainmentPopup isOpen={activeSlug === 'bobs-entertainment'} />
+          <XboxGameArtPopup isOpen={activeSlug === 'xbox-game-art'} />
+          <UclaLibraryPopup isOpen={activeSlug === 'ucla-library'} />
+          <SettingsRedesignPopup isOpen={activeSlug === 'settings-redesign'} />
+          <FiltersPopup isOpen={activeSlug === 'filters'} />
+          <MahjongCoachPopup isOpen={activeSlug === 'mahjong-coach'} />
+          <GameModeTaskSwitcherPopup isOpen={activeSlug === 'task-switcher'} />
         </div>
       ) : (
         <>

@@ -1,10 +1,7 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { ResultPanel } from './ResultPanel';
-import { useState, useRef, useEffect } from 'react';
 import svgPaths from "../../imports/svg-o69cactyx9";
-import Maximize from "../../imports/Maximize2";
-import Minimize from "../../imports/Minimize";
 import imgHeroImage from "figma:asset/659f74717bdbad2f0b3a44a3ab16ca1c1fe66bd9.png";
 import imgImage49 from "figma:asset/c5ae07c93e4115b01beb676f6d72701d2ae9498a.png";
 import imgSearchSuggestions1 from "figma:asset/9f41fe3b12231a48e93731f866c75ea0379eae8e.png";
@@ -434,254 +431,30 @@ function FrameDesignSystem() {
   );
 }
 
-interface UclaLibraryPopupProps {
-  isOpen: boolean;
-  onClose: () => void;
-  inline?: boolean;
-}
-
-export function UclaLibraryPopup({ isOpen, onClose, inline = false }: UclaLibraryPopupProps) {
-  const [hasScrolled, setHasScrolled] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = scrollContainerRef.current;
-    if (!scrollContainer) return;
-
-    const handleScroll = () => {
-      if (scrollContainer.scrollTop > 20 && !hasScrolled) {
-        setHasScrolled(true);
-      } else if (scrollContainer.scrollTop <= 20 && hasScrolled) {
-        setHasScrolled(false);
-      }
-    };
-
-    scrollContainer.addEventListener('scroll', handleScroll);
-    return () => scrollContainer.removeEventListener('scroll', handleScroll);
-  }, [hasScrolled]);
-
-  // Prevent body scroll and hide main app scrollbar when modal is open
-  useEffect(() => {
-    if (inline) return;
-    if (isOpen) {
-      // Prevent body scroll
-      document.body.style.overflow = 'hidden';
-      
-      // Find and hide scrolling on the main scroll container
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) {
-        mainScrollContainer.style.overflow = 'hidden';
-      }
-      
-      // Hide the custom scrollbar component
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) {
-        customScrollbar.style.display = 'none';
-      }
-      
-      // Hide the generate button
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) {
-        generateButton.style.display = 'none';
-      }
-      
-      // Hide the scroll indicator
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) {
-        scrollIndicator.style.display = 'none';
-      }
-    } else {
-      document.body.style.overflow = '';
-      
-      // Restore the main scroll container
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) {
-        mainScrollContainer.style.overflow = '';
-      }
-      
-      // Restore the custom scrollbar component
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) {
-        customScrollbar.style.display = '';
-      }
-      
-      // Restore the generate button
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) {
-        generateButton.style.display = '';
-      }
-      
-      // Restore the scroll indicator
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) {
-        scrollIndicator.style.display = '';
-      }
-    }
-    
-    return () => {
-      document.body.style.overflow = '';
-      const mainScrollContainer = document.querySelector('.hide-scrollbar') as HTMLElement;
-      if (mainScrollContainer) {
-        mainScrollContainer.style.overflow = '';
-      }
-      const customScrollbar = document.querySelector('[data-custom-scrollbar]') as HTMLElement;
-      if (customScrollbar) {
-        customScrollbar.style.display = '';
-      }
-      const generateButton = document.querySelector('[data-generate-button]') as HTMLElement;
-      if (generateButton) {
-        generateButton.style.display = '';
-      }
-      const scrollIndicator = document.querySelector('[data-scroll-indicator]') as HTMLElement;
-      if (scrollIndicator) {
-        scrollIndicator.style.display = '';
-      }
-    };
-  }, [isOpen]);
-
-  const handleBackdropClick = (event: React.MouseEvent) => {
-    if (event.target === event.currentTarget) {
-      onClose();
-    }
-  };
-
-  // Page mode: render the case study directly inside the page (no modal)
-  if (inline) {
-    if (!isOpen) return null;
-    return (
-      <motion.div
-        className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
-      >
-<Reveal><Frame5 /></Reveal>
-                
-                <p className="font-['Work_Sans'] leading-heading min-w-full not-italic relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Encouraging students to refine their search when results fall short.</p>
-                
-                <Reveal><Frame2 /></Reveal>
-                
-                {/* All content sections */}
-                <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
-                  <Reveal><Frame6 /></Reveal>
-                  <Reveal><Frame25 /></Reveal>
-                  <Reveal><Frame44 /></Reveal>
-                  <Reveal><Frame18 /></Reveal>
-                  <Reveal><Frame19 /></Reveal>
-                  <Reveal><Frame27 /></Reveal>
-                  <Reveal><Frame28 /></Reveal>
-                  <Reveal><FrameDesignSystem /></Reveal>
-                  <Reveal><Frame39 /></Reveal>
-                </div>
-      </motion.div>
-    );
-  }
-
+export function UclaLibraryPopup({ isOpen }: { isOpen: boolean }) {
+  if (!isOpen) return null;
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={handleBackdropClick}
-            className="fixed inset-0 bg-black/50 z-[100]"
-          />
-
-          {/* Modal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className={`fixed z-[100] bg-bg shadow-[0px_4px_27.1px_0px_rgba(200,200,200,0.08)] overflow-hidden
-              ${isExpanded 
-                ? 'inset-0 m-0' 
-                : 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[88vw] sm:w-[88vw] md:w-[85vw] max-w-[900px] h-[75vh] sm:h-[92vh] md:h-[85vh] rounded-sm sm:rounded-md md:rounded-md lg:rounded-md'
-              }`}
-          >
-            {/* Scrollable container inside */}
-            <div 
-              ref={scrollContainerRef}
-              className={isExpanded ? 'h-full overflow-auto scrollbar-thin' : 'h-full overflow-auto scrollbar-thin'}
-              style={{
-                scrollbarWidth: 'thin',
-                scrollbarColor: 'rgba(0,0,0,0.22) transparent',
-              }}
-            >
-              <style>{`
-                .scrollbar-thin::-webkit-scrollbar {
-                  width: 8px;
-                }
-                .scrollbar-thin::-webkit-scrollbar-track {
-                  background: transparent;
-                }
-                .scrollbar-thin::-webkit-scrollbar-thumb {
-                  background: rgba(0,0,0,0.22);
-                  border-radius: 10px;
-                  opacity: ${hasScrolled ? 1 : 0};
-                  transition: opacity 0.3s ease;
-                }
-                .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-                  background: rgba(0,0,0,0.3);
-                }
-              `}</style>
+    <motion.div
+      className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end w-full max-w-[900px] mx-auto pb-space-6 md:pb-space-7"
+    >
+<Reveal><Frame5 /></Reveal>
               
-              {/* Content */}
-              <div className={`content-stretch flex flex-col gap-space-4 md:gap-space-5 items-end pb-space-6 md:pb-space-7 pt-space-8 relative ${
-                isExpanded ? 'px-space-5 sm:px-space-8 lg:px-space-section' : 'px-space-4 sm:px-space-7 md:px-space-8'
-              }`}>
-                
-                <Frame5 />
-                
-                <p className="font-['Work_Sans'] leading-heading min-w-full not-italic relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Encouraging students to refine their search when results fall short.</p>
-                
-                <Frame2 />
-                
-                {/* All content sections */}
-                <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
-                  <Frame6 />
-                  <Frame25 />
-                  <Frame44 />
-                  <Frame18 />
-                  <Frame19 />
-                  <Frame27 />
-                  <Frame28 />
-                  <FrameDesignSystem />
-                  <Frame39 />
-                </div>
-                
-                {/* Expand/Minimize button */}
-                <button
-                  onClick={() => setIsExpanded(!isExpanded)}
-                  className="absolute left-[24px] sm:left-[40px] md:left-[60px] size-[24px] sm:size-[26px] md:size-[28px] top-[12px] sm:top-[14px] md:top-[16px] hover:opacity-70 transition-opacity"
-                  aria-label={isExpanded ? "Minimize" : "Expand fullscreen"}
-                >
-                  {isExpanded ? <Minimize /> : <Maximize />}
-                </button>
-
-                {/* Close button */}
-                <button
-                  onClick={onClose}
-                  className="absolute right-[24px] sm:right-[40px] md:right-[60px] size-[24px] sm:size-[26px] md:size-[28px] top-[12px] sm:top-[14px] md:top-[16px] hover:opacity-70 transition-opacity"
-                  aria-label="Close popup"
-                >
-                  <div className="relative size-full">
-                    <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
-                      <g>
-                        <rect fill="var(--color-surface-strong)" height="24" rx="12" width="24" />
-                        <path d="M17 7L7 17" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-                        <path d="M7 7L17 17" stroke="var(--color-icon)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-                      </g>
-                    </svg>
-                  </div>
-                </button>
+              <p className="font-['Work_Sans'] leading-heading min-w-full not-italic relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Encouraging students to refine their search when results fall short.</p>
+              
+              <Reveal><Frame2 /></Reveal>
+              
+              {/* All content sections */}
+              <div className="content-stretch flex flex-col tracking-[0.42px] gap-space-section items-start relative shrink-0 w-full">
+                <Reveal><Frame6 /></Reveal>
+                <Reveal><Frame25 /></Reveal>
+                <Reveal><Frame44 /></Reveal>
+                <Reveal><Frame18 /></Reveal>
+                <Reveal><Frame19 /></Reveal>
+                <Reveal><Frame27 /></Reveal>
+                <Reveal><Frame28 /></Reveal>
+                <Reveal><FrameDesignSystem /></Reveal>
+                <Reveal><Frame39 /></Reveal>
               </div>
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+    </motion.div>
   );
 }
