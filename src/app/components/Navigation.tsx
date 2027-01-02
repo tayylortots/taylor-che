@@ -18,9 +18,11 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
       transition={{ duration: 1, delay: 0.5 }}
       className="absolute top-[40px] left-0 right-0 flex justify-center z-50 pointer-events-auto intro-menu"
     >
-      <div className="relative">
+      <div className="relative" data-site-menu="">
       <div
         data-menu
+        role="navigation"
+        aria-label="Main"
         className="flex gap-[4px] items-center justify-center p-[5px] relative rounded-[60px] border border-[#e5e5e5] bg-white/50 backdrop-blur-sm"
         style={{
           backgroundImage: "linear-gradient(100.227deg, rgba(255, 255, 255, 0.2) 8.6627%, rgba(255, 255, 255, 0) 105.84%)"
@@ -112,7 +114,9 @@ function CursorSwitch() {
 function NavItem({ label, isActive, onClick }: { label: string; isActive: boolean; onClick: () => void }) {
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-current={isActive ? 'true' : undefined}
       className={`
         relative px-[16px] py-[7px] rounded-[60px] after:content-[''] after:absolute after:inset-x-0 after:-inset-y-[7px] transition-all duration-300 cursor-pointer
         ${isActive
@@ -121,7 +125,7 @@ function NavItem({ label, isActive, onClick }: { label: string; isActive: boolea
         }
       `}
     >
-      <span className="font-['Work_Sans'] block leading-[normal] not-italic text-[#767676] text-[14px] tracking-wide">
+      <span className={`font-['Work_Sans'] block leading-[normal] not-italic text-[14px] tracking-wide ${isActive ? 'text-[#686868]' : 'text-[#767676]'}`}>
         {label}
       </span>
     </button>

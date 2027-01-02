@@ -43,6 +43,7 @@ const FEATURED = 1;
 import { MahjongCoachPopup } from './MahjongCoachPopup';
 import { MahjongTilesPlay } from './MahjongTilesPlay';
 import mahjongMock from '../../assets/mj_game.webp';
+import { quietFocus } from './quietFocus';
 const projects: Project[] = [
   {
     title: "Redesigning Xbox Settings across every device",
@@ -210,7 +211,7 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
           {project.label}
         </span>
         <div>
-          <p className="text-[16px] md:text-[18px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">
+          <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.2] tracking-[-0.01em] text-[#6b6b6b]">
             {project.title}
           </p>
           <p className="mt-[8px] md:mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#5a5a5a]">
@@ -311,8 +312,8 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
       </div>
       <div className="px-[6px] pt-[2px] pb-[8px] md:px-[8px] md:pb-[10px] pr-[52px] md:pr-[64px] min-h-[68px] md:min-h-[84px] flex flex-col gap-[4px]">
         <span className="flex items-center gap-[6px] text-[11px] md:text-[12px] tracking-[0.06em] text-[#6b6b6b]">{project.label}</span>
-        <p className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-[#6b6b6b] lg:text-[#858585]">{project.title}</p>
-        {project.problem && <p className="mt-[2px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#8a8a8a]">{project.problem}</p>}
+        <p role="heading" aria-level={3} className="text-[16px] md:text-[18px] font-medium leading-[1.25] tracking-[-0.01em] text-[#6b6b6b]">{project.title}</p>
+        {project.problem && <p className="mt-[2px] text-[12px] sm:text-[13px] md:text-[14px] leading-[1.4] text-[#6b6b6b]">{project.problem}</p>}
       </div>
       <CornerNotch />
     </motion.a>
@@ -342,6 +343,14 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
   const prevSlugRef = useRef<string | null>(activeSlug);
   const savedScrollRef = useRef<number | null>(null);
 
+  const openerRef = useRef<string | null>(null); // what the case study was opened from, to go back to it
+
+  // The browser tab, and what a screen reader says first, name the page
+  useEffect(() => {
+    const title = Object.keys(CASE_SLUGS).find((t) => CASE_SLUGS[t] === activeSlug);
+    document.title = title ? `${title} | Taylor Che` : 'Taylor Che';
+  }, [activeSlug]);
+
   const getScroller = () => document.querySelector('.hide-scrollbar') as HTMLElement | null;
 
   // Show the case study that matches the current URL (or the index when none)
@@ -353,6 +362,11 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
     const scroller = getScroller();
     if (slug && !prev && scroller) savedScrollRef.current = scroller.scrollTop;
     prevSlugRef.current = slug;
+    if (slug && !prev) {
+      const word = document.activeElement?.closest<HTMLElement>('[data-word]')?.dataset.word;
+      openerRef.current = word ? `[data-word="${word}"]` : `a[href="/work/${slug}"]`;
+    }
+    const inMenu = !!document.activeElement?.closest('[data-site-menu]');
 
     setActiveSlug(slug);
     onPopupChange(slug !== null);
@@ -364,6 +378,9 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
       if (!el) return;
       const top = slug ? 0 : (savedScrollRef.current ?? el.clientHeight);
       el.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
+      // Opening moves on to the case study's title, which is then read out; going back returns to where it was opened
+      if (slug) quietFocus(document.querySelector('[data-page-title]'));
+      else if (!inMenu) quietFocus(openerRef.current ? document.querySelector(openerRef.current) : document.querySelector('[data-projects]'));
     }));
   };
 
@@ -399,10 +416,10 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
             onClick={closeCase}
             className="group flex items-center gap-[8px] mb-[24px] sm:mb-[32px] font-['Work_Sans'] text-[#767676] text-[14px] sm:text-[16px] md:text-[18px] hover:opacity-70 transition-opacity cursor-pointer"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-[2px]">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-[2px]">
               <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            index
+            <span><span className="sr-only">Back to </span>index</span>
           </button>
 
           <HandheldPopup inline isOpen={activeSlug === 'handheld-compatibility'} onClose={closeCase} />
@@ -423,7 +440,7 @@ function WorkContent({ isVisible, onPopupChange }: { isVisible: boolean; onPopup
         animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <p className="font-['Work_Sans'] leading-[normal] not-italic text-[#8c8c8c] text-[60px] sm:text-[90px] md:text-[128px] w-full">
+        <p role="heading" aria-level={2} tabIndex={-1} data-projects="" className="font-['Work_Sans'] leading-[normal] not-italic text-[#8c8c8c] text-[60px] sm:text-[90px] md:text-[128px] w-full">
           Index
         </p>
       </motion.div>

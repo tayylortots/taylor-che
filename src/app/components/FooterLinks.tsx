@@ -70,7 +70,7 @@ void main(){
   gl_FragColor=vec4(mix(col,ink,ln)*skin,skin);
 }`;
 
-export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop: () => void }) {
+export function FooterLinks({ isRevealed, onTop, onReach }: { isRevealed: boolean; onTop: () => void; onReach: () => void }) {
   const zone = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const on = useRef(false);
   const wake = useRef(() => {});
@@ -105,7 +105,7 @@ export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop:
       const cs = getComputedStyle(words[0]); fs = parseFloat(cs.fontSize); x.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`; if ('letterSpacing' in x) (x as any).letterSpacing = cs.letterSpacing;
       const m = x.measureText('x'), asc = m.fontBoundingBoxAscent ?? fs * 0.95, desc = m.fontBoundingBoxDescent ?? fs * 0.25; const g = x.createLinearGradient(W / 2 - fs * 2.1, 0, W / 2 + fs * 2.1, 0); INK.forEach(([at, col]) => g.addColorStop(at as number, col as string)); x.fillStyle = g;
       const z = el.getBoundingClientRect(); zx = z.left - r.left; zy = z.top - r.top; zw = z.width; zh = z.height;
-      rows = words.map(label); words.forEach((a, i) => { const b = rows[i]; x.fillText(a.textContent!, b.left, b.top + (b.h - asc - desc) / 2 + asc); });
+      rows = words.map(label); words.forEach((a, i) => { const b = rows[i]; x.fillText(a.firstElementChild!.textContent!, b.left, b.top + (b.h - asc - desc) / 2 + asc); });
       // the small lines above and below, so they bend too when the cursor and the drops are one
       cv.parentElement!.querySelectorAll<HTMLElement>('[data-small]').forEach((n) => {
         const s = getComputedStyle(n); x.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if ('letterSpacing' in x) (x as any).letterSpacing = s.letterSpacing; x.fillStyle = s.color;
@@ -182,24 +182,24 @@ export function FooterLinks({ isRevealed, onTop }: { isRevealed: boolean; onTop:
   const small = "font-['Work_Sans'] text-[#767676] text-[13px] sm:text-[16px] leading-normal";
   const rise = (delay: number) => ({ initial: false as const, animate: { opacity: isRevealed ? 1 : 0, y: isRevealed ? 0 : 14 }, transition: { duration: isRevealed ? 0.7 : 0.3, delay: isRevealed ? delay : 0, ease: 'easeOut' as const } });
   return (
-    <footer className="absolute inset-0 z-20 overflow-hidden pointer-events-none" style={{ containerType: 'size', visibility: isRevealed ? 'visible' : 'hidden', transition: `visibility 0s ${isRevealed ? '0s' : '.4s'}` }}>
+    <footer className="absolute inset-0 z-20 overflow-hidden pointer-events-none" style={{ containerType: 'size' }} onFocus={() => { if (!isRevealed) onReach(); }}>{/* always there for the keyboard and screen readers: reaching a link brings the footer up */}
       <style>{HEADLINE}</style>
       <div className="absolute inset-x-0 top-0 bottom-[64px] sm:bottom-[72px] flex flex-col items-center justify-center">
         <motion.p {...rise(0.1)} data-small="" className="m-0 font-['Work_Sans'] text-[#767676] text-[15px] sm:text-[18px] leading-normal mb-[10px] sm:mb-[14px]">Come say hi! :)</motion.p>
         <motion.nav
           ref={zone} aria-label="Links" data-glass=""
-          className="headline relative w-[min(92cqw,6.4em)] pointer-events-auto flex flex-col items-center"
-          style={{ fontSize: 'min(16.5cqw, 11.8cqh, 116px)', lineHeight: 1.14, letterSpacing: '-.035em' }}
+          className="headline relative w-[min(92cqw,6.4em)] flex flex-col items-center"
+          style={{ pointerEvents: isRevealed ? 'auto' : 'none', fontSize: 'min(16.5cqw, 11.8cqh, 116px)', lineHeight: 1.14, letterSpacing: '-.035em' }}
         >
           {LINKS.map((l, i) => (
             <motion.a {...rise(0.3 + i * 0.16)} style={GRAY} key={l.title} href={l.url} {...(l.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} onClick={pop} className="block w-full text-center rounded-[20px] outline-offset-[-4px] focus-visible:outline-2 focus-visible:outline-[#767676] [-webkit-tap-highlight-color:transparent]">
-              <span>{l.title}</span>
+              <span>{l.title}</span>{!l.url.startsWith('mailto:') && <span className="sr-only" style={{ WebkitTextFillColor: 'initial' }}> (opens in a new tab)</span>}
             </motion.a>
           ))}
         </motion.nav>
       </div>
       <motion.div {...rise(0.3 + LINKS.length * 0.16)} className="absolute inset-x-0 bottom-[22px] sm:bottom-[32px] flex justify-center">
-        <button type="button" data-small="" onClick={onTop} className={`${small} inline-flex items-center gap-[8px] px-[14px] py-[8px] rounded-[60px] bg-transparent border-0 cursor-pointer pointer-events-auto focus-visible:outline-2 focus-visible:outline-[#767676]`}>
+        <button type="button" data-small="" onClick={onTop} className={`${small} inline-flex items-center gap-[8px] px-[14px] py-[8px] rounded-[60px] bg-transparent border-0 cursor-pointer ${isRevealed ? 'pointer-events-auto' : ''} focus-visible:outline-2 focus-visible:outline-[#767676]`}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="#8c8c8c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           Back to top
         </button>

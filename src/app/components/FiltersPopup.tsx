@@ -57,7 +57,7 @@ function Head({ label, title }: { label: string; title: string }) {
   return (
     <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className={LABEL}>{label}</p>
-      <p className={BIG}>{title}</p>
+      <p role="heading" aria-level={2} className={BIG}>{title}</p>
     </div>
   );
 }
@@ -121,12 +121,12 @@ function Frame() {
       <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Shipped</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 681 1">
+          <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 681 1">
             <line stroke="#989898" x2="681" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Filtering and sorting across Xbox</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Filtering and sorting across Xbox</p>
     </div>
   );
 }
@@ -141,7 +141,7 @@ function Overview() {
     <div className="flex flex-col gap-[32px] sm:gap-[40px] md:gap-[56px] w-full">
       <div className="content-stretch flex flex-col lg:flex-row gap-[24px] sm:gap-[32px] md:gap-[40px] items-start relative shrink-0 w-full">
         <div className="flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start w-full lg:flex-[1_0_0]">
-          <p className={LABEL}>Overview</p>
+          <p role="heading" aria-level={2} className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>
             I led the initial UX exploration for a unified filtering experience, including the interaction model for the redesigned filter panel. The framework was subsequently refined with design-system and engineering partners and carried forward into the new PC app experience. Along the way, the existing PC app shipped the redesigned header and quick filters.
           </p>
@@ -162,7 +162,7 @@ function Overview() {
           <div key={i.h} className="flex items-start sm:flex-col gap-[14px] sm:gap-[12px]">
             <Icon icon={i.icon} />
             <div className="flex flex-col gap-[4px]">
-              <p className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">{i.h}</p>
+              <p role="heading" aria-level={3} className="text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">{i.h}</p>
               <p className="text-[#767676] text-[12px] sm:text-[14px] leading-[1.4]">{i.t}</p>
             </div>
           </div>
@@ -241,7 +241,7 @@ function Approach() {
           <div key={st.n} className="relative grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-[14px] md:gap-[28px] md:items-center">
             <span aria-hidden className="hidden sm:flex absolute -left-[52px] top-0 md:top-1/2 md:-translate-y-1/2 size-[28px] items-center justify-center rounded-full bg-white border border-[#dcdcdc] text-[#767676] font-['Work_Sans'] text-[12px]">{st.n}</span>
             <div className="flex flex-col gap-[8px] sm:gap-[10px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[18px] md:text-[20px] tracking-[0.42px]">{st.h}</p>
+              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[18px] md:text-[20px] tracking-[0.42px]">{st.h}</p>
               <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{st.t}</p>
               {st.points && (
                 <div className="flex flex-col gap-[8px] pt-[6px]">
@@ -355,7 +355,7 @@ function Decisions() {
           <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[12px] sm:gap-[16px]`}>
             <Icon icon={c.icon} tone="white" />
             <div className="flex flex-col gap-[6px]">
-              <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
+              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
               <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{c.t}</p>
             </div>
           </div>
@@ -377,7 +377,7 @@ function Learnings() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px]">
         {items.map((p) => (
           <div key={p.h} className="flex flex-col gap-[6px]">
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
+            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
             <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
           </div>
         ))}
@@ -397,7 +397,7 @@ function NorthStar() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px] md:gap-[24px] w-full">
         {cols.map((c) => (
           <div key={c.h} className={`${PANEL} p-[16px] sm:p-[20px] md:p-[24px] flex flex-col gap-[8px]`}>
-            <p className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
+            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[16px] sm:text-[16px] md:text-[18px] tracking-[0.42px]">{c.h}</p>
             <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{c.t}</p>
           </div>
         ))}
@@ -490,7 +490,7 @@ function Collaboration() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-[20px] sm:gap-[24px] w-full border-t border-[#ebebeb] pt-[20px] sm:pt-[24px]">
         {parts.map((p) => (
           <div key={p.h} className="flex flex-col gap-[6px]">
-            <p className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
+            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-[#666] text-[14px] sm:text-[16px] tracking-[0.42px]">{p.h}</p>
             <p className="font-['Work_Sans'] text-[#767676] text-[12px] sm:text-[14px] leading-[1.45] tracking-[0.42px]">{p.t}</p>
           </div>
         ))}

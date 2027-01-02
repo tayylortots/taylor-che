@@ -188,3 +188,9 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* titles that take the focus when a page opens: read out by screen readers, nothing to press, so no outline */
+[data-page-title]:focus,
+[data-projects]:focus {
+  outline: none;
+}

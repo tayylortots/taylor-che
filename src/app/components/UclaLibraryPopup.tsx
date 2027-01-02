@@ -26,12 +26,12 @@ function Frame5() {
       <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">Redesign</p>
       <div className="h-0 relative flex-1 hidden sm:block">
         <div className="absolute inset-[-1px_0_0_0]">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 675 1">
+          <svg aria-hidden="true" className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 675 1">
             <line stroke="#989898" x2="675" y1="0.5" y2="0.5" />
           </svg>
         </div>
       </div>
-      <p className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">UCLA Library search experience</p>
+      <p role="heading" aria-level={1} tabIndex={-1} data-page-title="" className="font-['Work_Sans'] leading-[normal] not-italic relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px]">UCLA Library search experience</p>
     </div>
   );
 }
@@ -51,7 +51,7 @@ function Frame2() {
 function Frame7() {
   return (
     <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
-      <p className="leading-[normal] relative shrink-0 text-[#666]">Overview</p>
+      <p role="heading" aria-level={2} className="leading-[normal] relative shrink-0 text-[#666]">Overview</p>
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#767676] w-full">As designers for the UCLA Library, we spent the year identifying pain points in Primo, the search engine that supports over 40,000 students, to improve the library search experience.</p>
     </div>
   );
@@ -60,7 +60,7 @@ function Frame7() {
 function Frame8() {
   return (
     <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[6px] sm:gap-[7px] md:gap-[8px] items-start not-italic relative shrink-0 text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] w-full">
-      <p className="leading-[normal] relative shrink-0 text-[#666]">Outcome</p>
+      <p role="heading" aria-level={3} className="leading-[normal] relative shrink-0 text-[#666]">Outcome</p>
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#767676] w-full">Over six months, I identified major areas for improvement and presented issues and recommendations for enhancing Primo to a UC board of 10+ representatives, receiving strong positive feedback.</p>
     </div>
   );
@@ -115,7 +115,7 @@ function Frame23() {
   return (
     <div className="content-stretch flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] items-start relative w-full sm:flex-[1_0_0]">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The problem</p>
-      <p className="leading-[normal] relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">Search results lack relevance, context, and error support</p>
+      <p role="heading" aria-level={2} className="leading-[normal] relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">Search results lack relevance, context, and error support</p>
     </div>
   );
 }
@@ -158,7 +158,7 @@ function Frame22() {
   return (
     <div className="content-stretch flex flex-col gap-[10px] sm:gap-[13px] md:gap-[16px] items-start relative w-full sm:flex-[1_0_0]">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">User research</p>
-      <p className="leading-[normal] relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">In fact, here are what users say about the current experience...</p>
+      <p role="heading" aria-level={2} className="leading-[normal] relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">In fact, here are what users say about the current experience...</p>
     </div>
   );
 }
@@ -228,7 +228,7 @@ function Frame18() {
   return (
     <div className="bg-[#f9f8f8] min-h-[160px] sm:min-h-[220px] md:min-h-[280px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[16px] sm:p-[20px] md:p-[24px]">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">Balancing the needs of two audiences</p>
+        <p role="heading" aria-level={2} className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">Balancing the needs of two audiences</p>
         <p className="leading-[0] relative text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">
           <span className="leading-[normal] text-[#666]">Students</span>
           <span className="leading-[normal]">{` wanted a simple search experience, as if performing a Google Search, but`}</span>
@@ -244,7 +244,7 @@ function Frame47() {
   return (
     <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">Ideating</p>
-      <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Initial proposed ideas</p>
+      <p role="heading" aria-level={2} className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Initial proposed ideas</p>
       <p className="leading-[0] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px]">{`From looking at `}</span>
         <span className="leading-[18px] sm:leading-[20px] md:leading-[22px] text-[#666]">11 different library sites</span>
@@ -258,11 +258,11 @@ function IdeaRow({ image, number, title }: { image: string; number: string; titl
   return (
     <div className="content-stretch flex flex-col sm:flex-row gap-[24px] sm:gap-[28px] md:gap-[40px] items-start sm:items-center relative shrink-0 w-full">
       <div className="bg-[#3b3b3b] h-[180px] sm:h-[260px] md:h-[336px] overflow-clip relative rounded-[6px] sm:rounded-[7px] md:rounded-[8px] shrink-0 w-full sm:w-[240px] md:w-[357px] flex items-center justify-center">
-        <img loading="lazy" decoding="async" alt={`Idea ${number}`} className="max-w-[85%] max-h-[60%] object-contain pointer-events-none" src={image} />
+        <img loading="lazy" decoding="async" alt={`Mockup for ${number}`} className="max-w-[85%] max-h-[60%] object-contain pointer-events-none" src={image} />
       </div>
       <div className="content-stretch flex flex-col gap-[6px] sm:gap-[7px] md:gap-[8px] items-start justify-center leading-[18px] sm:leading-[20px] md:leading-[22px] min-h-px min-w-px relative text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px] sm:flex-[1_0_0]">
         <p className="font-['Work_Sans'] font-normal relative shrink-0 text-[#666]">{number}</p>
-        <p className="font-['Work_Sans'] font-normal relative shrink-0">{title}</p>
+        <p role="heading" aria-level={3} className="font-['Work_Sans'] font-normal relative shrink-0">{title}</p>
       </div>
     </div>
   );
@@ -303,7 +303,7 @@ function Frame27() {
   return (
     <div className="bg-[#f9f8f8] min-h-[180px] sm:min-h-[240px] md:min-h-[300px] overflow-clip relative rounded-[12px] sm:rounded-[16px] md:rounded-[20px] shrink-0 w-full p-[16px] sm:p-[20px] md:p-[24px]">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic tracking-[0.42px] whitespace-pre-wrap">
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">A surprise constraint</p>
+        <p role="heading" aria-level={2} className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px] w-full">A surprise constraint</p>
         <p className="leading-[0] relative text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-full">
           <span className="leading-[normal]">{`Primo, our back-end service, is very constrained. After reviewing the wireframes with our PM and developers, we determined that `}</span>
           <span className="leading-[normal] text-[#666]">Primo's backend limitations would prevent the implementation of a "suggestions" feature</span>
@@ -318,7 +318,7 @@ function Frame36() {
   return (
     <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">The solution</p>
-      <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Prioritizing impact within a smaller design scope</p>
+      <p role="heading" aria-level={2} className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Prioritizing impact within a smaller design scope</p>
       <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Returning to the drawing board, we focused on two shippable features that would still provide students with guidance when navigating Primo's search.</p>
     </div>
   );
@@ -410,11 +410,11 @@ function FrameDesignSystem() {
     <div className="content-stretch flex flex-col gap-[40px] sm:gap-[56px] md:gap-[72px] items-start relative shrink-0 w-full">
       <div className="content-stretch flex flex-col font-['Work_Sans'] gap-[10px] sm:gap-[13px] md:gap-[16px] items-start not-italic relative shrink-0 tracking-[0.42px] w-full">
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] relative shrink-0 text-[#666] text-[12px] sm:text-[14px] md:text-[16px]">Design system</p>
-        <p className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Aligning Primo with the new UCLA Library design system</p>
+        <p role="heading" aria-level={2} className="leading-[normal] min-w-full relative shrink-0 text-[#767676] sm:text-[#8c8c8c] text-[18px] sm:text-[24px] md:text-[32px] w-[min-content] whitespace-pre-wrap">Aligning Primo with the new UCLA Library design system</p>
         <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] min-w-full relative shrink-0 text-[#767676] text-[12px] sm:text-[14px] md:text-[16px] w-[min-content] whitespace-pre-wrap">Alongside the search features, I redesigned Primo's interface components to align more closely with the new UCLA Library web design system, so the search tool feels like part of the same library experience. I redrew the buttons, links, form controls, labels, and navigation actions with their default and hover states, then rebuilt the key screens with them.</p>
       </div>
       <div className="flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] w-full">
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">Components</p>
+        <p role="heading" aria-level={3} className="leading-[18px] sm:leading-[20px] md:leading-[22px] font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">Components</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-[12px] sm:gap-x-[16px] md:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[48px] w-full">
         <DsTile className="md:col-span-3" src={imgDsButtons} alt="Primary button styles on desktop and mobile, default and hover, with and without an arrow" label="Buttons" caption="Primary buttons for desktop and mobile, default and hover." />
         <DsTile className="md:col-span-3" src={imgDsControls} alt="Toggle, checkbox, label and navigation bar button styles" label="Controls" caption="Toggle, checkbox, label, and nav bar button states." />
@@ -423,7 +423,7 @@ function FrameDesignSystem() {
         </div>
       </div>
       <div className="flex flex-col gap-[16px] sm:gap-[20px] md:gap-[24px] w-full">
-        <p className="leading-[18px] sm:leading-[20px] md:leading-[22px] font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">In context</p>
+        <p role="heading" aria-level={3} className="leading-[18px] sm:leading-[20px] md:leading-[22px] font-['Work_Sans'] text-[#666] text-[12px] sm:text-[14px] md:text-[16px] tracking-[0.42px]">In context</p>
         <div className="grid grid-cols-1 md:grid-cols-6 gap-x-[12px] sm:gap-x-[16px] md:gap-x-[24px] gap-y-[32px] sm:gap-y-[40px] md:gap-y-[48px] w-full">
         <DsTile className="md:col-span-3" src={imgDsAccess} alt="Access Online and Request pop-up using the redesigned components" label="Access Online" caption="The access and request pop-up, rebuilt with the new buttons and links." />
         <DsTile className="md:col-span-3" src={imgDsCriteria} alt="Advanced Search modal using the redesigned form components" label="Advanced Search" caption="The Advanced Search form with the updated tabs, radio options, filter rows, and drop-downs." />
