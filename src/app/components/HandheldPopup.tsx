@@ -11,24 +11,9 @@ import mostlyModal from "../../assets/hc_mostly_modal.webp";
 import unsPage from "../../assets/hc_unsupported_page.webp";
 import unsModal from "../../assets/hc_unsupported_modal.webp";
 import { Gauge, ShieldCheck, Compass, Gamepad2, Settings2, BadgeCheck, PanelRight, MessageSquare, Users } from 'lucide-react';
+import { BODY, LABEL, CARD_TITLE, PANEL, CARD, CHIP, CARD_GRID, Section, Icon, Item } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import type { LucideIcon } from 'lucide-react';
-
-const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
-const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
-const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-
-function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
-  return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md ${tone === 'white' ? 'bg-bg' : 'bg-surface-strong'} text-text-soft`}>
-      <I className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
-    </span>
-  );
-}
-
-function Section({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
-}
 
 function Frame() {
   return (
@@ -77,14 +62,11 @@ function OverviewGroup() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
         {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
+          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
-          <div key={i.h} className="flex sm:flex-col gap-space-3 sm:gap-space-4 items-start">
+          <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
             <Icon icon={i.icon} />
-            <div className="flex flex-col gap-space-1">
-              <p role="heading" aria-level={3} className={LABEL}>{i.h}</p>
-              <p className={BODY}>{i.t}</p>
-            </div>
+            <Item title={i.h}>{i.t}</Item>
           </div>
         ))}
       </div>
@@ -111,18 +93,18 @@ function Challenge() {
   return (
     <Section>
       <SectionHead label="The challenge" title="Compatibility isn't a yes or no." />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+        <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {cases.map((c) => (
           <div key={c.t} className={`${PANEL} p-space-4 md:p-space-5 flex items-center gap-space-4`}>
-            <Icon icon={c.icon} tone="white" />
-            <p className="font-['Work_Sans'] text-text text-small md:text-body leading-body tracking-body">{c.t}</p>
+            <Icon icon={c.icon} onPanel />
+            <p className={CARD_TITLE}>{c.t}</p>
           </div>
         ))}
       </div>
       <p className={`${BODY} w-full`}>On a small handheld screen, I couldn't show everything. I had to decide:</p>
       <div className="flex flex-wrap gap-space-2 w-full">
         {questions.map((q) => (
-          <span key={q} className="font-['Work_Sans'] text-text-muted text-caption sm:text-small tracking-body border border-border rounded-full px-space-4 py-space-2">{q}</span>
+          <span key={q} className={CHIP}>{q}</span>
         ))}
       </div>
     </Section>
@@ -138,14 +120,11 @@ function Design() {
   return (
     <Section>
       <SectionHead label="What I designed" title="Technical detail, kept simple." />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+        <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-3`}>
         {parts.map((p) => (
-          <div key={p.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 sm:gap-space-5`}>
-            <Icon icon={p.icon} tone="white" />
-            <div className="flex flex-col gap-space-1 font-['Work_Sans'] tracking-body">
-              <p role="heading" aria-level={3} className="text-text text-small sm:text-body md:text-lead leading-heading">{p.h}</p>
-              <p className="text-text-muted text-caption md:text-small leading-body">{p.t}</p>
-            </div>
+          <div key={p.h} className={CARD}>
+            <Icon icon={p.icon} onPanel />
+            <Item card title={p.h}>{p.t}</Item>
           </div>
         ))}
       </div>
@@ -220,14 +199,11 @@ function Collaboration() {
   return (
     <Section>
       <SectionHead label="How I worked" title="Making complicated information easy to read." />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+        <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {partners.map((x) => (
           <div key={x.who} className={`${PANEL} p-space-4 md:p-space-5 flex items-start gap-space-4`}>
-            <Icon icon={x.icon} tone="white" />
-            <div className="flex flex-col gap-space-1">
-              <p className="font-['Work_Sans'] text-text text-small md:text-body tracking-body">{x.who}</p>
-              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{x.t}</p>
-            </div>
+            <Icon icon={x.icon} onPanel />
+            <Item card title={x.who}>{x.t}</Item>
           </div>
         ))}
       </div>
@@ -241,7 +217,7 @@ function Collaboration() {
 function Impact() {
   return (
     <ResultPanel
-      icon={<Icon icon={BadgeCheck} />}
+      icon={<Icon icon={BadgeCheck} onPanel />}
       label="The result"
       title="Compatibility information players can trust."
       stats={[
@@ -300,11 +276,11 @@ function HeroLink() {
 function CaseContent() {
   return (
     <>
-      <div className="flex flex-col gap-space-5 sm:gap-space-6 w-full">
+      <div className="flex flex-col gap-space-4 md:gap-space-5 w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><HeroLink /></Reveal>
+        <Reveal className="pt-space-2 md:pt-space-5"><OverviewGroup /></Reveal>
       </div>
-      <Reveal><OverviewGroup /></Reveal>
       <Reveal><Problem /></Reveal>
       <Reveal><Challenge /></Reveal>
       <Reveal><Design /></Reveal>

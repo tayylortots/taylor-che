@@ -29,6 +29,7 @@ import acrossLibrary from '../../assets/filters_across_library.mp4';
 import acrossLibraryPoster from '../../assets/filters_across_library_poster.webp';
 import acrossStore from '../../assets/filters_across_store.mp4';
 import acrossStorePoster from '../../assets/filters_across_store_poster.webp';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, PANEL, CARD, BIG_PANEL, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -48,22 +49,6 @@ const IMG: Record<string, string | undefined> = {
   designPanel: panelImg, // wireframe: redesigned filter panel
   shippedHeader: headerShippedImg, // redesigned header, existing PC app
 };
-
-const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
-const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
-const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-
-function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
-  return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md ${tone === 'white' ? 'bg-bg' : 'bg-surface-strong'} text-text-soft`}>
-      <I className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
-    </span>
-  );
-}
-
-function Section({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
-}
 
 // A picture, or a clearly labelled placeholder until the image is added.
 const R_STD = 'rounded-sm sm:rounded-md';
@@ -148,14 +133,11 @@ function Overview() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
         {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
+          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
-          <div key={i.h} className="flex items-start sm:flex-col gap-space-4 sm:gap-space-3">
+          <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
             <Icon icon={i.icon} />
-            <div className="flex flex-col gap-space-1">
-              <p role="heading" aria-level={3} className="text-text text-small md:text-body">{i.h}</p>
-              <p className="text-text-muted text-caption sm:text-small leading-body">{i.t}</p>
-            </div>
+            <Item title={i.h}>{i.t}</Item>
           </div>
         ))}
       </div>
@@ -206,17 +188,17 @@ function Approach() {
         {steps.map((st) => (
           <div key={st.n} className="relative grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-space-4 md:gap-space-5 md:items-center">
             <span aria-hidden className="hidden sm:flex absolute -left-space-8 top-0 md:top-1/2 md:-translate-y-1/2 size-control-sm items-center justify-center rounded-full bg-bg border border-border-strong text-text-muted font-['Work_Sans'] text-caption">{st.n}</span>
-            <div className="flex flex-col gap-space-2 ">
-              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-body sm:text-lead tracking-body">{st.h}</p>
-              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{st.t}</p>
+            <div className="flex flex-col gap-space-2">
+              <p role="heading" aria-level={3} className={CARD_TITLE}>{st.h}</p>
+              <p className={CARD_TEXT}>{st.t}</p>
               {st.points && (
                 <div className="flex flex-col gap-space-2 pt-space-2">
                   <p className="font-['Work_Sans'] text-text text-caption tracking-body">The important changes we made</p>
                   <ul className="flex flex-col gap-space-2">
                     {st.points.map((pt) => (
                       <li key={pt.t} className="flex items-center gap-space-2">
-                        <Icon icon={pt.icon} tone="white" />
-                        <span className="font-['Work_Sans'] text-text text-caption sm:text-small tracking-body">{pt.t}</span>
+                        <Icon icon={pt.icon} onPanel />
+                        <span className="text-text text-small">{pt.t}</span>
                       </li>
                     ))}
                   </ul>
@@ -293,12 +275,12 @@ function AcrossPages() {
   return (
     <Section>
       <SectionHead label="Across pages" title="The same pattern, tuned to each page." />
-        <div className="bg-surface rounded-sm sm:rounded-md p-space-4 sm:p-space-5 md:p-space-7 flex flex-col gap-space-5 sm:gap-space-7 md:gap-space-8">
+        <div className={BIG_PANEL}>
         {pages.map((p) => (
-          <div key={p.name} className="flex flex-col gap-space-3 sm:gap-space-4">
-            <div className="flex flex-col gap-space-1 max-w-text">
+          <div key={p.name} className="flex flex-col gap-space-4">
+            <div className="flex flex-col gap-space-2 max-w-text">
               <p className={LABEL}>{p.name}, new PC app</p>
-              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{p.t}</p>
+              <p className={BODY}>{p.t}</p>
             </div>
             <LazyVideo src={p.src} poster={p.poster} label={`${p.name} filters, with each clicked control highlighted`} ratio={p.ratio} />
           </div>
@@ -316,14 +298,11 @@ function Decisions() {
   return (
     <Section>
       <SectionHead label="Decisions" title="Showing the right filters in the right place." />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+        <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {items.map((c) => (
-          <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-3 sm:gap-space-4`}>
-            <Icon icon={c.icon} tone="white" />
-            <div className="flex flex-col gap-space-2">
-              <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-body md:text-lead tracking-body">{c.h}</p>
-              <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{c.t}</p>
-            </div>
+          <div key={c.h} className={CARD}>
+            <Icon icon={c.icon} onPanel />
+            <Item card title={c.h}>{c.t}</Item>
           </div>
         ))}
       </div>
@@ -340,12 +319,9 @@ function Learnings() {
   return (
     <Section>
       <SectionHead label="What I learned" title="Clear rules make a system last." />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5">
+        <div className={`${PLAIN_LIST} grid-cols-1 sm:grid-cols-3`}>
         {items.map((p) => (
-          <div key={p.h} className="flex flex-col gap-space-2">
-            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-small sm:text-body tracking-body">{p.h}</p>
-            <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{p.t}</p>
-          </div>
+          <Item key={p.h} title={p.h}>{p.t}</Item>
         ))}
       </div>
     </Section>
@@ -360,12 +336,9 @@ function NorthStar() {
   return (
     <Section>
       <SectionHead label="The north star" title="A clear direction, and what could ship first." />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+        <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {cols.map((c) => (
-          <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-2`}>
-            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-body md:text-lead tracking-body">{c.h}</p>
-            <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{c.t}</p>
-          </div>
+          <div key={c.h} className={CARD}><Item card title={c.h}>{c.t}</Item></div>
         ))}
       </div>
       <div className="flex flex-col gap-space-2 w-full">
@@ -424,15 +397,15 @@ function Devices() {
       <SectionHead label="Across devices" title="One system, built for different screens and inputs.">
         The same patterns adapt to the screen size and how someone navigates. These screens show the new Xbox experience.
       </SectionHead>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {items.map((d) => (
-          <div key={d.who} className={`${PANEL} ${d.span ?? ''} p-space-4 sm:p-space-5 flex flex-col gap-space-4 sm:gap-space-5 justify-between`}>
+          <div key={d.who} className={`${CARD} ${d.span ?? ''} justify-between`}>
             <div className="flex items-center gap-space-2">
-              <Icon icon={d.icon} tone="white" />
+              <Icon icon={d.icon} onPanel />
               <span className="font-['Work_Sans'] text-text text-caption tracking-body">{d.who}</span>
             </div>
             <div className="flex-1 flex items-center justify-center w-full">{d.media}</div>
-            <p className="font-['Work_Sans'] text-text text-small sm:text-body leading-body tracking-body">{d.text}</p>
+            <p className={CARD_TITLE}>{d.text}</p>
           </div>
         ))}
       </div>
@@ -451,12 +424,9 @@ function Collaboration() {
       <SectionHead label="My process" title="A foundation others could build on.">
         I worked with product, engineering and design-system partners. Engineering helped me work through feasibility and edge cases, and the design system team helped me match the patterns to shared components. We went through many rounds of iteration and feedback.
       </SectionHead>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5">
+      <div className={`${PLAIN_LIST} grid-cols-1 sm:grid-cols-3`}>
         {parts.map((p) => (
-          <div key={p.h} className="flex flex-col gap-space-2">
-            <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-small sm:text-body tracking-body">{p.h}</p>
-            <p className="font-['Work_Sans'] text-text-muted text-caption sm:text-small leading-body tracking-body">{p.t}</p>
-          </div>
+          <Item key={p.h} title={p.h}>{p.t}</Item>
         ))}
       </div>
     </Section>
@@ -466,7 +436,7 @@ function Collaboration() {
 function Impact() {
   return (
     <ResultPanel
-      icon={<Icon icon={BadgeCheck} />}
+      icon={<Icon icon={BadgeCheck} onPanel />}
       label="The result"
       title="A consistent way to find and organize games, shipped to millions of players."
       points={[
@@ -514,7 +484,7 @@ function Reception() {
     },
   ];
   return (
-    <Section>
+    <Coverage>
       <SectionHead label="The reception" title="Coverage of the redesigned filters and sorting">
         The new filters and sorting are part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Reviewers pointed to the library filters and sorting as easier to use with a controller and more intuitive to navigate.
       </SectionHead>
@@ -523,7 +493,7 @@ function Reception() {
           <PressLink key={i} {...link} />
         ))}
       </div>
-    </Section>
+    </Coverage>
   );
 }
 
@@ -532,11 +502,11 @@ export function FiltersPopup({ isOpen }: { isOpen: boolean }) {
   if (!isOpen) return null;
   return (
     <motion.div className="content-stretch flex flex-col tracking-body gap-space-section items-stretch w-full max-w-content mx-auto pb-space-6 md:pb-space-7">
-      <div className="flex flex-col gap-space-4 sm:gap-space-5 md:gap-space-6 w-full">
+      <div className="flex flex-col gap-space-4 md:gap-space-5 w-full">
         <Reveal><Frame /></Reveal>
         <Reveal><Hero /></Reveal>
+        <Reveal className="pt-space-2 md:pt-space-5"><Overview /></Reveal>
       </div>
-      <Reveal><Overview /></Reveal>
       <Reveal><Problem /></Reveal>
       <Reveal><Approach /></Reveal>
       <Reveal><NorthStar /></Reveal>

@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { BadgeCheck } from 'lucide-react';
+import { EYEBROW } from './CaseParts';
 import { Eyebrow } from './SectionHead';
 
 // Same icon tile the summary rows use, so "The result" looks the same everywhere.
 export function ResultIcon() {
   return (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md bg-surface-strong text-text-soft">
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md bg-bg text-text-soft">
       <BadgeCheck className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
     </span>
   );
@@ -21,7 +22,7 @@ export function ResultHighlight({ icon, h, lead, t }: { icon?: ReactNode; h: str
     <div className="sm:col-span-2 mt-space-7 sm:mt-space-section flex flex-row gap-space-4 items-start bg-surface-subtle rounded-sm sm:rounded-md p-space-4 md:p-space-5 font-['Work_Sans'] tracking-body">
       {icon}
       <div className="flex flex-col gap-space-2">
-        <p role="heading" aria-level={3} className="text-text text-small md:text-body">{h}</p>
+        <p role="heading" aria-level={3} className={`${EYEBROW} text-text-muted`}>{h}</p>
         <p className="text-text-muted md:text-text-soft text-lead sm:text-title leading-heading">{lead}</p>
         <p className="text-text-muted text-small md:text-body leading-body">{t}</p>
       </div>
@@ -78,7 +79,7 @@ export function ResultPanel({
         )}
         {reviews && (
           <div className="flex flex-col gap-space-2 border-t border-border pt-space-3 sm:pt-space-4">
-            <p className="text-text text-caption md:text-small">What reviewers said</p>
+            <p className="text-text text-small">What reviewers said</p>
             <p className="leading-body text-text-muted text-small md:text-body">{reviews}</p>
           </div>
         )}

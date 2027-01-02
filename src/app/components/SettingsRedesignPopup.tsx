@@ -20,26 +20,11 @@ import designImg from "../../assets/settings_design.webp";
 import phoneFrame from "../../assets/phone_frame.webp";
 import mobileVideo from "../../assets/settings_mobile.mp4";
 import mobilePoster from "../../assets/settings_mobile_poster.webp";
+import { BODY, LABEL, CARD_TITLE, CARD, BIG_PANEL, CHIP, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
-const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
-const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
 const IMG = "block w-full h-auto rounded-sm sm:rounded-md ";
-const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-
-// Small rounded tile that holds a line icon
-function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
-  return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-sm size-control-sm sm:size-control-md ${tone === 'white' ? 'bg-bg' : 'bg-surface-strong'} text-text-soft`}>
-      <I className="size-icon-sm sm:size-icon-md" strokeWidth={1.5} />
-    </span>
-  );
-}
-
-function Section({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
-}
 
 // Header breadcrumb
 function Header() {
@@ -104,14 +89,11 @@ function Summary() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-space-4 sm:gap-x-space-5 gap-y-space-6 sm:gap-y-space-7 md:gap-y-space-8 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
       {items.map((i) => i.h === "The result" ? (
-          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} />} h={i.h} lead={(i as any).lead} t={i.t} />
+          <ResultHighlight key={i.h} icon={<Icon icon={i.icon} onPanel />} h={i.h} lead={(i as any).lead} t={i.t} />
         ) : (
-        <div key={i.h} className="flex sm:flex-col gap-space-3 sm:gap-space-4 items-start">
+        <div key={i.h} className="flex sm:flex-col gap-space-4 items-start">
           <Icon icon={i.icon} />
-          <div className="flex flex-col gap-space-1">
-            <p role="heading" aria-level={3} className={LABEL}>{i.h}</p>
-            <p className={BODY}>{i.t}</p>
-          </div>
+            <Item title={i.h}>{i.t}</Item>
         </div>
       ))}
     </div>
@@ -164,20 +146,17 @@ function Research() {
   return (
     <Section>
       <SectionHead label="Research and auditing" title="Every new capability forced us to answer the same questions." />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+        <div className={`${CARD_GRID} grid-cols-2 lg:grid-cols-4`}>
         {work.map((w) => (
-          <div key={w.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 sm:gap-space-5`}>
-            <Icon icon={w.icon} tone="white" />
-            <div className="flex flex-col gap-space-1 font-['Work_Sans'] tracking-body">
-              <p role="heading" aria-level={3} className="text-text text-small md:text-body leading-heading">{w.h}</p>
-              <p className="text-text-muted text-caption md:text-small leading-body">{w.t}</p>
-            </div>
+          <div key={w.h} className={CARD}>
+            <Icon icon={w.icon} onPanel />
+            <Item card title={w.h}>{w.t}</Item>
           </div>
         ))}
       </div>
       <div className="flex flex-wrap gap-space-2 ">
         {questions.map((q) => (
-          <span key={q} className="font-['Work_Sans'] text-text text-small md:text-body tracking-body border border-border rounded-full px-space-4 py-space-2">{q}</span>
+          <span key={q} className={CHIP}>{q}</span>
         ))}
       </div>
       <p className={`${BODY} w-full`}>The real question wasn't how Settings should look on one device. It was what the underlying model should be, wherever it appears.</p>
@@ -204,26 +183,20 @@ function Design() {
     <Section>
       <SectionHead label="The design" title="Six top-level categories that work on every device." />
         <img src={designImg} alt="The redesigned Xbox Settings in the PC app, showing the six top-level categories" width={1600} height={1020} loading="lazy" decoding="async" className={IMG} />
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <div className={`${CARD_GRID} grid-cols-2 sm:grid-cols-3`}>
         {cats.map((c) => (
-          <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-4 sm:gap-space-5`}>
-            <Icon icon={c.icon} tone="white" />
-            <div className="flex flex-col gap-space-1 font-['Work_Sans'] tracking-body">
-              <p role="heading" aria-level={3} className="text-text text-small sm:text-body md:text-lead leading-heading">{c.h}</p>
-              <p className="text-text-muted text-caption md:text-small leading-body">{c.t}</p>
-            </div>
+          <div key={c.h} className={CARD}>
+            <Icon icon={c.icon} onPanel />
+            <Item card title={c.h}>{c.t}</Item>
           </div>
         ))}
       </div>
       <p className={`${BODY} w-full`}>The hardest part was aligning teams on what earns top-level placement. When one team wanted their feature at the top, we weighed the contexts where that made sense. Audits, competitive analysis and scenario testing settled it.</p>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5 font-['Work_Sans'] tracking-body">
+      <div className={`${PLAIN_LIST} grid-cols-1 sm:grid-cols-3`}>
         {principles.map((p) => (
-          <div key={p.h} className="flex gap-space-3 items-start">
+          <div key={p.h} className="flex gap-space-4 items-start">
             <Icon icon={p.icon} />
-            <div className="flex flex-col gap-space-1">
-              <p role="heading" aria-level={3} className={LABEL}>{p.h}</p>
-              <p className={BODY}>{p.t}</p>
-            </div>
+            <Item title={p.h}>{p.t}</Item>
           </div>
         ))}
       </div>
@@ -249,13 +222,13 @@ function Devices() {
   return (
     <Section>
       <SectionHead label="Across devices" title="Same groupings everywhere. The content inside adapts." />
-        <div className={`${PANEL} p-space-4 sm:p-space-5 md:p-space-6 flex flex-col gap-space-4 sm:gap-space-5`}>
+        <div className={BIG_PANEL}>
         <div className="flex flex-wrap gap-space-2 ">
           {["Account", "Devices & connections", "System", "Play & social", "Apps", "Accessibility"].map((c) => (
             <span key={c} className="font-['Work_Sans'] text-text text-caption bg-bg rounded-full px-space-3 py-space-2 tracking-body">{c}</span>
           ))}
         </div>
-        <div className="grid grid-cols-5 gap-space-3 sm:gap-space-4 md:gap-space-5">
+        <div className={`${CARD_GRID} grid-cols-5`}>
           {devices.map((d) => (
             <div key={d.h} className="flex flex-col items-center gap-space-2 ">
               <span aria-hidden className="w-full aspect-[4/3] rounded-sm bg-bg flex items-center justify-center text-text-soft">
@@ -274,14 +247,14 @@ function Devices() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
-        <div className="flex gap-space-3 items-start font-['Work_Sans'] tracking-body">
+      <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
+        <div className="flex gap-space-4 items-start">
           <Icon icon={Monitor} />
-          <div className="flex flex-col gap-space-1"><p className={LABEL}>PC app</p><p className={BODY}>A lower-density Xbox mode that also shifts Windows toward a gaming-friendly experience.</p></div>
+          <Item title="PC app">A lower-density Xbox mode that also shifts Windows toward a gaming-friendly experience.</Item>
         </div>
-        <div className="flex gap-space-3 items-start font-['Work_Sans'] tracking-body">
+        <div className="flex gap-space-4 items-start">
           <Icon icon={Globe} />
-          <div className="flex flex-col gap-space-1"><p className={LABEL}>Web app</p><p className={BODY}>Fullscreen Mode and Desktop Mode instead, since it isn't tied to Windows.</p></div>
+          <Item title="Web app">Fullscreen Mode and Desktop Mode instead, since it isn't tied to Windows.</Item>
         </div>
       </div>
     </Section>
@@ -368,15 +341,15 @@ function Scenarios() {
   return (
     <Section>
       <SectionHead label="Testing the design" title="Example scenarios used to test the design." />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+        <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-3`}>
         {scenarios.map((s) => (
-          <div key={s.who} className={`${PANEL} ${s.span ?? ''} p-space-4 sm:p-space-5 flex flex-col gap-space-4 sm:gap-space-6 justify-between`}>
+          <div key={s.who} className={`${CARD} ${s.span ?? ''} justify-between`}>
             <div className="flex items-center gap-space-2">
-              <Icon icon={s.icon} tone="white" />
+              <Icon icon={s.icon} onPanel />
               <span className="font-['Work_Sans'] text-text text-caption tracking-body">{s.who}</span>
             </div>
             {s.media && <div className="flex-1 flex items-center justify-center w-full">{s.media}</div>}
-            <p className="font-['Work_Sans'] text-text text-small sm:text-body md:text-lead leading-body tracking-body">{s.text}</p>
+            <p className={CARD_TITLE}>{s.text}</p>
           </div>
         ))}
       </div>
@@ -388,12 +361,12 @@ function Scenarios() {
 // AI workflow
 function Workflow() {
   const Flow = ({ title, steps, accent }: { title: string; steps: string[]; accent?: boolean }) => (
-    <div className="flex flex-col gap-space-2 sm:gap-space-3 w-full">
-      <p role="heading" aria-level={2} className={LABEL}>{title}</p>
+    <div className="flex flex-col gap-space-2 w-full">
+      <p role="heading" aria-level={3} className={LABEL}>{title}</p>
       <div className="flex flex-wrap items-center gap-x-space-2 gap-y-space-2">
         {steps.map((st, i) => (
           <div key={st} className="flex items-center gap-space-2">
-            <span className={`font-['Work_Sans'] text-caption md:text-small tracking-body rounded-full px-space-3 py-space-2 ${accent ? 'bg-[#e9f2ec] text-[#4f6a58]' : 'bg-bg text-text-muted'}`}>{st}</span>
+            <span className={`font-['Work_Sans'] text-small tracking-body rounded-full px-space-4 py-space-2 bg-bg ${accent ? 'text-success' : 'text-text-muted'}`}>{st}</span>
             {i < steps.length - 1 && <span className="text-icon text-caption" aria-hidden>→</span>}
           </div>
         ))}
@@ -403,7 +376,7 @@ function Workflow() {
   return (
     <Section>
       <SectionHead label="How I worked" title="Using AI to shorten the feedback loop, not to replace design judgment." />
-        <div className={`${PANEL} p-space-4 sm:p-space-6 md:p-space-7 flex flex-col gap-space-5 `}>
+        <div className={BIG_PANEL}>
         <Flow title="Before" steps={["Feedback", "Redesign in Figma", "Document behavior", "Engineering handoff", "Implementation", "Design QA", "Revisions"]} />
         <Flow title="Now" accent steps={["Feedback", "Working prototype", "Test", "Debug", "PR", "Engineering review"]} />
       </div>
@@ -416,7 +389,7 @@ function Workflow() {
 function Impact() {
   return (
     <ResultPanel
-      icon={<Icon icon={Rocket} />}
+      icon={<Icon icon={Rocket} onPanel />}
       label="The impact"
       title="A settings model shipped to millions of players."
       body={[
@@ -438,12 +411,11 @@ function Learnings() {
   return (
     <Section>
       <SectionHead label="Overall learnings" title="Three takeaways." />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full font-['Work_Sans'] tracking-body">
+        <div className={`${PLAIN_LIST} grid-cols-1 sm:grid-cols-3`}>
         {learn.map((l) => (
-          <div key={l.h} className="flex flex-col gap-space-3 sm:gap-space-4 border-t border-border pt-space-4 ">
+          <div key={l.h} className="flex flex-col gap-space-4">
             <Icon icon={l.icon} />
-            <p role="heading" aria-level={3} className="leading-heading text-text text-small sm:text-body md:text-lead">{l.h}</p>
-            <p className={BODY}>{l.t}</p>
+            <Item title={l.h}>{l.t}</Item>
           </div>
         ))}
       </div>
@@ -474,7 +446,7 @@ function Reception() {
     },
   ];
   return (
-    <div className="content-stretch flex flex-col gap-space-4 md:gap-space-5 items-start relative shrink-0 w-full">
+    <Coverage>
       <SectionHead label="The reception" title="Coverage of the redesigned Xbox app">
         The new Settings is part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Outlets and creators covered the redesign, and the reorganized Settings was described as an improvement in their write-ups.
       </SectionHead>
@@ -483,7 +455,7 @@ function Reception() {
           <PressLink key={i} {...link} />
         ))}
       </div>
-    </div>
+    </Coverage>
   );
 }
 
@@ -497,7 +469,7 @@ export function SettingsRedesignPopup({ isOpen }: { isOpen: boolean }) {
 
       <Reveal><Hero /></Reveal>
 
-      <div className="content-stretch flex flex-col tracking-body gap-space-section items-start relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col tracking-body gap-space-section items-start relative shrink-0 w-full pt-space-2 md:pt-space-5">
         <Reveal><OverviewGroup /></Reveal>
         <Reveal><Problem /></Reveal>
         <Reveal><Research /></Reveal>
