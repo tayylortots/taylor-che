@@ -45,7 +45,7 @@ function OverviewGroup() {
           <p role="heading" aria-level={2} className={LABEL}>Overview</p>
           <p className={`${BODY} w-full`}>I designed how handheld compatibility shows up in the Xbox app: the ratings and icons, a quick modal, and a details panel. Players can tell whether a game will work before they play it.</p>
         </div>
-        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
+        <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
           <div className="flex flex-col gap-space-2 items-start w-meta">
             <p className={LABEL}>Role</p>
             <p className="text-text-muted">Product Designer, Xbox</p>

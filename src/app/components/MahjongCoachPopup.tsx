@@ -138,7 +138,7 @@ function Overview() {
             It's a side project and a deliberately scrappy one. I wanted to see how far one designer can take an idea from first sketch to a working product with AI and code, keeping design quality as the constraint.
           </p>
         </div>
-        <div className={`grid grid-cols-1 sm:grid-cols-2 ${FONT} gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-heading text-small md:text-body lg:w-[360px]`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${FONT} gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-body text-small md:text-body lg:w-[360px]`}>
           {meta.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-space-2 ">
               <p className={LABEL}>{k}</p>

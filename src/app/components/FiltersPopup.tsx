@@ -122,7 +122,7 @@ function Overview() {
             I led the initial UX exploration for a unified filtering experience, including the interaction model for the redesigned filter panel. The framework was subsequently refined with design-system and engineering partners and carried forward into the new PC app experience. Along the way, the existing PC app shipped the redesigned header and quick filters.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 font-['Work_Sans'] gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-heading not-italic relative shrink-0 text-small md:text-body tracking-body">
+        <div className="grid grid-cols-1 sm:grid-cols-2 font-['Work_Sans'] gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
           {[["Role", "Lead Product Designer (Design DRI), Xbox"], ["Team", "4+ engineers, 1 PM, 1 designer (Sanika)"], ["Where", "Xbox PC app and across Xbox experiences"], ["Year", "2025"]].map(([k, v]) => (
             <div key={k} className="flex flex-col gap-space-2 items-start w-full sm:w-meta">
               <p className={LABEL}>{k}</p>

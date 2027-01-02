@@ -76,9 +76,10 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
   - Title and paragraph side by side: `<SectionHead split>`.
   - Things that belong together (a line and the pills it introduces, a small heading and its cards, buttons and their picture): wrap them in `Group` (16px). Otherwise `Section` spaces them 48px apart.
   - The short version at the top of a page: `<Summary items>` in `ResultPanel.tsx`. The item with a `lead` becomes the result card.
+- **Text steps down by size and color:** title 18 dark, description 14 muted, label 12 muted. A label is never darker or wider-spaced than the text it introduces.
 - **One gap, one owner.** Space between blocks comes from the parent's `gap`. Don't add a margin on top of it, or the two add up.
 
-- Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.4, `--leading-heading` 1.25.
+- Type: `--text-caption` 12, `--text-small` 14, `--text-body` 16, `--text-lead` 18, `--text-title` 24, `--text-heading` 32, `--text-display` 60–128. Case study body text is `text-small md:text-body`, so never under 14px on phones. Line heights: `--leading-body` 1.5, `--leading-heading` 1.25.
 - Weights: regular and bold only. Medium isn't loaded.
 - Spacing: `--space-1` to `--space-8`, plus `--space-section` (64px on phones to 120px on desktop) between big sections.
 - Radius: `--radius-sm` 12, `--radius-md` 20, `--radius-full`.

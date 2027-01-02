@@ -1,3 +1,4 @@
+import { CAPTION, CARD_TEXT } from './CaseParts';
 import { motion, useReducedMotion } from 'motion/react';
 import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { HandheldPopup } from './HandheldPopup';
@@ -161,6 +162,9 @@ const hoverGlass = ([a, b, c]: Project['colors']) =>
 
 const EASE = 'ease-[cubic-bezier(0.2,0.7,0.2,1)]';
 
+// Project card text steps down: title first, then the description, then the small label
+const PROJECT_TITLE = "text-balance text-body md:text-lead leading-heading font-['Work_Sans'] tracking-body text-text";
+
 // The white tab in the image's bottom-right corner, with curved edges, that holds the arrow.
 // The tab is page-white so it reads as a notch cut out of the image panel.
 // The arrow uses the same hover animation as the links on the Contact page (a springy 45° turn).
@@ -207,16 +211,10 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
     >
       {/* Text (not a link) */}
       <div className="lg:flex-[5] min-w-0 rounded-md bg-surface p-space-4 md:p-space-5 flex flex-col justify-between gap-space-4 font-['Work_Sans']">
-        <span className="text-caption tracking-[0.06em] text-text">
-          {project.label}
-        </span>
-        <div>
-          <p role="heading" aria-level={3} className="text-body md:text-lead font-regular leading-heading tracking-[-0.01em] text-text">
-            {project.title}
-          </p>
-          <p className="mt-space-2 md:mt-space-3 text-caption sm:text-small leading-body text-text-strong">
-            {project.description}
-          </p>
+        <p className={CAPTION}>{project.label}</p>
+        <div className="flex flex-col gap-space-2">
+          <p role="heading" aria-level={3} className={PROJECT_TITLE}>{project.title}</p>
+          <p className={CARD_TEXT}>{project.description}</p>
         </div>
       </div>
 
@@ -271,6 +269,8 @@ function ProjectCard({ project, index, href, onOpen }: { project: Project; index
   );
 }
 
+const arrowSpace = <span aria-hidden="true" className="inline-block w-[var(--t)]" />;
+
 // Compact card for the smaller projects: same glass image panel (and hover), with the text beneath it.
 // The whole card is the link, and the arrow notch is cut into the card's bottom-right corner.
 function SmallCard({ project, href, onOpen }: { project: Project; href: string; onOpen: () => void }) {
@@ -310,10 +310,11 @@ function SmallCard({ project, href, onOpen }: { project: Project; href: string; 
           )}
         </div>
       </div>
-      <div className="px-space-2 pt-space-1 pb-space-2 pr-space-8 min-h-[68px] md:min-h-[84px] flex flex-col gap-space-1">
-        <span className="flex items-center gap-space-2 text-caption tracking-[0.06em] text-text">{project.label}</span>
-        <p role="heading" aria-level={3} className="text-body md:text-lead font-regular leading-heading tracking-[-0.01em] text-text">{project.title}</p>
-        {project.problem && <p className="mt-space-1 text-caption sm:text-small leading-body text-text">{project.problem}</p>}
+      {/* The text runs the full width. The space below keeps every line but the last above the arrow, and the spacer keeps the last one clear of it */}
+      <div className="px-space-2 pt-space-1 pb-space-5 min-h-[68px] md:min-h-[84px] flex flex-col gap-space-1">
+        <p className={CAPTION}>{project.label}</p>
+        <p role="heading" aria-level={3} className={PROJECT_TITLE}>{project.title}{!project.problem && arrowSpace}</p>
+        {project.problem && <p className={`mt-space-1 ${CARD_TEXT}`}>{project.problem}{arrowSpace}</p>}
       </div>
       <CornerNotch />
     </motion.a>
