@@ -65,7 +65,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - Added to the list above: `--color-surface-subtle`, `--color-surface-strong`, `--color-text-strong`, `--color-text-soft`, `--color-icon`, `--color-border-strong`.
 - Status colors: `--color-success` #2e7d4f, `--color-warning` #8a5a00, `--color-error` #c62a2f. Always with words or an icon.
 - `--color-text-soft` is for text of 24px and up, and for icons. Smaller text uses `--color-text-muted`, or `--color-text` on `--color-surface-strong`.
-- `--color-text-faint` #767676 is for the small labels above section titles. It's the lightest gray that passes, and only on white. On gray panels use `--color-text-muted`.
+- `--color-text-faint` #767676 is for the small labels above section titles (eyebrows), which are 14px on every screen. It's the lightest gray that passes, and only on white. On gray panels use `--color-text-muted`.
 - **Section headers** use `SectionHead` (label, title, and the paragraph as its children), so the paragraph sits close to its title. Use `Eyebrow` alone when the layout is different.
 - **One style per role** lives in `CaseParts.tsx`. Use these in case studies instead of picking sizes and gaps again:
   - Gray card: `CARD`, with `<Item card title="…">` inside (title 18, text 14, 8px apart). Statements and quotes use `CARD_TITLE`.

@@ -9,6 +9,7 @@ export const BODY = `leading-body text-text-muted text-small md:text-body ${FONT
 export const LABEL = `leading-body text-text text-small md:text-body ${FONT}`;           // small headings above paragraphs, lists and facts
 export const CARD_TITLE = `leading-heading text-text text-small sm:text-body md:text-lead ${FONT}`; // titles and statements on a gray card
 export const CARD_TEXT = `leading-body text-text-muted text-small ${FONT}`;              // text under a card title. 14px on every screen
+export const EYEBROW = `leading-body text-small ${FONT}`;                                // small label above a large title. Add the color: faint on white, muted on gray
 export const CAPTION = `leading-body text-text-muted text-caption ${FONT}`;              // under pictures, and quote sources
 
 export const PANEL = `bg-surface-subtle ${ROUND}`;
@@ -47,7 +48,7 @@ export function Item({ title, children, card = false }: { title: string; childre
 export function Callout({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className={`${PANEL} w-full p-space-4 md:p-space-5 flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4`}>
-      <p role="heading" aria-level={2} className={BODY}>{label}</p>
+      <p role="heading" aria-level={2} className={`${EYEBROW} text-text-muted`}>{label}</p>
       <p className={`leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading ${FONT}`}>{children}</p>
     </div>
   );

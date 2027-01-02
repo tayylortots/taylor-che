@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { BODY } from './CaseParts';
+import { BODY, EYEBROW } from './CaseParts';
 
 // The small label above a section title. On a gray panel, pass `onPanel`: the lightest gray only has enough contrast on white.
 export function Eyebrow({ children, onPanel = false }: { children: ReactNode; onPanel?: boolean }) {
-  return <p className={`leading-body shrink-0 ${onPanel ? 'text-text-muted' : 'text-text-faint'} text-small md:text-body font-['Work_Sans'] not-italic tracking-body`}>{children}</p>;
+  return <p className={`${EYEBROW} shrink-0 ${onPanel ? 'text-text-muted' : 'text-text-faint'}`}>{children}</p>;
 }
 
 // Opens a case study section: label, title and, when there is one, the paragraph that belongs to the title. `note` is a second, short paragraph. `split` puts the paragraph beside the title on wider screens.
