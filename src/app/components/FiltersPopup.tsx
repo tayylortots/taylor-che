@@ -29,6 +29,7 @@ import acrossLibrary from '../../assets/filters_across_library.mp4';
 import acrossLibraryPoster from '../../assets/filters_across_library_poster.webp';
 import acrossStore from '../../assets/filters_across_store.mp4';
 import acrossStorePoster from '../../assets/filters_across_store_poster.webp';
+import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
 // ---------------------------------------------------------------------------
@@ -49,18 +50,8 @@ const IMG: Record<string, string | undefined> = {
 };
 
 const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body font-['Work_Sans'] tracking-body";
-const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
 const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
 const PANEL = "bg-surface-subtle rounded-sm sm:rounded-md ";
-
-function Head({ label, title }: { label: string; title: string }) {
-  return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-      <p className={LABEL}>{label}</p>
-      <p role="heading" aria-level={2} className={BIG}>{title}</p>
-    </div>
-  );
-}
 
 function Icon({ icon: I, tone = 'light' }: { icon: LucideIcon; tone?: 'light' | 'white' }) {
   return (
@@ -172,7 +163,6 @@ function Overview() {
   );
 }
 
-
 const BEFORE_SCREENS: BeforeScreen[] = [
   { src: beforeLibraryImg, group: "PC app", l: "Library", note: "Tabs, sort and filters stack up, pushing the games down." },
   { src: beforeGamePassImg, group: "PC app", l: "Game Pass", note: "Opening the filters pushes the gallery down again." },
@@ -182,17 +172,12 @@ const BEFORE_SCREENS: BeforeScreen[] = [
   { src: beforeWebImg, group: "Web", l: "Browse all games", note: "Sort and filters live in a sidebar of collapsible sections." },
 ];
 
-
 function Problem() {
   return (
     <Section>
-      <Head label="The problem" title="Finding games felt different from page to page." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="The problem" title="Finding games felt different from page to page." note="The screens below are the existing apps, before the redesign.">
         On the Xbox PC app, the Library and Game Pass galleries were built on the same engineering infrastructure, but the Store was built separately, so filtering and sorting didn't behave the same way across them. Across console, web and PC, the design systems and components also differed. The goal was a consistent way for players to find and organize games, wherever they browse.
-      </p>
-      <p className={`${BODY} w-full`}>
-        The screens below are the existing apps, before the redesign.
-      </p>
+      </SectionHead>
       <BeforeGallery screens={BEFORE_SCREENS} />
     </Section>
   );
@@ -213,10 +198,9 @@ function Approach() {
   ];
   return (
     <Section>
-      <Head label="The design" title="A system, not a filter row." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="The design" title="A system, not a filter row.">
         One consistent way to find and organize games, going only as deep as the player needs. These screens show the shipped result in the new PC app, refined with partners.
-      </p>
+      </SectionHead>
       <div className="relative flex flex-col gap-space-5 sm:gap-space-6 w-full sm:pl-space-8">
         <span aria-hidden className="hidden sm:block absolute left-space-4 inset-y-space-4 w-px bg-border-strong" />
         {steps.map((st) => (
@@ -308,8 +292,8 @@ function AcrossPages() {
   ];
   return (
     <Section>
-      <Head label="Across pages" title="The same pattern, tuned to each page." />
-      <div className="bg-surface rounded-sm sm:rounded-md p-space-4 sm:p-space-5 md:p-space-7 flex flex-col gap-space-5 sm:gap-space-7 md:gap-space-8">
+      <SectionHead label="Across pages" title="The same pattern, tuned to each page." />
+        <div className="bg-surface rounded-sm sm:rounded-md p-space-4 sm:p-space-5 md:p-space-7 flex flex-col gap-space-5 sm:gap-space-7 md:gap-space-8">
         {pages.map((p) => (
           <div key={p.name} className="flex flex-col gap-space-3 sm:gap-space-4">
             <div className="flex flex-col gap-space-1 max-w-text">
@@ -331,8 +315,8 @@ function Decisions() {
   ];
   return (
     <Section>
-      <Head label="Decisions" title="Showing the right filters in the right place." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="Decisions" title="Showing the right filters in the right place." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {items.map((c) => (
           <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-3 sm:gap-space-4`}>
             <Icon icon={c.icon} tone="white" />
@@ -355,8 +339,8 @@ function Learnings() {
   ];
   return (
     <Section>
-      <Head label="What I learned" title="Clear rules make a system last." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5">
+      <SectionHead label="What I learned" title="Clear rules make a system last." />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5">
         {items.map((p) => (
           <div key={p.h} className="flex flex-col gap-space-2">
             <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-small sm:text-body tracking-body">{p.h}</p>
@@ -375,8 +359,8 @@ function NorthStar() {
   ];
   return (
     <Section>
-      <Head label="The north star" title="A clear direction, and what could ship first." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
+      <SectionHead label="The north star" title="A clear direction, and what could ship first." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {cols.map((c) => (
           <div key={c.h} className={`${PANEL} p-space-4 md:p-space-5 flex flex-col gap-space-2`}>
             <p role="heading" aria-level={3} className="font-['Work_Sans'] text-text text-body md:text-lead tracking-body">{c.h}</p>
@@ -437,10 +421,9 @@ function Devices() {
   ];
   return (
     <Section>
-      <Head label="Across devices" title="One system, built for different screens and inputs." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="Across devices" title="One system, built for different screens and inputs.">
         The same patterns adapt to the screen size and how someone navigates. These screens show the new Xbox experience.
-      </p>
+      </SectionHead>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full">
         {items.map((d) => (
           <div key={d.who} className={`${PANEL} ${d.span ?? ''} p-space-4 sm:p-space-5 flex flex-col gap-space-4 sm:gap-space-5 justify-between`}>
@@ -465,10 +448,9 @@ function Collaboration() {
   ];
   return (
     <Section>
-      <Head label="My process" title="A foundation others could build on." />
-      <p className={`${BODY} w-full`}>
+      <SectionHead label="My process" title="A foundation others could build on.">
         I worked with product, engineering and design-system partners. Engineering helped me work through feasibility and edge cases, and the design system team helped me match the patterns to shared components. We went through many rounds of iteration and feedback.
-      </p>
+      </SectionHead>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-4 sm:gap-space-5 w-full border-t border-border pt-space-4 sm:pt-space-5">
         {parts.map((p) => (
           <div key={p.h} className="flex flex-col gap-space-2">
@@ -533,8 +515,9 @@ function Reception() {
   ];
   return (
     <Section>
-      <Head label="The reception" title="Coverage of the redesigned filters and sorting" />
-      <p className={`${BODY} w-full`}>The new filters and sorting are part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Reviewers pointed to the library filters and sorting as easier to use with a controller and more intuitive to navigate.</p>
+      <SectionHead label="The reception" title="Coverage of the redesigned filters and sorting">
+        The new filters and sorting are part of the redesigned Xbox PC app, which opened to Xbox Insiders in November 2026. Reviewers pointed to the library filters and sorting as easier to use with a controller and more intuitive to navigate.
+      </SectionHead>
       <div className="w-full border-t border-border">
         {pressLinks.map((link, i) => (
           <PressLink key={i} {...link} />

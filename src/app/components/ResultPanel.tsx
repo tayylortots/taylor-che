@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { BadgeCheck } from 'lucide-react';
+import { Eyebrow } from './SectionHead';
 
 // Same icon tile the summary rows use, so "The result" looks the same everywhere.
 export function ResultIcon() {
@@ -52,8 +53,8 @@ export function ResultPanel({
     <div className={plain ? 'w-full' : 'bg-surface-subtle rounded-sm sm:rounded-md w-full p-space-4 md:p-space-5 overflow-clip'}>
       <div className="flex flex-row gap-space-4 items-start">
       {!plain && (icon ?? <ResultIcon />)}
-      <div className="flex flex-col min-w-0 flex-1 font-['Work_Sans'] not-italic tracking-body gap-space-3 sm:gap-space-4 ">
-        <p className="leading-body text-text text-small md:text-body">{label}</p>
+      <div className="flex flex-col min-w-0 flex-1 font-['Work_Sans'] not-italic tracking-body gap-space-2 sm:gap-space-3 md:gap-space-4">
+        <Eyebrow onPanel={!plain}>{label}</Eyebrow>
         <p role="heading" aria-level={2} className="leading-heading text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading">{title}</p>
         {stats.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-3 sm:gap-space-4 md:gap-space-5">

@@ -10,6 +10,8 @@ import { DeviceShot, ROG, LAPTOP } from './DeviceShot';
 import switcherImg from "../../assets/ts_switcher.webp";
 import redditImg from "../../assets/ts_reddit_post.webp";
 import similarImg from "../../assets/ts_similar.webp";
+import { HEIGHT as EDGE } from './GlassEdge';
+import { Eyebrow, SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
 // Header breadcrumb
@@ -66,7 +68,7 @@ function Problem() {
     <div className="content-stretch flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
       <div className="content-stretch flex flex-col sm:flex-row font-['Work_Sans'] gap-space-4 sm:gap-space-5 md:gap-space-6 items-start not-italic relative shrink-0 tracking-body w-full">
         <div className="content-stretch flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4 items-start relative w-full sm:flex-[1_0_0]">
-          <p className="leading-body relative shrink-0 text-text text-small md:text-body">The problem</p>
+          <Eyebrow>The problem</Eyebrow>
           <p role="heading" aria-level={2} className="leading-heading relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-full">Windows Task Switcher wasn't built for controller input.</p>
         </div>
         <p className="w-full sm:flex-[1_0_0] leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body">
@@ -78,20 +80,9 @@ function Problem() {
   );
 }
 
-
 const LABEL = "leading-body relative shrink-0 text-text text-small md:text-body";
-const BIG = "leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap";
 const BODY = "leading-body relative text-text-muted text-small md:text-body font-['Work_Sans'] not-italic tracking-body";
 const IMG = "block w-full h-auto rounded-sm sm:rounded-md ";
-
-function Head({ label, title }: { label: string; title: string }) {
-  return (
-    <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-      <p className={LABEL}>{label}</p>
-      <p role="heading" aria-level={2} className={BIG}>{title}</p>
-    </div>
-  );
-}
 
 // Overview + summary as one group
 function OverviewGroup() {
@@ -148,8 +139,8 @@ function MyRole() {
   );
   return (
     <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">
-      <Head label="My role" title="I owned the audit and the design direction. The Windows team built and shipped it." />
-      <div className="bg-surface-subtle rounded-sm sm:rounded-md p-space-4 md:p-space-5 flex flex-col sm:flex-row gap-space-5 sm:gap-space-6">
+      <SectionHead label="My role" title="I owned the audit and the design direction. The Windows team built and shipped it." />
+        <div className="bg-surface-subtle rounded-sm sm:rounded-md p-space-4 md:p-space-5 flex flex-col sm:flex-row gap-space-5 sm:gap-space-6">
         <List title="What I did" items={mine} />
         <List title="What the Windows team did" items={theirs} />
       </div>
@@ -167,8 +158,8 @@ function Audit() {
   ];
   return (
     <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">
-      <Head label="The audit" title="I used the Task Switcher on a handheld, with a controller, and mapped where it broke." />
-      <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-border font-['Work_Sans'] tracking-body">
+      <SectionHead label="The audit" title="I used the Task Switcher on a handheld, with a controller, and mapped where it broke." />
+        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-border font-['Work_Sans'] tracking-body">
         {steps.map((st) => (
           <div key={st.b} className="pt-space-4 pr-space-4 flex flex-col gap-space-1">
             <p className={LABEL}>{st.b}</p>
@@ -220,15 +211,21 @@ function GapCard({ gap, index }: { gap: typeof GAPS[number]; index: number }) {
   );
 }
 
+const TOO_SHORT = '(max-height: 559px), (min-width: 640px) and (max-height: 639px)';
+
 function Gaps() {
   const reduce = useReducedMotion();
+  // On a very short window (a phone on its side, or zoomed in a lot) the scene can't fit on one screen, so it is shown laid out instead of pinned
+  const [short, setShort] = useState(() => window.matchMedia(TOO_SHORT).matches);
+  useEffect(() => { const m = window.matchMedia(TOO_SHORT), f = () => setShort(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  const still = reduce || short;
   const ref = useRef<HTMLDivElement>(null);
   const p = useMotionValue(0);
   const [vh, setVh] = useState(800);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduce) return;
+    if (!el || still) return;
     let sp: HTMLElement | Window = window;
     let n: HTMLElement | null = el.parentElement;
     while (n) {
@@ -263,14 +260,13 @@ function Gaps() {
       const to = from + (target - cur) * total;
       const t0 = performance.now(), dur = 380;
       const node = sp === window ? null : (sp as HTMLElement);
-      if (node) node.style.scrollBehavior = 'auto';
       animating = true;
       const step = (now: number) => {
         const t = Math.min(1, (now - t0) / dur);
         const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         const y = from + (to - from) * e;
         if (node) node.scrollTop = y; else window.scrollTo(0, y);
-        if (t < 1) anim = requestAnimationFrame(step); else { animating = false; if (node) node.style.scrollBehavior = ''; }
+        if (t < 1) anim = requestAnimationFrame(step); else animating = false;
       };
       anim = requestAnimationFrame(step);
     };
@@ -284,7 +280,7 @@ function Gaps() {
       }
       last = cur;
     };
-    const stop = () => { clearTimeout(idle); cancelAnim(); const n2 = sp === window ? null : (sp as HTMLElement); if (n2) n2.style.scrollBehavior = ''; };
+    const stop = () => { clearTimeout(idle); cancelAnim(); };
     update();
     sp.addEventListener('scroll', onScroll, { passive: true });
     sp.addEventListener('wheel', stop, { passive: true });
@@ -296,7 +292,7 @@ function Gaps() {
       sp.removeEventListener('scroll', onScroll); sp.removeEventListener('wheel', stop); sp.removeEventListener('touchstart', stop);
       window.removeEventListener('keydown', stop); window.removeEventListener('resize', update);
     };
-  }, [reduce, p]);
+  }, [still, p]);
 
   // Camera path (image fractions): overview, tabs, close control, taskbar and desktops
   const K = [0, 0.1, 0.22, 0.36, 0.46, 0.6, 0.7, 1];
@@ -317,12 +313,12 @@ function Gaps() {
     useTransform(p, [0.64, 0.72], [0, 1]),
   ];
 
-  const maxW = Math.max(300, Math.min(900, vh * 0.5 * (ROG.w / ROG.h) + 64));
+  const maxW = Math.max(300, Math.min(900, vh * 0.5 * (ROG.w / ROG.h) + 64)); // the picture panel and the captions share this width
 
-  if (reduce) {
+  if (still) {
     return (
       <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">
-        <Head label="What I found" title="Three gaps that made it feel like a desktop on a small screen." />
+        <SectionHead label="What I found" title="Three gaps that made it feel like a desktop on a small screen." />
         <DeviceShot device={ROG} src={switcherImg} alt="The existing Windows Task Switcher: open tasks on top, virtual desktops and taskbar below" width={1305} height={731} />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5">
           {GAPS.map((g, i) => <GapCard key={g.title} gap={g} index={i} />)}
@@ -333,13 +329,15 @@ function Gaps() {
 
   return (
     <div ref={ref} className="relative w-full" style={{ height: vh * 4.4 }}>
-      <div className="sticky top-0 flex flex-col items-center justify-center gap-space-4 sm:gap-space-5 w-full" style={{ height: vh }}>
-        <div className="w-full flex flex-col gap-space-2 sm:gap-space-3 md:gap-space-4 font-['Work_Sans'] tracking-body">
-          <p className={LABEL}>What I found</p>
+      {/* Everything fits one screen and stays above the bend at the bottom edge: the captions take the height they need, the picture gets the rest */}
+      <div className="sticky top-0 flex flex-col items-center justify-center gap-space-4 md:gap-space-5 w-full box-border pt-space-5" style={{ height: vh, paddingBottom: EDGE, containerType: 'inline-size' }}>
+        <div className="w-full shrink-0 flex flex-col gap-space-2 font-['Work_Sans'] tracking-body">
+          <Eyebrow>What I found</Eyebrow>
           <p role="heading" aria-level={2} className="leading-heading text-text-muted md:text-text-soft text-lead sm:text-title ">Three gaps that made it feel like a desktop on a small screen.</p>
         </div>
-        <div className="relative w-full rounded-sm sm:rounded-md bg-surface p-space-3 sm:p-space-5 md:p-space-6 box-border" style={{ maxWidth: maxW }}>
-          <div className="relative w-full" style={{ aspectRatio: `${ROG.w} / ${ROG.h}` }}>
+        <div className="w-full min-h-0 rounded-sm sm:rounded-md bg-surface p-[var(--pad)] [--pad:var(--space-3)] sm:[@media(min-height:760px)]:[--pad:var(--space-4)] md:[@media(min-height:760px)]:[--pad:var(--space-5)] box-border" style={{ maxWidth: maxW, flex: `0 1 calc((min(100cqw, ${maxW}px) - 2 * var(--pad)) * ${ROG.h / ROG.w} + 2 * var(--pad))` }}>
+          <div className="w-full h-full grid place-items-center" style={{ containerType: 'size' }}>
+          <div className="relative" style={{ aspectRatio: `${ROG.w} / ${ROG.h}`, width: `min(100cqw, ${(100 * ROG.w) / ROG.h}cqh)` }}>
             {/* Screen window: the zoom happens inside the ROG Ally's screen */}
             <div
               className="absolute overflow-hidden"
@@ -361,16 +359,18 @@ function Gaps() {
             </div>
             <img src={ROG.frame} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none select-none" draggable={false} />
           </div>
+          </div>
         </div>
-        <div className="relative w-full" style={{ maxWidth: maxW, minHeight: 150 }}>
-          <motion.p style={{ opacity: hint }} className="absolute inset-0 font-['Work_Sans'] text-caption sm:text-small text-text-muted tracking-body">The previous Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
+        {/* the captions lie on top of each other, so this is always as tall as the longest one */}
+        <div className="grid w-full shrink-0" style={{ maxWidth: maxW }}>
+          <motion.p style={{ opacity: hint }} className="[grid-area:1/1] font-['Work_Sans'] text-caption sm:text-small text-text-muted tracking-body">The previous Windows Task Switcher on a handheld. Keep scrolling.</motion.p>
           {GAPS.map((g, i) => (
-            <motion.div key={g.title} className="absolute inset-x-0 top-0" style={{ opacity: cards[i] }}>
+            <motion.div key={g.title} className="[grid-area:1/1]" style={{ opacity: cards[i] }}>
               <GapCard gap={g} index={i} />
             </motion.div>
           ))}
         </div>
-        <div className="flex gap-space-2 w-full" style={{ maxWidth: maxW }} aria-hidden>
+        <div className="flex gap-space-2 w-full shrink-0" style={{ maxWidth: maxW }} aria-hidden>
           {fill.map((f, i) => (
             <div key={i} className="h-space-1 flex-1 rounded-full bg-border overflow-hidden">
               <motion.div className="h-full bg-text-soft origin-left" style={{ scaleX: f }} />
@@ -387,7 +387,7 @@ function UserVoice() {
   return (
     <div className="flex flex-col sm:flex-row gap-space-5 sm:gap-space-6 items-start sm:items-center w-full font-['Work_Sans'] tracking-body">
       <div className="flex flex-col gap-space-2 sm:gap-space-4 sm:flex-1 min-w-0">
-        <p className={LABEL}>In the wild</p>
+        <Eyebrow>In the wild</Eyebrow>
         <p role="heading" aria-level={2} className="leading-heading text-text-muted md:text-text-soft text-lead sm:text-title ">Players were noticing too.</p>
         <p className={BODY}>A new handheld owner spent an hour troubleshooting virtual desktops that popped up whenever they tapped the screen.</p>
         <blockquote className="border-l-2 border-border pl-space-4 mt-space-1 flex flex-col gap-space-2">
@@ -406,8 +406,8 @@ function UserVoice() {
 function Benchmark() {
   return (
     <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">
-      <Head label="Benchmark" title="I looked at how other devices handle switching." />
-      <img src={similarImg} alt="Apple, Nintendo Switch and Steam Deck interfaces" className={IMG} loading="lazy" />
+      <SectionHead label="Benchmark" title="I looked at how other devices handle switching." />
+        <img src={similarImg} alt="Apple, Nintendo Switch and Steam Deck interfaces" className={IMG} loading="lazy" />
       <p className={`${BODY} w-full`}>I studied how players move through these spaces: how controller button guides tell them where to go, which interactions they expect when opening and closing apps, and which details they're used to seeing, like small app icons, titles and large preview images.</p>
     </div>
   );
@@ -428,8 +428,8 @@ function Iteration() {
   ];
   return (
     <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">
-      <Head label="Iteration" title="From first concept to something that fits Windows." />
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full font-['Work_Sans'] tracking-body">
+      <SectionHead label="Iteration" title="From first concept to something that fits Windows." />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-3 sm:gap-space-4 md:gap-space-5 w-full font-['Work_Sans'] tracking-body">
         {steps.map((st) => (
           <div key={st.h} className="flex flex-col gap-space-2 border-t border-border pt-space-4 ">
             <p role="heading" aria-level={3} className="leading-heading text-text text-small sm:text-body">{st.h}</p>
@@ -454,11 +454,9 @@ function Iteration() {
 function Solution() {
   return (
     <div className="content-stretch flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-2 sm:gap-space-3 md:gap-space-4 items-start not-italic relative shrink-0 tracking-body w-full">
-        <p className="leading-body relative shrink-0 text-text text-small md:text-body">The solution</p>
-        <p role="heading" aria-level={2} className="leading-heading min-w-full relative shrink-0 text-text-muted sm:text-text-soft text-lead sm:text-title md:text-heading w-[min-content] whitespace-pre-wrap">An experience that truly feels like a gaming experience</p>
-        <p className="leading-body min-w-full relative shrink-0 text-text-muted text-small md:text-body w-[min-content] whitespace-pre-wrap">Two things guided the design: making controller button mappings visible and intuitive, and keeping the experience uncluttered, surfacing a few options at a time rather than dumping a full desktop interface onto a small screen.</p>
-      </div>
+      <SectionHead label="The solution" title="An experience that truly feels like a gaming experience">
+        Two things guided the design: making controller button mappings visible and intuitive, and keeping the experience uncluttered, surfacing a few options at a time rather than dumping a full desktop interface onto a small screen.
+      </SectionHead>
       <div className="flex flex-col gap-space-2 w-full">
         <DeviceShot device={ROG} src={afterVideo} poster={afterPoster} video alt="Xbox Ally Task Switcher redesign" width={1004} height={562} />
         <a

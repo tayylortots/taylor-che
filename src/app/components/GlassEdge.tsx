@@ -5,7 +5,7 @@ import { canWarp } from './BubbleCursor';
 // It is flat at the very top and the very end of a page, so nothing resting there is hard to read.
 // Browsers that can't bend what is behind an element (Safari, Firefox) get a soft blur that fades in toward the edge instead.
 
-const HEIGHT = 88;   // px; shorter on small screens
+export const HEIGHT = 88;   // px; shorter on small screens
 const FOLD = 2.55;   // how far the glass curls: above about 1.6 the picture turns back on itself near the edge
 const RIPPLE = 0.30; // how uneven the curl is from left to right
 
