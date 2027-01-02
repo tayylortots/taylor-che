@@ -74,8 +74,10 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
   - Paragraphs `BODY`, small headings `LABEL` (14px like the eyebrows, but darker: Overview, What I did, Role), picture captions and quote sources `CAPTION`.
   - Turning point on a gray panel: `Callout` (label, short title, details). Titles wrap with `text-balance` so no word sits alone. Title sizes are for one short sentence, never a paragraph. If a sentence lists things, make them cards. Press links: `Coverage`. Icon tiles: `Icon`, with `onPanel` on gray.
   - **Title or label?** Words that say something ("Consistency doesn't mean identical") are titles. Words that only name what follows (Overview, Role, The problem) are labels: `LABEL`, or `<Item label>` in the top summary.
+  - Sentences that describe a picture in a card are captions, not titles: `LABEL` for its name (Handheld, Mobile), `CARD_TEXT` for the sentence. `CARD_TITLE` is for statements that stand on their own.
   - Title and paragraph side by side: `<SectionHead split>`.
   - Things that belong together (a line and the pills it introduces, a small heading and its cards, buttons and their picture): wrap them in `Group` (16px). Otherwise `Section` spaces them 48px apart.
+  - Overview at the top: `<Intro overview facts>`. The text runs the full width, with the facts (Role, Team, Year) in a row under it, never beside it.
   - The short version at the top of a page: `<Summary items>` in `ResultPanel.tsx`. The item with a `lead` becomes the result card.
 - **Text steps down by size and color:** title 18 dark, description 14 muted, label 12 muted. A label is never darker or wider-spaced than the text it introduces.
 - **One gap, one owner.** Space between blocks comes from the parent's `gap`. Don't add a margin on top of it, or the two add up.
@@ -88,7 +90,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - Letter spacing: `--tracking-body` (`tracking-body`) for Work Sans text.
 - Control heights: `--control-sm` 32 (inside a bar, like the menu), `--control-md` 40 (buttons, pills, arrows, icon tiles), `--control-touch` 44. Any control under 44px gets the `touch` class, which adds an invisible 44px tap area.
 - Icons: `--icon-sm` 16, `--icon-md` 20, `--icon-lg` 24, `--icon-xl` 32. Classes: `size-icon-sm`, `size-control-md`.
-- Container widths: `--container-page` 1829, `content` 768 (case studies: 12 columns with 24px gaps. Text, cards and pictures all fill it, so don't cap text on its own), `media` 760, `text` 640, `narrow` 450, `meta` 160. Classes: `max-w-content`, `w-meta`. The card's tallest height is `--page-height`.
+- Container widths: `--container-page` 1829, `content` 768 (case studies: 12 columns with 24px gaps. Text, cards and pictures all fill it, so don't cap text on its own), `media` 760, `text` 640, `narrow` 450. Classes: `max-w-content`. The card's tallest height is `--page-height`.
 - Layers: `z-content`, `z-raised`, `z-edge`, `z-nav`, `z-skip`, `z-dialog`, and `--layer-cursor` on top. Never type a z-index number.
 - **Positions don't get their own tokens.** Build them from layout (flex, grid, centering) and spacing tokens: `top-space-6`, or `calc(var(--space-6) + var(--control-md))` when something has to clear a control.
 
@@ -97,6 +99,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - **Pressed and disabled:** add `pressable` to buttons and links, `pressable-lg` to cards and big pictures. Both have a reduced-motion version.
 - **Focus** comes from the base style. On dark backgrounds add `focus-visible:outline-white`. If the focused element is invisible (the before/after slider), put the ring on its frame with `has-[:focus-visible]`.
 - **Selected** uses `aria-pressed` or `aria-current` plus a shape or fill, never color alone.
+- **Floating over pictures:** the menu sits on `bg-bg/97` with `text-text`, so the text passes 4.5:1 and the selected pill still shows, even over black. Don't make it more see-through or lighten its text.
 - **Overlays** (`BeforeGallery.tsx`) move focus in, keep it in, close with Esc and give it back.
 - **Broken pictures** show their alt text on a quiet panel, so always write one. Unknown `/work/` links show "This page isn't here."
 
@@ -111,6 +114,6 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 ## Good to know
 - Headings in case studies are `<p role="heading" aria-level>` so the theme's default heading styles don't change how they look.
 - `main` goes live through Vercel. Work on a branch and let me merge.
-- Only JavaScript moves the page (`goTo` in `App.tsx`, and `useCalmScroll.ts`). Don't add CSS smooth scrolling to the scroller: they fight.
+- Scrolling by hand is the browser's own, at normal speed, on every page. Don't slow it down or smooth it. Only the menu and "Back to top" glide, through `goTo` in `App.tsx`. Don't add CSS smooth scrolling to the scroller: it fights `goTo`.
 - Anything that floats over the page must let scrolling through. `passScroll` in `App.tsx` handles whatever sits outside the scroller.
 - `react` and `react-dom` must stay under `dependencies`. As optional peers, newer npm skips them and the Vercel deployment fails.

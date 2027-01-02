@@ -20,7 +20,7 @@ import designImg from "../../assets/settings_design.webp";
 import phoneFrame from "../../assets/phone_frame.webp";
 import mobileVideo from "../../assets/settings_mobile.mp4";
 import mobilePoster from "../../assets/settings_mobile_poster.webp";
-import { BODY, LABEL, CARD_TITLE, CARD, BIG_PANEL, CHIP, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group } from './CaseParts';
+import { BODY, LABEL, CARD, BIG_PANEL, CHIP, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Group, Intro, CARD_TEXT } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -57,26 +57,10 @@ function Hero() {
 // Overview + role
 function Overview() {
   return (
-    <div className="content-stretch flex flex-col sm:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
-      <div className="flex flex-col gap-space-2 items-start w-full sm:flex-[1_0_0]">
-        <p role="heading" aria-level={2} className={LABEL}>Overview</p>
-        <p className={`${BODY} w-full`}>I redesigned Xbox Settings for the PC app, Smart TV and web app, with handheld and mobile breakpoints in mind. With product and engineering partners, I defined one structure and navigation pattern that scales across devices and inputs, then refined it in working code.</p>
-      </div>
-      <div className="content-stretch flex flex-col font-['Work_Sans'] gap-space-5 sm:gap-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
-        <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className={LABEL}>Role</p>
-          <p className="text-text-muted">Product Designer, Xbox</p>
-        </div>
-        <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className={LABEL}>Platforms</p>
-          <p className="text-text-muted">PC app, Smart TV, web app</p>
-        </div>
-        <div className="flex flex-col gap-space-2 items-start w-meta">
-          <p className={LABEL}>Year</p>
-          <p className="text-text-muted">2026</p>
-        </div>
-      </div>
-    </div>
+    <Intro
+      overview={["I redesigned Xbox Settings for the PC app, Smart TV and web app, with handheld and mobile breakpoints in mind. With product and engineering partners, I defined one structure and navigation pattern that scales across devices and inputs, then refined it in working code."]}
+      facts={[["Role", "Product Designer, Xbox"], ["Platforms", "PC app, Smart TV, web app"], ["Year", "2026"]]}
+    />
   );
 }
 
@@ -335,10 +319,10 @@ function Scenarios() {
           <div key={s.who} className={`${CARD} ${s.span ?? ''} justify-between`}>
             <div className="flex items-center gap-space-2">
               <Icon icon={s.icon} onPanel />
-              <span className="font-['Work_Sans'] text-text text-caption tracking-body">{s.who}</span>
+              <p className={LABEL}>{s.who}</p>
             </div>
             {s.media && <div className="flex-1 flex items-center justify-center w-full">{s.media}</div>}
-            <p className={CARD_TITLE}>{s.text}</p>
+            <p className={CARD_TEXT}>{s.text}</p>
           </div>
         ))}
       </div>

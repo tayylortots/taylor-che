@@ -23,7 +23,7 @@ export function Navigation({ activeTab, onTabChange }: NavigationProps) {
         data-menu
         role="navigation"
         aria-label="Main"
-        className="flex gap-space-1 items-center justify-center p-space-1 relative rounded-full border border-border bg-bg/50 backdrop-blur-sm"
+        className="flex gap-space-1 items-center justify-center p-space-1 relative rounded-full border border-border bg-bg/97 backdrop-blur-sm"
         style={{
           backgroundImage: "linear-gradient(100.227deg, rgba(255, 255, 255, 0.2) 8.6627%, rgba(255, 255, 255, 0) 105.84%)"
         }}
@@ -87,7 +87,7 @@ function SmallBubble({ on }: { on: boolean }) {
       </defs>
       {on
         ? <path ref={path} d={STILL} stroke="url(#switch-sheen)" strokeWidth="1.25" />
-        : <path d="M3.63 6.80C2.56 3.76 3.76 2.56 6.80 3.63L14.86 6.47C17.55 7.42 17.62 8.75 15.04 9.97L13.95 10.49C12.49 11.18 11.18 12.49 10.49 13.95L9.97 15.04C8.75 17.62 7.42 17.55 6.47 14.86Z" stroke="var(--color-icon)" strokeWidth="1.25" strokeLinejoin="round" />}
+        : <path d="M3.63 6.80C2.56 3.76 3.76 2.56 6.80 3.63L14.86 6.47C17.55 7.42 17.62 8.75 15.04 9.97L13.95 10.49C12.49 11.18 11.18 12.49 10.49 13.95L9.97 15.04C8.75 17.62 7.42 17.55 6.47 14.86Z" stroke="var(--color-text-muted)" strokeWidth="1.25" strokeLinejoin="round" />}
     </svg>
   );
 }
@@ -105,7 +105,7 @@ function CursorSwitch() {
         aria-pressed={on}
         title={on ? 'Turn bubble cursor off' : 'Turn bubble cursor on'}
         onClick={() => { bubbleCursor.set(!on); setOn(!on); }}
-        className="touch pressable size-full rounded-full border border-border bg-bg/50 hover:bg-surface backdrop-blur-sm cursor-pointer flex items-center justify-center p-0"
+        className="touch pressable size-full rounded-full border border-border bg-bg/97 hover:bg-surface backdrop-blur-sm cursor-pointer flex items-center justify-center p-0"
       >
         <SmallBubble on={on} />
       </button>
@@ -127,7 +127,7 @@ function NavItem({ label, isActive, onClick }: { label: string; isActive: boolea
         }
       `}
     >
-      <span className={`font-['Work_Sans'] block leading-heading not-italic text-small tracking-wide ${isActive ? 'text-text' : 'text-text-muted group-hover:text-text'}`}>
+      <span className={`font-['Work_Sans'] block leading-heading not-italic text-small tracking-wide text-text ${isActive ? '' : 'group-hover:text-text-strong'}`}>
         {label}
       </span>
     </button>

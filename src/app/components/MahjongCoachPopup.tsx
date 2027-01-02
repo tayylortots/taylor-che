@@ -28,7 +28,7 @@ import baDiscA from '../../assets/ba_disc_after.webp';
 import baChatB from '../../assets/ba_chat_before.webp';
 import baChatA from '../../assets/ba_chat_after.webp';
 import { Play, Brain, Languages, Hourglass, LayoutGrid, MousePointerClick, Palette, Rocket, Compass, Layers, GitCommitHorizontal } from 'lucide-react';
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, PANEL, CARD, BIG_PANEL, CARD_GRID, Section, Icon, Item, Group } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, CAPTION, PANEL, CARD, BIG_PANEL, CARD_GRID, Section, Icon, Item, Group, Intro } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { Summary } from './ResultPanel';
 import type { LucideIcon } from 'lucide-react';
@@ -128,25 +128,13 @@ function Overview() {
   ];
   return (
     <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
-      <div className="flex flex-col lg:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start w-full">
-        <div className="flex flex-col gap-space-2 items-start w-full lg:flex-[1_0_0]">
-          <p role="heading" aria-level={2} className={LABEL}>Overview</p>
-          <p className={`${BODY} w-full`}>
-            I'm designing and shipping a Hong Kong mahjong trainer for total beginners. You play a hand against three bots while a coach explains each decision, with Traditional Chinese and English side by side. I own the product direction, the design system, the tiles and every screen. Claude acts as PM and engineer: I direct it with design specs, review what it builds in the browser, and decide what ships.
-          </p>
-          <p className={`${BODY} w-full`}>
-            It's a side project and a deliberately scrappy one. I wanted to see how far one designer can take an idea from first sketch to a working product with AI and code, keeping design quality as the constraint.
-          </p>
-        </div>
-        <div className={`grid grid-cols-1 sm:grid-cols-2 ${FONT} gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-body text-small md:text-body lg:w-[360px]`}>
-          {meta.map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-space-2 ">
-              <p className={LABEL}>{k}</p>
-              <p className="text-text-muted">{v}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <Intro
+        overview={[
+          "I'm designing and shipping a Hong Kong mahjong trainer for total beginners. You play a hand against three bots while a coach explains each decision, with Traditional Chinese and English side by side. I own the product direction, the design system, the tiles and every screen. Claude acts as PM and engineer: I direct it with design specs, review what it builds in the browser, and decide what ships.",
+          "It's a side project and a deliberately scrappy one. I wanted to see how far one designer can take an idea from first sketch to a working product with AI and code, keeping design quality as the constraint.",
+        ]}
+        facts={meta}
+      />
       <Summary items={items} />
     </div>
   );

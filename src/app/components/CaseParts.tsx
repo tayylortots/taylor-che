@@ -25,6 +25,28 @@ export function Section({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-space-5 sm:gap-space-6 md:gap-space-7 w-full">{children}</div>;
 }
 
+// Opens a case study: the overview across the full width, then the facts (role, team, year…) side by side under it. Two per row on phones.
+const FACT_COLUMNS: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-2 sm:grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
+export function Intro({ overview, outcome, facts }: { overview: string[]; outcome?: string; facts: [name: string, value: string][] }) {
+  return (
+    <div className="flex flex-col gap-space-5 sm:gap-space-6 w-full">
+      <div className="flex flex-col gap-space-2">
+        <p role="heading" aria-level={2} className={LABEL}>Overview</p>
+        {overview.map((text) => <p key={text} className={BODY}>{text}</p>)}
+      </div>
+      {outcome && <Item label title="Outcome">{outcome}</Item>}
+      <dl className={`m-0 grid gap-space-5 w-full ${FACT_COLUMNS[facts.length]}`}>
+        {facts.map(([name, value]) => (
+          <div key={name} className="flex flex-col gap-space-2 min-w-0">
+            <dt className={LABEL}>{name}</dt>
+            <dd className={`m-0 ${BODY}`}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 // Things that belong together inside a section: a line and the pills it introduces, a small heading and its cards, buttons and the picture they change
 export function Group({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-space-4 w-full">{children}</div>;

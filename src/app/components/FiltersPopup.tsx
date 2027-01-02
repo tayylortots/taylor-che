@@ -29,7 +29,7 @@ import acrossLibrary from '../../assets/filters_across_library.mp4';
 import acrossLibraryPoster from '../../assets/filters_across_library_poster.webp';
 import acrossStore from '../../assets/filters_across_store.mp4';
 import acrossStorePoster from '../../assets/filters_across_store_poster.webp';
-import { BODY, LABEL, CARD_TITLE, CARD_TEXT, PANEL, CARD, BIG_PANEL, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage } from './CaseParts';
+import { BODY, LABEL, CARD_TITLE, CARD_TEXT, PANEL, CARD, BIG_PANEL, CARD_GRID, PLAIN_LIST, Section, Icon, Item, Coverage, Intro } from './CaseParts';
 import { SectionHead } from './SectionHead';
 import { PressLink } from './PressLink';
 
@@ -115,22 +115,10 @@ function Overview() {
   ];
   return (
     <div className="flex flex-col gap-space-6 sm:gap-space-7 md:gap-space-8 w-full">
-      <div className="content-stretch flex flex-col lg:flex-row gap-space-5 sm:gap-space-6 md:gap-space-7 items-start relative shrink-0 w-full">
-        <div className="flex flex-col gap-space-2 items-start w-full lg:flex-[1_0_0]">
-          <p role="heading" aria-level={2} className={LABEL}>Overview</p>
-          <p className={`${BODY} w-full`}>
-            I led the initial UX exploration for a unified filtering experience, including the interaction model for the redesigned filter panel. The framework was subsequently refined with design-system and engineering partners and carried forward into the new PC app experience. Along the way, the existing PC app shipped the redesigned header and quick filters.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 font-['Work_Sans'] gap-x-space-5 md:gap-x-space-6 gap-y-space-5 md:gap-y-space-6 items-start leading-body not-italic relative shrink-0 text-small md:text-body tracking-body">
-          {[["Role", "Lead Product Designer (Design DRI), Xbox"], ["Team", "4+ engineers, 1 PM, 1 designer (Sanika)"], ["Where", "Xbox PC app and across Xbox experiences"], ["Year", "2025"]].map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-space-2 items-start w-full sm:w-meta">
-              <p className={LABEL}>{k}</p>
-              <p className="text-text-muted">{v}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <Intro
+        overview={["I led the initial UX exploration for a unified filtering experience, including the interaction model for the redesigned filter panel. The framework was subsequently refined with design-system and engineering partners and carried forward into the new PC app experience. Along the way, the existing PC app shipped the redesigned header and quick filters."]}
+        facts={[["Role", "Lead Product Designer (Design DRI), Xbox"], ["Team", "4+ engineers, 1 PM, 1 designer (Sanika)"], ["Where", "Xbox PC app and across Xbox experiences"], ["Year", "2025"]]}
+      />
       <Summary items={items} />
     </div>
   );
@@ -390,10 +378,10 @@ function Devices() {
           <div key={d.who} className={`${CARD} ${d.span ?? ''} justify-between`}>
             <div className="flex items-center gap-space-2">
               <Icon icon={d.icon} onPanel />
-              <span className="font-['Work_Sans'] text-text text-caption tracking-body">{d.who}</span>
+              <p className={LABEL}>{d.who}</p>
             </div>
             <div className="flex-1 flex items-center justify-center w-full">{d.media}</div>
-            <p className={CARD_TITLE}>{d.text}</p>
+            <p className={CARD_TEXT}>{d.text}</p>
           </div>
         ))}
       </div>
