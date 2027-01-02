@@ -415,7 +415,7 @@ function Iteration() {
       <p role="heading" aria-level={3} className={LABEL}>Learnings from auditing and iterating</p>
       <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {learn.map((l) => (
-          <div key={l.h} className={CARD}><Item card title={l.h}>{l.t}</Item></div>
+          <div key={l.h} className={CARD}><Item title={l.h}>{l.t}</Item></div>
         ))}
       </div>
       </Group>
@@ -459,7 +459,7 @@ function Considerations() {
         {items.map((i) => (
           <div key={i.h} className={CARD}>
             <Icon icon={i.icon} onPanel />
-            <Item card title={i.h}>{i.t}</Item>
+            <Item title={i.h}>{i.t}</Item>
           </div>
         ))}
       </div>

@@ -117,7 +117,7 @@ function Design() {
         {parts.map((p) => (
           <div key={p.h} className={CARD}>
             <Icon icon={p.icon} onPanel />
-            <Item card title={p.h}>{p.t}</Item>
+            <Item title={p.h}>{p.t}</Item>
           </div>
         ))}
       </div>
@@ -196,7 +196,7 @@ function Collaboration() {
         {partners.map((x) => (
           <div key={x.who} className={`${PANEL} p-space-4 md:p-space-5 flex items-start gap-space-4`}>
             <Icon icon={x.icon} onPanel />
-            <Item card title={x.who}>{x.t}</Item>
+            <Item title={x.who}>{x.t}</Item>
           </div>
         ))}
       </div>

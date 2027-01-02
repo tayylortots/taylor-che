@@ -7,8 +7,8 @@ const ROUND = 'rounded-sm sm:rounded-md';
 
 export const BODY = `text-pretty leading-body text-text-muted text-small md:text-body ${FONT}`;      // paragraphs, and text under a plain item
 export const LABEL = `leading-body text-text text-small ${FONT}`;                        // small headings above paragraphs, lists and facts. 14px, like the eyebrows, but darker
-export const CARD_TITLE = `text-balance leading-heading text-text text-small sm:text-body md:text-lead ${FONT}`; // titles and statements on a gray card
-export const CARD_TEXT = `text-pretty leading-body text-text-muted text-small ${FONT}`;              // text under a card title. 14px on every screen
+export const CARD_TITLE = `text-balance leading-heading text-text text-small sm:text-body md:text-lead ${FONT}`; // item titles and statements
+export const CARD_TEXT = `text-pretty leading-body text-text-muted text-small ${FONT}`;              // text under an item title. 14px on every screen
 export const EYEBROW = `leading-body text-small ${FONT}`;                                // small label above a large title. Add the color: faint on white, muted on gray
 export const CAPTION = `leading-body text-text-muted text-caption ${FONT}`;              // under pictures, and quote sources
 
@@ -39,12 +39,13 @@ export function Icon({ icon: I, onPanel = false }: { icon: LucideIcon; onPanel?:
   );
 }
 
-// A title with a line or two under it. `card` is for gray cards, without it for items on the white page.
-export function Item({ title, children, card = false }: { title: string; children: ReactNode; card?: boolean }) {
+// A title with a line or two under it, the same on gray cards and on the white page.
+// `label` swaps the title for a small label. Use it only when the words name what follows ("The problem"), not when they say something.
+export function Item({ title, children, label = false }: { title: string; children: ReactNode; label?: boolean }) {
   return (
     <div className="flex flex-col gap-space-2 min-w-0">
-      <p role="heading" aria-level={3} className={card ? CARD_TITLE : LABEL}>{title}</p>
-      <p className={card ? CARD_TEXT : BODY}>{children}</p>
+      <p role="heading" aria-level={3} className={label ? LABEL : CARD_TITLE}>{title}</p>
+      <p className={label ? BODY : CARD_TEXT}>{children}</p>
     </div>
   );
 }

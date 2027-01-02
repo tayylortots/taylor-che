@@ -169,7 +169,7 @@ function Process() {
         {steps.map((s) => (
           <div key={s.h} className={CARD}>
             <Icon icon={s.icon} onPanel />
-            <Item card title={s.h}>{s.t}</Item>
+            <Item title={s.h}>{s.t}</Item>
           </div>
         ))}
       </div>
@@ -324,7 +324,7 @@ function DesignSystem() {
       <ActionSigns />
       <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {rules.map(([h, t]) => (
-          <div key={h} className={CARD}><Item card title={h}>{t}</Item></div>
+          <div key={h} className={CARD}><Item title={h}>{t}</Item></div>
         ))}
       </div>
       <Group>
@@ -390,7 +390,7 @@ function Why() {
         </div>
         <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-3`}>
           {GAPS.map(([h, t]) => (
-            <div key={h} className={CARD}><Item card title={h}>{t}</Item></div>
+            <div key={h} className={CARD}><Item title={h}>{t}</Item></div>
           ))}
         </div>
       </Group>
@@ -588,7 +588,7 @@ function Next() {
       <SectionHead label="Next steps" title="What I'd consider next." />
         <div className={`${CARD_GRID} grid-cols-1 sm:grid-cols-2`}>
         {rows.map(([h, t]) => (
-          <div key={h} className={CARD}><Item card title={h}>{t}</Item></div>
+          <div key={h} className={CARD}><Item title={h}>{t}</Item></div>
         ))}
         <div className={`${CARD} sm:col-span-2`}>
           <p role="heading" aria-level={3} className={CARD_TITLE}>What to build</p>
