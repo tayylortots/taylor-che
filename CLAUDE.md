@@ -97,6 +97,7 @@ If a rule conflicts with something I asked for, point out the conflict and ask. 
 - **Pressed and disabled:** add `pressable` to buttons and links, `pressable-lg` to cards and big pictures. Both have a reduced-motion version.
 - **Focus** comes from the base style. On dark backgrounds add `focus-visible:outline-white`. If the focused element is invisible (the before/after slider), put the ring on its frame with `has-[:focus-visible]`.
 - **Selected** uses `aria-pressed` or `aria-current` plus a shape or fill, never color alone.
+- **Floating over pictures:** the menu sits on `bg-bg/97` with `text-text`, so the text passes 4.5:1 and the selected pill still shows, even over black. Don't make it more see-through or lighten its text.
 - **Overlays** (`BeforeGallery.tsx`) move focus in, keep it in, close with Esc and give it back.
 - **Broken pictures** show their alt text on a quiet panel, so always write one. Unknown `/work/` links show "This page isn't here."
 
